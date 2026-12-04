@@ -8,9 +8,19 @@ effectively agents use that context.
 
 ## Current objective
 
-Use the lean human-agent collaboration guidance during normal FGDB development
-and observe whether it improves routing and forward progress without weakening
-scientific authority.
+Pilot requirements readiness, claim-to-source traceability, and modular domain
+context using existing artifacts and workflow, as accepted in ADR-0011 and
+maintained in `dev/features/requirements-and-domain-context.md`. Local guidance
+and the migration-safety claim/test example are in place. The next review is
+independent session recovery, followed by a practitioner-selected domain example.
+
+Organization ontologies and their governance are configurable parent references;
+USACE is an example, not a package dependency. Claim-level citations are part of
+the current pilot; optional Zotero integration, automated ontology alignment,
+and broader diagnostics follow evidence from use.
+
+The earlier FGDB collaboration pilot remains the evidence base for the lean
+guidance and its limits; it is not authorization for a new execution framework.
 
 The stabilized policy and workflow are maintained in
 `dev/governance/human-agent-decision-governance.md` and

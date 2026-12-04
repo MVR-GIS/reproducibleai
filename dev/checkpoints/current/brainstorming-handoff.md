@@ -1,5 +1,14 @@
 # Brainstorming Context Handoff: Extending `reproducibleai`
 
+Repository reconciliation and accepted local pilot:
+`dev/features/requirements-and-domain-context.md`. That artifact owns the current
+specification and implementation sequence; ADR-0011 records the accepted scope.
+The workflow, evidence conventions, and migration-safety regression cases are
+in place. Remaining: independent fresh-session recovery and a practitioner-led
+domain/source example, then decide whether any automation is justified.
+The original intent below is retained while the pilot remains unfinished;
+it is not an accepted R API or an instruction to implement every candidate idea.
+
 ## 1. My Core Problem Statement & Goals
 The primary intent of `reproducibleai` is to enable any arbitrary AI chat session to pick up seamlessly where a developer left off, turning design-build conversations into:
 1. **Durable, authoritative institutional knowledge** written in robust natural language.

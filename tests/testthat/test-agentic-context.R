@@ -1,6 +1,6 @@
-local_git_repository <- function() {
-  tmp <- tempfile()
-  dir.create(tmp)
+local_git_repository <- function(path = tempfile()) {
+  tmp <- path
+  dir.create(tmp, showWarnings = FALSE)
   system2("git", c("-C", shQuote(tmp), "init", "--quiet"))
   system2("git", c("-C", shQuote(tmp), "config", "user.email", "test@example.com"))
   system2("git", c("-C", shQuote(tmp), "config", "user.name", "Test User"))
@@ -138,7 +138,7 @@ test_that("approved migration creates, validates, then removes legacy files", {
   expect_true(file.exists(file.path(tmp, "dev", "governance", "migration-0.1.md")))
 })
 
-test_that("migration refuses untracked or changed destructive sources", {
+test_that("migration refuses untracked destructive sources", {
   tmp <- local_git_repository()
   dir.create(file.path(tmp, "dev", "sessions"), recursive = TRUE)
   writeLines("untracked transcript", file.path(tmp, "dev", "sessions", "session.md"))
@@ -150,4 +150,44 @@ test_that("migration refuses untracked or changed destructive sources", {
     "manual-review"
   )
   expect_true(file.exists(file.path(tmp, "dev", "sessions", "session.md")))
+})
+
+test_that("migration refuses tracked sources modified before planning", {
+  tmp <- local_git_repository(withr::local_tempdir())
+  dir.create(file.path(tmp, "dev", "instructions"), recursive = TRUE)
+  source <- file.path(tmp, "dev", "instructions", "legacy.md")
+  writeLines("committed instructions", source)
+  git_commit_all(tmp)
+  writeLines("uncommitted domain knowledge", source)
+
+  plan <- plan_agentic_context_migration(tmp, profiles = "base")
+  operation <- plan$operations[plan$operations$source %in%
+    "dev/instructions/legacy.md", , drop = FALSE]
+
+  expect_identical(operation$status, "manual_review")
+  expect_error(
+    apply_agentic_context_migration(plan, approved = TRUE, quiet = TRUE),
+    "manual-review"
+  )
+  expect_identical(readLines(source), "uncommitted domain knowledge")
+  expect_false(file.exists(file.path(tmp, "AGENTS.md")))
+})
+
+test_that("migration rejects source changes after planning before writing", {
+  tmp <- local_git_repository(withr::local_tempdir())
+  dir.create(file.path(tmp, "dev", "instructions"), recursive = TRUE)
+  source <- file.path(tmp, "dev", "instructions", "legacy.md")
+  writeLines("reviewed instructions", source)
+  git_commit_all(tmp)
+  plan <- plan_agentic_context_migration(tmp, profiles = "base")
+  expect_false(any(plan$operations$status == "manual_review"))
+  writeLines("new knowledge after planning", source)
+
+  expect_error(
+    apply_agentic_context_migration(plan, approved = TRUE, quiet = TRUE),
+    "source changed after planning"
+  )
+  expect_identical(readLines(source), "new knowledge after planning")
+  expect_false(file.exists(file.path(tmp, "AGENTS.md")))
+  expect_false(file.exists(file.path(tmp, "dev", "agentic-context.yml")))
 })

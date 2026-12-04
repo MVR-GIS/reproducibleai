@@ -40,6 +40,25 @@ fail validation; repository-owned edits relative to seed hashes remain warnings.
 - Package templates stop being authoritative after they are seeded.
 - No model or Codex session is invoked by standard 0.1.
 
+## Migration safety: claims and verification
+
+These local pilot links make the authority and verification of selected claims
+explicit without creating a second requirements registry. Shared evidence terms
+are defined in [context evidence](../schemas/context-evidence.md).
+
+| Claim | Governing source | Implementation evidence | Acceptance evidence |
+| --- | --- | --- | --- |
+| Planning must not write to the target repository. | [ADR-0006, Decision](../decisions/adr-0006-agentic-context-standard.md#decision) | `plan_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration planning is read-only and classifies legacy artifacts` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) compares before/after file inventories. It is not a byte-by-byte audit of every file. |
+| An untracked destructive source must block application and remain present. | [Migration plan](../schemas/project-schemas.md#migration-plan), which prohibits unresolved `manual_review` operations | `add_legacy_operation()` and `apply_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration refuses untracked destructive sources` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) |
+| A tracked source with uncommitted modifications at planning must block application and preserve its new content. | [ADR-0006, Decision](../decisions/adr-0006-agentic-context-standard.md#decision) | `git_inventory()`, `add_legacy_operation()`, and application preflight in [agentic-context.R](../../R/agentic-context.R) | `migration refuses tracked sources modified before planning` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) checks refusal, preserved content, and absence of scaffold writes. |
+| A source changed after planning must be rejected at application preflight, preserving the changed content. | [Migration ordering](../schemas/project-schemas.md#migration-ordering), step 1 | Source-hash comparison in `apply_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration rejects source changes after planning before writing` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) checks refusal, preserved content, and absence of scaffold/manifest writes. |
+
+These are selected software-safety claims, not scientific assertions. The tests
+do not establish filesystem transactionality or protection from concurrent edits
+during an in-progress migration. No test here certifies semantic completeness of
+context. Changed-source cases were previously absent despite the old test title
+mentioning them; both cases now have explicit regression coverage.
+
 ## Related authority
 
 - Architecture: `dev/architecture/design.md`
