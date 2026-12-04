@@ -31,3 +31,13 @@ use_agentic_context(
 ## Value
 
 An object of class `agentic_context_result`.
+
+## Details
+
+This installs a documentation foundation, not a completed or accepted
+specification. Next help the project experts populate goals,
+requirements, domain meanings, constraints, and acceptance criteria
+through the seeded conversational workflow. Present the written spec for
+expert review before feature implementation. Code and tests then follow
+that accepted spec. Re-running setup does not upgrade differing
+repository-owned instructions.

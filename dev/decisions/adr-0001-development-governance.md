@@ -3,6 +3,11 @@
 ## Status
 Accepted
 
+Historical boundary: the instruction-module and session-archive model below
+predates and is superseded by ADR-0006. Retain this record as rationale for
+durable knowledge; use `../goals/project-purpose.md` and current feature contracts
+for standing requirements.
+
 ## Context
 `reproducibleai` is intended to support reproducible AI-assisted workflows across repositories and chat sessions. In practice, long-form AI-assisted development work produces important requirements, architectural decisions, workflow conventions, and implementation plans that should not remain only in chat transcripts.
 

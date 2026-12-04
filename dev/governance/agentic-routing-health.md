@@ -1,5 +1,9 @@
 # Agentic routing health
 
+Historical baseline for the pinned commit below. These scores do not validate
+the current documentation-first instructions or the later failed onboarding
+pilot. Keep this evidence separate from current behavioral acceptance.
+
 - Repository: `reproducibleai`
 - Git SHA: `202172f1296f26c536c0f73a4c0cf9ef7ae358be`
 - Model: `configured-default`

@@ -5,3 +5,7 @@ Use architectural decision records for consequential choices that should remain 
 - Give each ADR a stable identifier.
 - Record context, decision, consequences, and status.
 - Supersede accepted ADRs with a new ADR instead of rewriting history.
+- Relate decisions to the governing purpose and requirements. Record rationale,
+  alternatives, authority, and consequential assumptions before implementation.
+- Proposed or superseded records are not standing implementation instructions;
+  acceptance records a decision, not proof that a capability is implemented.

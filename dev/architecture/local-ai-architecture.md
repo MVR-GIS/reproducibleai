@@ -4,7 +4,9 @@ Last updated: 2026-06-15
 
 Status: historical design-stage exploration. References to instruction modules
 and transcript-based workflows predate ADR-0006 and are not current package
-architecture. Current agentic-context architecture is defined in `design.md`.
+architecture. Current agentic-context architecture is defined in `design.md`,
+under `../goals/project-purpose.md`. References below to former `dev/10_design.md`,
+`dev/05_plan.md`, and instruction modules are historical, not current routes.
 
 ## Purpose
 This document records the working architecture proposal for how `reproducibleai` should support governed AI-assisted development workflows across frontier-model and local-model environments.

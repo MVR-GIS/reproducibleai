@@ -3,30 +3,39 @@ template:
   bootstrap: 5
 
 navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
   components:
+    intro:
+      text: Documentation first
+      href: articles/agentic-context.html
     articles:
       text: Articles
       menu:
-      - text: "Reproducible Research with AI"
-        href: articles/rep-research-ai.html
-      - text: "Step 1: Review the benchmark"
-        href: articles/review-agentic-routing-benchmarks.html
-      - text: "Step 2: Run the evaluation"
-        href: articles/agentic-routing-evaluation.html
-      - text: "Step 3: Interpret routing health"
-        href: articles/interpret-agentic-routing-health.html
-      - text: Durable agentic context for a repository
+      - text: "Start here: write and review the spec"
         href: articles/agentic-context.html
-      - text: SBOM for R Package Repositories
+      - text: "Why documentation drives scientific development"
+        href: articles/rep-research-ai.html
+      - text: "Optional evaluation: review the benchmark"
+        href: articles/review-agentic-routing-benchmarks.html
+      - text: "Optional evaluation: run the evaluation"
+        href: articles/agentic-routing-evaluation.html
+      - text: "Optional evaluation: interpret routing health"
+        href: articles/interpret-agentic-routing-health.html
+      - text: SBOM and environment provenance
         href: articles/sbom.html
 
 articles:
-- title: Articles
+- title: Documentation first
   contents:
+  - agentic-context
   - rep-research-ai
+- title: Optional routing evaluation
+  contents:
   - review-agentic-routing-benchmarks
   - agentic-routing-evaluation
   - interpret-agentic-routing-health
-  - agentic-context
+- title: Environment provenance
+  contents:
   - sbom
-

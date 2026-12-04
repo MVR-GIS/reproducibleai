@@ -1,15 +1,19 @@
 # Requirements and domain context
 
-- Status: evidence/reference expansion paused by maintainer on 2026-12-04;
+- Status: requirements development remains core; specialized evidence/reference
+  expansion is paused by maintainer on 2026-12-04;
   resume state in `dev/checkpoints/current/context-evidence-paused.md`.
   Completed: local guidance and migration
   verification implemented; regional-curve source example exercised;
   one independent fresh-context recovery review completed; opt-in offline
   evidence-link diagnostic implemented under ADR-0012
-- Input: `../checkpoints/current/brainstorming-handoff.md`
+- Governing purpose: [project purpose and requirements](../goals/project-purpose.md)
 - Governing decision: [ADR-0011](../decisions/adr-0011-requirements-and-source-traceability-pilot.md), within ADR-0006 and ADR-0010 boundaries
 
 Current adoption priority is [invisible onboarding](invisible-onboarding.md).
+The [governing project requirements](../goals/project-purpose.md#purpose) apply to
+both features. Pausing evidence connectors/diagnostics does not pause the core
+requirements-development purpose or permit implementation before document review.
 The implemented evidence tooling remains available; a Zotero or ontology
 integration is not a prerequisite for practitioners to get started.
 
@@ -27,7 +31,7 @@ establish the current implementation, unpublished decisions, or working state.
 
 ## Reconciliation with the implementation
 
-| Handoff concern | Existing implementation and authority | Remaining gap / proposed disposition |
+| Requirement | Existing implementation and authority | Remaining gap / proposed disposition |
 | --- | --- | --- |
 | Durable institutional knowledge and session recovery | Standard 0.1 already routes `AGENTS.md` into goals, architecture, decisions, governance, workflows, schemas, features, and checkpoints. `use_agentic_context()` seeds these; ADR-0006 rejects transcript-based recovery. | Improve the contents of existing artifacts; do not introduce a second knowledge store. |
 | Efficient, human- and machine-readable requirements | Markdown artifacts and conditional routes already implement the shared artifact set. `R/agentic-context.R` renders deterministic templates and preserves differing owned files. | Put task-specific detail behind routes. No fixed token saving or negligible maintenance cost has been demonstrated. |
@@ -44,6 +48,81 @@ Implementation evidence: `R/agentic-context.R`,
 `R/agentic-routing-fixtures.R`, `tests/testthat/test-agentic-context.R`,
 `tests/testthat/test-agentic-routing.R`, and
 `inst/agentic-routing/1/derivation-rules.json`.
+
+## Drift detection and resolution
+
+**Confirmed core requirement, 2026-12-04:** package tooling must help detect and
+resolve drift so the accepted written specification continues to govern the
+work. This requirement remains active while specialized citation/ontology
+integration is paused. It is not satisfied by creating documentation or warning
+that a file changed.
+
+### Current capability and gap
+
+- Scaffold validation detects selected structural problems and changes from
+  seeded bytes (`repository_owned_change`). A legitimate repository-owned edit
+  is not necessarily drift from the project's accepted specification.
+- `check_context_evidence()` checks declared links, local checksums, bounded
+  citation metadata, and declared review status. Its source explicitly excludes
+  prose interpretation, source-support judgments, and undeclared-claim coverage.
+  Matching checksums do not establish spec/code agreement.
+- Routing derivation/review retains selected source provenance; it does not
+  provide continuous conformance review across all current project artifacts.
+- There is no implemented general spec-to-code reconciliation capability.
+  Existing diagnostic success cannot certify requirements completeness,
+  semantic consistency, human acceptance, or resolution of the failed pilot.
+
+### Draft operational requirements for review
+
+These elaborate the confirmed goal; detector scope, representation, API, and
+implementation sequence are not yet accepted designs.
+
+1. **Detect in both directions.** Help find affected implementation when an
+   accepted requirement changes, and identify potentially unsupported behavior
+   when code/data change. Also support review of narrower workflows against
+   governing goals; disagreement among written artifacts can cause execution
+   drift before code changes. Changed external authority can reopen a claim's
+   review, without assuming live reference/ontology connectors.
+2. **Make the evidence inspectable.** Relate a finding to the owning written
+   requirement and compared revisions, affected artifacts and verification,
+   observed change or contradiction, and remaining uncertainty. Distinguish
+   confirmed mismatch, a review trigger, and scope not assessed. Missing links
+   or baselines must not produce a false clean result.
+3. **Support resolution, not just warning counts.** Help the expert/agent locate
+   the governing requirement, assess impact, identify needed decisions, and
+   establish a scoped reconciliation action with acceptance evidence. Use the
+   existing owning artifacts; do not duplicate requirements in a new registry.
+4. **Preserve specification authority.** For a valid accepted spec, bring the
+   affected code, data, tests, workflows, or derived documentation into line.
+   If new evidence shows the spec itself needs correction, obtain expert review
+   of that amendment first. Do not change intent, baseline hashes, or acceptance
+   criteria merely to clear findings or bless existing code.
+5. **Verify closure and preserve unresolved work.** Reassess the affected scope
+   against the accepted current spec and its acceptance criteria. Retain the
+   reason and verification for resolved discrepancies in the owning artifacts;
+   keep outstanding/deferred mismatches explicit. An acknowledged warning or
+   successful rerun after refreshing a checksum does not by itself prove closure.
+6. **Keep execution delegated and claims bounded.** Deterministic package checks
+   can establish structural/change facts; semantic judgments may require the
+   existing agent platform and expert review. Tooling must make those limits and
+   coverage visible. It must support a useful resolution process without an
+   automatic semantic rewrite, new agent runtime, or mandatory live service.
+
+### Draft acceptance scenarios
+
+| Scenario | Required outcome |
+| --- | --- |
+| An accepted unit requirement changes while the linked formula and tests retain old units. | Identify affected implementation and verification for reconciliation; keep the mismatch open until the revised requirement is met and verified. |
+| Code changes while the spec remains unchanged. | Surface the affected requirement and evidence for deciding whether the change conforms; do not automatically rewrite the spec to match code. |
+| A workflow permits implementation before documentation review, contrary to the governing purpose. | The review process exposes the conflict with references to both authorities even if Markdown structure validates. An agent/expert semantic review is distinct from deterministic detection. |
+| A local source changes only in line endings. | Report the actual change signal without claiming a scientific contradiction; scoped review can establish that no semantic reconciliation is needed. |
+| Links or review baselines are absent. | Report the unassessed scope rather than claiming absence of drift. |
+| A mismatch is deferred or a checksum refreshed without adjudication. | Preserve unresolved status; do not declare spec conformance. |
+
+Next, review and bound a first capability increment in this specification before
+implementing a checker, adapter, fix command, or schema. The requirements-first
+onboarding pilot and the drift-tooling specification remain distinct work; this
+clarification does not authorize resuming RegionalCurve edits.
 
 ## Accepted first increment
 
@@ -72,7 +151,9 @@ Readiness is scoped human/agent review of a particular change: known constraints
 resolvable implementation choices, and observable acceptance evidence. Unknown
 consequential requirements remain explicit. An empty field or an outstanding
 decision must never be converted to an assumed scientific rule. Routine
-implementation can proceed where established contracts already suffice.
+implementation can proceed where accepted, documented contracts already suffice
+and the task authorizes implementation. A requirements-development pilot must
+first produce and present governing documents; legacy code does not fill that role.
 
 ### Domain vocabulary convention to pilot
 

@@ -13,11 +13,26 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 CC0](https://img.shields.io/badge/license-CC0-blue.svg)](http://choosealicense.com/licenses/cc0-1.0/)
 <!-- badges: end -->
 
-`{reproducibleai}` helps a repository-aware agent turn ordinary
-conversations about your work into maintained project knowledge.
-Describe the task in your own words; the guidance helps the agent
-recover what is known, ask useful questions, and leave context that the
-next session can use.
+**Help experts write the spec. Let the spec govern the work.**
+
+`{reproducibleai}` helps domain experts turn their knowledge, reasoning,
+and authoritative sources into durable written specifications for
+scientific-grade agentic development. AI helps elicit, organize, and
+draft; experts own the intent and review the specification. Design,
+code, tests, and verification then flow from the accepted written spec.
+Changes in intent return to the spec for review before implementation
+changes.
+
+An accepted spec change requires affected code, tests, and derived
+documentation to catch up. Remaining mismatches stay explicit until
+reconciled and verified.
+
+The specification preserves meanings, units, assumptions, constraints,
+source authority, applicability limits, and acceptance criteria. One
+human- and machine-readable artifact set lets fresh sessions recover
+that reasoning and supports agent autonomy within reviewed boundaries.
+The agent platform handles execution; this framework helps experts
+define and preserve what governs it.
 
 The package creates, migrates, and validates durable repository context
 for reproducible AI-assisted development. Instead of copying chat
@@ -31,6 +46,38 @@ concise checkpoints. Git preserves superseded history. The package can
 also measure how effectively Codex follows those routes across repeated
 isolated runs.
 
+## The documentation-first workflow
+
+The written specification is the maintained set of project goals,
+feature requirements, domain meanings, decisions, constraints, and
+acceptance criteria. It can span linked artifacts; the framework does
+not require one giant spec.
+
+| Stage | What must exist before moving on |
+|----|----|
+| Establish the foundation | An accessible repository and appropriate scaffold, preserving existing work. A valid scaffold is a place to write requirements, not evidence they are ready. |
+| Help experts write the spec | Durable drafts that distinguish expert intent, source authority, observed legacy behavior, proposals, and open questions. |
+| Review the spec | Experts can inspect and correct the actual documents; governing requirements are accepted for the bounded change. |
+| Implement from the spec | Authorized design, code, data, and tests derived from accepted requirements. Reuse those requirements without repeating an interview for routine work. |
+| Verify and reconcile | Evidence that the work meets the current spec, with remaining mismatches explicit. Spec amendments return to review; affected code and tests must catch up. |
+
+**Implementation follows the reviewed spec. Documentation written
+afterward does not substitute for that review.** The agent platform
+chooses how to execute within the spec; experts retain authority over
+meaning and acceptance.
+
+Natural-language requirements and routing are functional inputs to the
+agent loop. Ambiguous or conflicting instructions can change scientific
+outcomes even when code tests pass. Review their authority, consistency,
+and resulting actions as engineering behavior, and distinguish
+structural checks from behavioral evidence.
+
+Start with [Write and review the
+specification](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.html).
+The repository’s standing [purpose and
+requirements](https://github.com/MVR-GIS/reproducibleai/blob/main/dev/goals/project-purpose.md)
+govern feature work and the current plan.
+
 ## Installation
 
 ``` r
@@ -42,36 +89,6 @@ The core package is local-first. Scaffolding, migration planning and
 application, structural validation, competency-question authoring,
 offline scoring, summaries, and report rendering do not require a Codex
 installation, cloud SaaS account, or administrator rights.
-
-Live agentic-routing evaluation is an optional connected capability. It
-requires:
-
-- a separately installed Codex CLI;
-- an authenticated Codex CLI session;
-- outbound connectivity to the Codex service; and
-- permission under the computer’s application, endpoint, identity, and
-  network policies.
-
-On Windows, OpenAI’s standalone installer installs into the user profile
-and does not require npm:
-
-``` powershell
-powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
-```
-
-Restart the R IDE after installation, then run:
-
-``` r
-check_agentic_routing_prerequisites(path = ".")
-```
-
-The diagnostic also discovers the standard user-local Windows
-installation when an IDE has a stale `PATH`. It does not install
-software, authenticate, contact a model, or consume model usage. On
-managed or disconnected equipment, live execution may remain prohibited
-even when package installation succeeds. `{reproducibleai}` reports that
-limitation and retains its offline functionality; it never attempts to
-bypass organizational controls.
 
 ## Scaffold a new R package
 
@@ -87,7 +104,9 @@ validate_agentic_context(".")
 ```
 
 Scaffolding is deterministic and idempotent. Existing repository-owned
-content is never overwritten.
+content is never overwritten. Next populate and review the specification
+using the workflow above; `validate_agentic_context()` checks structure,
+not readiness to implement.
 
 ## Start with the work you need to do
 
@@ -98,11 +117,12 @@ example:
 > I need to compare two surveys and flag the changes that matter.
 
 The seeded guidance asks the agent to read what the project already
-knows, ask one or two useful questions where necessary, and maintain the
-project context while doing the work. You do not need to choose document
-categories, learn requirements jargon, or fill out an intake form.
-Consequential assumptions and decisions should remain visible so you can
-correct them.
+knows, elicit design requirements through focused questions, and
+populate the project documentation first. You review and accept the
+governing documents before feature implementation begins. The agent
+organizes your answers; you do not need to choose document categories or
+learn requirements jargon. Existing code informs the draft but does not
+substitute for accepted project requirements.
 
 This is conversational guidance, not a background chat service. It
 requires repository access and does not guarantee that every agent will
@@ -131,7 +151,21 @@ uncommitted changes, or requires manual review. Git eligibility and
 source hashes are checked again at application preflight. This is not a
 lock against later concurrent edits. A successful application writes the
 migration report; a partial failure may leave changes without a
-completed report or rollback.
+completed report or rollback. Migration approval authorizes those
+filesystem operations, not the scientific/design content of moved
+documents. Inspect and review their requirements before feature
+implementation.
+
+## Drift detection: current capability and open requirement
+
+Helping detect and resolve drift is a core requirement: changes in the
+accepted spec must identify affected implementation and verification,
+and remaining mismatches must stay explicit until resolved. Current
+tooling supplies partial signals: structural findings, changes from
+seeded files, and checks of declared evidence links. It does not provide
+general semantic spec/code conformance or automatic scientific
+adjudication. Routing scores, matching checksums, and passing tests are
+distinct evidence; none alone accepts a spec or clears drift.
 
 ## Offline evidence-link checks
 
@@ -173,13 +207,43 @@ Standard 0.1 includes:
 `detect_agentic_context_profiles()` reports evidence for candidate
 profiles but does not silently select or apply them.
 
-## Scope
+## Optional routing evaluation
+
+Live agentic-routing evaluation is an optional connected capability. It
+requires:
+
+- a separately installed Codex CLI;
+- an authenticated Codex CLI session;
+- outbound connectivity to the Codex service; and
+- permission under the computer’s application, endpoint, identity, and
+  network policies.
+
+On Windows, OpenAI’s standalone installer installs into the user profile
+and does not require npm:
+
+``` powershell
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+```
+
+Restart the R IDE after installation, then run:
+
+``` r
+check_agentic_routing_prerequisites(path = ".")
+```
+
+The diagnostic also discovers the standard user-local Windows
+installation when an IDE has a stale `PATH`. It does not install
+software, authenticate, contact a model, or consume model usage. On
+managed or disconnected equipment, live execution may remain prohibited
+even when package installation succeeds. `{reproducibleai}` reports that
+limitation and retains its offline functionality; it never attempts to
+bypass organizational controls.
 
 The agentic-routing evaluation API defines private competency questions,
 runs fresh read-only `codex exec` sessions, scores evidence routing and
 expected answer content, and writes aggregate health reports.
 
-The user workflow is presented as three connected articles:
+This optional evaluation workflow has three connected articles:
 
 1.  [Review and freeze the
     benchmark](https://mvr-gis.github.io/reproducibleai/articles/review-agentic-routing-benchmarks.html)

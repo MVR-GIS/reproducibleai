@@ -2,6 +2,10 @@
 
 Define artifact authority, lifecycle, review expectations, and information-handling rules here. Governance explains when context must be created, updated, superseded, or removed.
 
+Read the [standing purpose and requirements](../goals/project-purpose.md)
+before interpreting policies. Lean governance reduces clerical burden while
+preserving expert authorship, prior specification review, and verification.
+
 ## Maintained policies
 
 - `artifact-lifecycle.md`: authority and lifecycle of durable context.

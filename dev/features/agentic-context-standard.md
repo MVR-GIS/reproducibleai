@@ -15,10 +15,13 @@ workflows.
 3. Review the created `AGENTS.md`, routed artifacts, and manifest.
 4. Run `validate_agentic_context()`.
 
-After setup, the base scaffold routes new/unclear intent and joining existing
-work to `dev/workflows/conversational-onboarding.md`. The agent maintains context
-through ordinary task conversation; evidence-ledger or reference-manager setup
-is not an onboarding prerequisite. See [invisible onboarding](invisible-onboarding.md).
+After setup, populate and review the governing project goals and requirements;
+structural validation does not establish requirements readiness or human
+acceptance. The base scaffold routes requirements elicitation, onboarding
+pilots, and missing intent to `dev/workflows/conversational-onboarding.md`.
+Conversation produces reviewable documentation before feature implementation;
+evidence-ledger or reference-manager setup is not a prerequisite. See
+[invisible onboarding](invisible-onboarding.md).
 
 ### Existing repository
 
@@ -27,6 +30,9 @@ is not an onboarding prerequisite. See [invisible onboarding](invisible-onboardi
 3. Resolve manual-review items.
 4. Apply the reviewed plan with explicit approval.
 5. Review the durable migration report and Git diff.
+6. Reconcile migrated requirements with expert intent and obtain acceptance of
+   the governing spec before feature implementation. Filesystem migration
+   approval does not establish design/scientific acceptance.
 
 ### Continuous validation
 

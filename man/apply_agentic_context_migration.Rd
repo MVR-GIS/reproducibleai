@@ -21,3 +21,9 @@ Creates replacement content, validates the new structure, and only then
 removes superseded legacy files. Files requiring manual review prevent
 application.
 }
+\details{
+Approval here authorizes the reviewed filesystem migration. It does
+not accept the scientific or design content of migrated documents or authorize
+feature implementation. Inspect the resulting goals/specification with the
+project experts and resolve substantive gaps before implementing features.
+}

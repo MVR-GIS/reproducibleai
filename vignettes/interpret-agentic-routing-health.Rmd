@@ -11,6 +11,12 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
+This optional evaluation supports the documentation-first workflow. Establish
+and review the [governing spec](agentic-context.html) before evaluating its
+recoverability. Routing/answer scores assess selected benchmark behavior; they
+do not accept project requirements, prove implementation conformance, or certify
+scientific adequacy.
+
 This is Step 3 of the `{reproducibleai}` agentic-routing workflow:
 
 1. [Review and freeze the competency benchmark](review-agentic-routing-benchmarks.html).

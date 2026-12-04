@@ -10,6 +10,8 @@
   : Create a flat competency-review table
 - [`check_agentic_routing_prerequisites()`](https://mvr-gis.github.io/reproducibleai/reference/check_agentic_routing_prerequisites.md)
   : Check local prerequisites for live agentic-routing evaluation
+- [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
+  : Check explicitly declared context evidence offline
 - [`derive_agentic_routing_questions()`](https://mvr-gis.github.io/reproducibleai/reference/derive_agentic_routing_questions.md)
   : Derive competency questions from durable development context
 - [`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)

@@ -1,5 +1,11 @@
 # Brainstorming Context Handoff: Extending `reproducibleai`
 
+Section 1's durable intent is now maintained in
+`dev/goals/project-purpose.md` under Purpose and Governing requirements and design
+boundaries. Read that standing owner before feature workflows. This handoff
+retains original source intent and historical progress, not the sole route to
+the project's primary goals.
+
 Current priority: `dev/features/invisible-onboarding.md`. Evidence/reference work
 is paused by maintainer direction and saved in
 `dev/checkpoints/current/context-evidence-paused.md`, including the selected

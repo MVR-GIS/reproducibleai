@@ -3,6 +3,13 @@
 #' Creates a versioned repository context structure centered on `AGENTS.md` and
 #' durable artifacts under `dev/`. Existing files are never overwritten.
 #'
+#' @details This installs a documentation foundation, not a completed or accepted
+#' specification. Next help the project experts populate goals, requirements,
+#' domain meanings, constraints, and acceptance criteria through the seeded
+#' conversational workflow. Present the written spec for expert review before
+#' feature implementation. Code and tests then follow that accepted spec.
+#' Re-running setup does not upgrade differing repository-owned instructions.
+#'
 #' @param path Existing repository root.
 #' @param profiles Character vector of profiles. `base` is always included.
 #' @param quiet Suppress progress messages.
@@ -235,6 +242,11 @@ plan_agentic_context_migration <- function(path = ".", profiles = NULL) {
 #' removes superseded legacy files. Files requiring manual review prevent
 #' application.
 #'
+#' @details Approval here authorizes the reviewed filesystem migration. It does
+#' not accept the scientific or design content of migrated documents or authorize
+#' feature implementation. Inspect the resulting goals/specification with the
+#' project experts and resolve substantive gaps before implementing features.
+#'
 #' @param plan A plan returned by `plan_agentic_context_migration()`.
 #' @param approved Must be `TRUE`.
 #' @param quiet Suppress progress messages.
@@ -371,6 +383,12 @@ apply_agentic_context_migration <- function(plan,
 #' content.
 #'
 #' @param path Existing repository root.
+#' @details A valid scaffold can still contain empty, contradictory, or
+#' unreviewed requirements. `valid = TRUE` and `strict = TRUE` establish the
+#' documented structural checks only. They do not approve a specification,
+#' demonstrate code conformance, or clear semantic drift. Review the written
+#' specification and verify affected implementation separately.
+#'
 #' @param strict When `TRUE`, error if validation errors are found.
 #'
 #' @return An object of class `agentic_context_validation`.

@@ -1,7 +1,7 @@
 # Human-agent collaboration and decision governance
 
 - Status: accepted for lean manual deployment
-- Updated: 2026-09-03
+- Updated: 2026-12-04
 - Governing decision: `dev/decisions/adr-0010-lean-human-agent-collaboration.md`
 
 ## Purpose
@@ -33,6 +33,12 @@ broad synthesis. Move toward a repository agent for code, history,
 dependencies, multi-repository state, implementation, or verification.
 
 ## Four dispositions
+
+Read the project's governing purpose and requirements before choosing a
+disposition. For this package these are in `../goals/project-purpose.md`.
+Documentation-first requirements development and human acceptance are not
+waived by proportionality or a clear implementation path. Routine execution
+under accepted requirements remains distinct from developing those requirements.
 
 - **Proceed** when the outcome is authorized and established behavior governs
   the work.

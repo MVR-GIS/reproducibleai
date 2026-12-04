@@ -7,6 +7,14 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+## Role in documentation-first development
+
+An SBOM preserves dependency/environment evidence supporting reproducible
+implementation and verification under an accepted specification. It does not
+establish the scientific requirements or their acceptance. Start with the
+[documentation-first workflow](agentic-context.html); use this optional workflow
+when environment provenance is part of the project's requirements.
+
 ## Purpose
 
 This vignette documents how to configure an **R package repository** to generate a

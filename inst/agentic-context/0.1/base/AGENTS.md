@@ -4,18 +4,31 @@
 
 `{{REPOSITORY_NAME}}` is the current repository. Treat its code, tests, configuration, and maintained documentation as the authoritative evidence for repository-local behavior.
 
+Project experts own the intent. Help them write and review the specification;
+derive design, implementation, tests, and verification from the accepted written
+requirements. Update and review those requirements when intent changes.
+Accepted spec changes require affected implementation and verification to catch
+up; keep remaining mismatches explicit until reconciled.
+
+Before choosing a workflow or changing behavior, read `dev/goals/README.md` and
+the governing purpose/requirements it identifies, then the owning feature or
+contract. A feature workflow must not weaken project goals. Legacy code is
+evidence of implemented behavior, not automatically accepted design intent.
+
 ## Always-applicable rules
 
 - Inspect repository and Git evidence before making consequential changes.
 - Keep this file concise; route detailed knowledge into maintained artifacts under `dev/`.
 - Preserve unrelated user changes and keep work within the requested repository scope.
 - Distinguish verified evidence, reasonable inference, and unknowns.
+- Treat natural-language requirements, routes, and workflows as functional inputs to the agent loop. Review their permitted actions, authority, consistency, and failure cases; structural validity alone does not demonstrate effective behavior.
 - Use the practitioner's task language; do not require knowledge of the scaffold layout or process terminology to begin useful work.
+- Before feature implementation, establish and populate the project documentation, present the governing requirements for human acceptance, and work under those accepted documents. Conversation alone is not a substitute.
 - Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.
 
 ## Conditional context routes
 
-- New or unclear intent, joining existing work, or missing requirements: `dev/workflows/conversational-onboarding.md`.
+- Requirements elicitation, onboarding/pilots (even with a clear example task), joining existing work, or missing intent: `dev/workflows/conversational-onboarding.md`.
 - Goals, scope, or success criteria: `dev/goals/`
 - Architecture, dependencies, or ownership boundaries: `dev/architecture/`
 - Consequential and durable choices: `dev/decisions/`
@@ -30,7 +43,7 @@ Full session transcripts are not normal context sources. Use maintained durable 
 
 ## Completion governance
 
-Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.
+Establish the accepted governing specification before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.
 
 ## Verification and information governance
 

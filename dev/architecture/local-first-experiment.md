@@ -1,5 +1,11 @@
 # Local-first architecture experiment
 
+Status: historical experiment/POC, retained as context rather than a current
+package-wide requirement or instruction to deploy a runtime. Read
+`dev/goals/project-purpose.md` and `dev/architecture/design.md` for the governing
+purpose and current system boundary. Referenced runtime artifacts may no longer
+exist; this record does not establish an implemented package capability.
+
 Status: historical experiment retained as architecture evidence, not as the
 current agentic-context design.
 

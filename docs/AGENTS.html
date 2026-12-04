@@ -15,15 +15,16 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="articles/agentic-context.html">Documentation first</a></li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/rep-research-ai.html">Reproducible Research with AI</a></li>
-    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Step 1: Review the benchmark</a></li>
-    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Step 2: Run the evaluation</a></li>
-    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Step 3: Interpret routing health</a></li>
-    <li><a class="dropdown-item" href="articles/agentic-context.html">Durable agentic context for a repository</a></li>
-    <li><a class="dropdown-item" href="articles/sbom.html">SBOM for R Package Repositories</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/agentic-context.html">Start here: write and review the spec</a></li>
+    <li><a class="dropdown-item" href="articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
+    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
+    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
+    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
+    <li><a class="dropdown-item" href="articles/sbom.html">SBOM and environment provenance</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -45,6 +46,8 @@
 <div class="section level2">
 <h2 id="identity-and-scope">Identity and scope<a class="anchor" aria-label="anchor" href="#identity-and-scope"></a></h2>
 <p><code>reproducibleai</code> is the current repository. Treat its code, tests, configuration, and maintained documentation as the authoritative evidence for repository-local behavior.</p>
+<p><strong>Help experts write the spec. Let the spec govern the work.</strong></p>
+<p>This package helps experts author authoritative written specifications for scientific-grade agentic development. Expert-reviewed specifications govern design, implementation, tests, verification, and derived documentation. When intent changes, update and review the specification before implementing the change. An accepted spec change requires affected code and verification to catch up; keep any remaining mismatch explicit. Before choosing a workflow or changing behavior, read <strong>Purpose</strong> and <strong>Governing requirements and design boundaries</strong> in <code>dev/goals/project-purpose.md</code>, then the owning feature/contract. A feature workflow must not weaken those goals.</p>
 </div>
 <div class="section level2">
 <h2 id="always-applicable-rules">Always-applicable rules<a class="anchor" aria-label="anchor" href="#always-applicable-rules"></a></h2>
@@ -52,11 +55,15 @@
 <li>Keep this file concise; route detailed knowledge into maintained artifacts under <code>dev/</code>.</li>
 <li>Preserve unrelated user changes and keep work within the requested repository scope.</li>
 <li>Distinguish verified evidence, reasonable inference, and unknowns.</li>
+<li>Treat requirements, routes, and workflows as functional inputs to the agent loop: review their permitted actions, authority, consistency, and failure cases. Defects can affect scientific outcomes despite passing package tests.</li>
+<li>Use the practitioner’s task language; do not require knowledge of the scaffold layout or process terminology to begin useful work.</li>
+<li>Before feature implementation, establish and populate the project documentation, present the governing requirements for human acceptance, and work under those accepted documents. Conversation alone is not a substitute.</li>
+<li>Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="conditional-context-routes">Conditional context routes<a class="anchor" aria-label="anchor" href="#conditional-context-routes"></a></h2>
-<ul><li>Goals, scope, or success criteria: <code>dev/goals/</code>
-</li>
+<ul><li>Requirements elicitation, onboarding/pilots (even with a clear example task), joining existing work, or missing intent: <code>dev/workflows/conversational-onboarding.md</code>.</li>
+<li>Governing purpose, scope, and success criteria: <code>dev/goals/project-purpose.md</code>; current priorities and progress: <code>dev/goals/project-plan.md</code>.</li>
 <li>Architecture, dependencies, or ownership boundaries: <code>dev/architecture/</code>
 </li>
 <li>Consequential and durable choices: <code>dev/decisions/</code>
@@ -67,19 +74,20 @@
 </li>
 <li>Exact structural contracts: <code>dev/schemas/</code>
 </li>
+<li>Claim/source review and offline evidence checks: <code>dev/workflows/check-context-evidence.md</code>, then the linked evidence contract and owning claim artifacts.</li>
+<li>Specification/code/workflow drift and reconciliation tooling: <code>dev/features/requirements-and-domain-context.md</code>, under Drift detection and resolution; distinguish the core requirement, draft behavior, and current checker limits.</li>
 <li>Cohesive user-visible capabilities: <code>dev/features/</code>
 </li>
 <li>Resumable unfinished work: <code>dev/checkpoints/current/</code>
 </li>
-<li>R package API, implementation, documentation, or tests: <code>DESCRIPTION</code>, <code>NAMESPACE</code>, <code>R/</code>, <code>man/</code>, <code>tests/testthat/</code>, and <code>dev/workflows/r-package-development.md</code>
-</li>
+<li>R package code, dependencies, tests, documentation, build/check tooling or development automation: read <code>dev/workflows/r-package-development.md</code> before choosing tools or editing; inspect the relevant package sources and metadata.</li>
 <li>Agentic-routing questions, experiments, scoring, or reports: <code>dev/features/agentic-routing-evaluation.md</code>, <code>dev/schemas/project-schemas.md</code>, and <code>dev/workflows/agentic-routing-evaluation.md</code>
 </li>
 </ul><p>Full session transcripts are not normal context sources. Use maintained durable artifacts and concise checkpoints.</p>
 </div>
 <div class="section level2">
 <h2 id="completion-governance">Completion governance<a class="anchor" aria-label="anchor" href="#completion-governance"></a></h2>
-<p>Before declaring meaningful work complete, determine whether it changed goals, architecture, a durable decision, a schema or interface, a repeatable workflow, feature behavior, or resumable state. Update the applicable durable artifact. Create a checkpoint only when useful unfinished state remains.</p>
+<p>Establish the accepted governing specification before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.</p>
 </div>
 <div class="section level2">
 <h2 id="verification-and-information-governance">Verification and information governance<a class="anchor" aria-label="anchor" href="#verification-and-information-governance"></a></h2>

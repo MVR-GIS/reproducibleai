@@ -3,6 +3,10 @@
 ## Status
 Accepted
 
+Capability status: this accepted design intent is not an implemented public
+parameterized-help API in the current package. It does not replace the governing
+purpose in `../goals/project-purpose.md` or authorize implementation on its own.
+
 ## Context
 The team has developed and validated a contextual-help pattern in a `golem`-based Shiny app in which help content is stored as structured package data, referenced by stable IDs, and composed into multiple UI surfaces through reusable rendering helpers.
 

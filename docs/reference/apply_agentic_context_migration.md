@@ -28,3 +28,11 @@ apply_agentic_context_migration(plan, approved = FALSE, quiet = FALSE)
 ## Value
 
 An object of class `agentic_context_migration_result`.
+
+## Details
+
+Approval here authorizes the reviewed filesystem migration. It does not
+accept the scientific or design content of migrated documents or
+authorize feature implementation. Inspect the resulting
+goals/specification with the project experts and resolve substantive
+gaps before implementing features.

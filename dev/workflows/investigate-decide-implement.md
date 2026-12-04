@@ -12,11 +12,18 @@ in `complete-development-task.md`.
 
 Identify what is actually missing:
 
+First recover the governing project purpose and owning requirements through
+`AGENTS.md`. If the task is requirements development, or the documentation
+foundation/acceptance is absent, use `conversational-onboarding.md` before
+implementation. A technical answer to a domain question does not itself satisfy
+that documentation task.
+
 - intent, professional judgment, visual assessment, or broad synthesis:
   **consult the human or use a reasoning environment**;
 - current code, history, dependencies, or cross-repository impact:
   **use the repository agent**;
-- neither: **proceed with implementation**.
+- neither, with accepted governing requirements and implementation authority:
+  **proceed with implementation**.
 
 Do not begin a broad investigation merely because the topic is scientific.
 Ask a focused human question early when tacit expertise can determine the
@@ -78,7 +85,8 @@ avoid copying definitions or creating a parallel requirements registry.
 
 ### 6. Implement and verify
 
-Return to the repository agent when the decision and scope are clear. Implement
+Return to the repository agent when the governing documentation is accepted,
+the decision and scope are clear, and implementation is authorized. Implement
 the smallest coherent change, run checks proportionate to risk, and report the
 outcome and any material remaining uncertainty.
 

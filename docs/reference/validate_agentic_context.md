@@ -23,3 +23,11 @@ validate_agentic_context(path = ".", strict = FALSE)
 ## Value
 
 An object of class `agentic_context_validation`.
+
+## Details
+
+A valid scaffold can still contain empty, contradictory, or unreviewed
+requirements. `valid = TRUE` and `strict = TRUE` establish the
+documented structural checks only. They do not approve a specification,
+demonstrate code conformance, or clear semantic drift. Review the
+written specification and verify affected implementation separately.

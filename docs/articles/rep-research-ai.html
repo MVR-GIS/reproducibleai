@@ -31,16 +31,17 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/agentic-context.html">Documentation first</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/rep-research-ai.html">Reproducible Research with AI</a></li>
-    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Step 1: Review the benchmark</a></li>
-    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Step 2: Run the evaluation</a></li>
-    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Step 3: Interpret routing health</a></li>
-    <li><a class="dropdown-item" href="../articles/agentic-context.html">Durable agentic context for a repository</a></li>
-    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM for R Package Repositories</a></li>
+<li><a class="dropdown-item" href="../articles/agentic-context.html">Start here: write and review the spec</a></li>
+    <li><a class="dropdown-item" href="../articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
+    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
+    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
+    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM and environment provenance</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -71,6 +72,16 @@
 
     
     
+<p><strong>Help experts write the spec. Let the spec govern the
+work.</strong></p>
+<p>This is the organizing principle of <code>reproducibleai</code>.
+AI-assisted elicitation helps experts express their reasoning as durable
+written specifications. Expert review precedes feature implementation;
+design, code, tests, and verification flow from the accepted
+specification. Changed requirements create reconciliation work until
+implementation catches up. This article explains the original purpose;
+<a href="agentic-context.html">the documentation-first guide</a> shows
+how to put it into practice.</p>
 <div class="section level3">
 <h3 id="the-reproducibility-problem-did-not-begin-with-ai">The reproducibility problem did not begin with AI<a class="anchor" aria-label="anchor" href="#the-reproducibility-problem-did-not-begin-with-ai"></a>
 </h3>
@@ -224,8 +235,9 @@ process can suppress capabilities that make agentic tools useful in the
 first place.</p>
 <p><code>reproducibleai</code> therefore favors lightweight governance.
 The objective is not to dictate exactly how an agent investigates a
-problem. Instead, governance concentrates on what must survive the
-session:</p>
+problem. Instead, governance concentrates on the written requirements
+that govern the work before execution, and the evidence that must
+survive the session:</p>
 <ul>
 <li>consequential analyst intent</li>
 <li>authoritative requirements</li>
@@ -447,10 +459,11 @@ identifiable home.</p></li>
 <li><p><strong>Give AI agents concise routing instructions.</strong>
 Agents should be able to discover authoritative context without
 receiving the entire project history in a prompt.</p></li>
-<li><p><strong>Make documentation part of normal agent-assisted
-work.</strong> When consequential intent, decisions, requirements, or
-constraints emerge, agents should help curate them into durable
-artifacts.</p></li>
+<li><p><strong>Help experts write the governing spec first.</strong>
+Elicit and draft consequential intent, decisions, requirements, and
+constraints in their owning artifacts, then obtain expert review before
+implementation. Verification and implementation updates maintain that
+spec rather than reconstructing it afterward.</p></li>
 <li><p><strong>Keep ephemeral reasoning distinct from authoritative
 knowledge.</strong> Conversations and exploratory outputs should not
 silently become project truth.</p></li>
@@ -471,9 +484,10 @@ generalized into tooling.</p></li>
 <p>These ideas are being developed through practical scientific software
 and data-engineering work rather than as a purely theoretical
 AI-governance exercise. A useful development cycle has proven to be:</p>
-<p><strong>real project need → AI-assisted work → durable context →
-fresh-session recovery → observed failure → improved context → reusable
-tooling</strong></p>
+<p><strong>real project need → expert-authored written spec with AI
+assistance → review → governed implementation and verification →
+fresh-session recovery → observed gaps/drift → reviewed spec/tooling
+improvements</strong></p>
 <ul>
 <li>The project consuming the tooling acts as a proving ground.</li>
 <li>If a new AI session cannot understand an important design decision,

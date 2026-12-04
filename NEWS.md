@@ -1,8 +1,13 @@
 # reproducibleai (development version)
 
-* New scaffolds include conversational-onboarding guidance: read known context,
-  ask a small number of material questions in ordinary language, and maintain
-  the appropriate artifacts while working. Existing owned files remain protected.
+* Clarified the original documentation-first purpose across goals, agent routes,
+  artifact authority, public guidance, and scaffold templates: help experts write
+  and review the specification before feature implementation; derive code/tests
+  from that spec and reconcile drift when it changes. This is not a new package
+  direction or a claim of automated semantic enforcement.
+* New scaffolds include conversational requirements-development guidance.
+  Structural setup/validation does not establish specification readiness or
+  expert acceptance. Existing owned files remain protected.
 * Added opt-in `check_context_evidence()` for caller-declared claim/source links,
   with offline local-file/checksum diagnostics and explicit unresolved or
   externally unchecked evidence. No new dependency or scaffold change is required.

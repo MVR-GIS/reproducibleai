@@ -1,5 +1,17 @@
 # Reproducible Research in the Age of AI Agents
 
+**Help experts write the spec. Let the spec govern the work.**
+
+This is the organizing principle of `reproducibleai`. AI-assisted
+elicitation helps experts express their reasoning as durable written
+specifications. Expert review precedes feature implementation; design,
+code, tests, and verification flow from the accepted specification.
+Changed requirements create reconciliation work until implementation
+catches up. This article explains the original purpose; [the
+documentation-first
+guide](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.md)
+shows how to put it into practice.
+
 ### The reproducibility problem did not begin with AI
 
 Reproducible research has transformed scientific computing. Modern
@@ -152,7 +164,8 @@ first place.
 
 `reproducibleai` therefore favors lightweight governance. The objective
 is not to dictate exactly how an agent investigates a problem. Instead,
-governance concentrates on what must survive the session:
+governance concentrates on the written requirements that govern the work
+before execution, and the evidence that must survive the session:
 
 - consequential analyst intent
 - authoritative requirements
@@ -382,9 +395,11 @@ is:
     able to discover authoritative context without receiving the entire
     project history in a prompt.
 
-3.  **Make documentation part of normal agent-assisted work.** When
-    consequential intent, decisions, requirements, or constraints
-    emerge, agents should help curate them into durable artifacts.
+3.  **Help experts write the governing spec first.** Elicit and draft
+    consequential intent, decisions, requirements, and constraints in
+    their owning artifacts, then obtain expert review before
+    implementation. Verification and implementation updates maintain
+    that spec rather than reconstructing it afterward.
 
 4.  **Keep ephemeral reasoning distinct from authoritative knowledge.**
     Conversations and exploratory outputs should not silently become
@@ -408,8 +423,9 @@ These ideas are being developed through practical scientific software
 and data-engineering work rather than as a purely theoretical
 AI-governance exercise. A useful development cycle has proven to be:
 
-**real project need → AI-assisted work → durable context → fresh-session
-recovery → observed failure → improved context → reusable tooling**
+**real project need → expert-authored written spec with AI assistance →
+review → governed implementation and verification → fresh-session
+recovery → observed gaps/drift → reviewed spec/tooling improvements**
 
 - The project consuming the tooling acts as a proving ground.
 - If a new AI session cannot understand an important design decision,

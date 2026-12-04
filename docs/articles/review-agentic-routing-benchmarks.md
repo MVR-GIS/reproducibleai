@@ -1,5 +1,12 @@
 # Agentic routing, Step 1: Review the benchmark
 
+This optional evaluation supports the documentation-first workflow.
+Establish and review the [governing
+spec](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.md)
+before evaluating its recoverability. Routing/answer scores assess
+selected benchmark behavior; they do not accept project requirements,
+prove implementation conformance, or certify scientific adequacy.
+
 This is Step 1 of the
 [reproducibleai](https://mvr-gis.github.io/reproducibleai/)
 agentic-routing workflow:

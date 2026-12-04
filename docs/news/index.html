@@ -15,15 +15,16 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/agentic-context.html">Documentation first</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/rep-research-ai.html">Reproducible Research with AI</a></li>
-    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Step 1: Review the benchmark</a></li>
-    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Step 2: Run the evaluation</a></li>
-    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Step 3: Interpret routing health</a></li>
-    <li><a class="dropdown-item" href="../articles/agentic-context.html">Durable agentic context for a repository</a></li>
-    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM for R Package Repositories</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/agentic-context.html">Start here: write and review the spec</a></li>
+    <li><a class="dropdown-item" href="../articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
+    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
+    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
+    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM and environment provenance</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -40,6 +41,14 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="reproducibleai-development-version">reproducibleai (development version)<a class="anchor" aria-label="anchor" href="#reproducibleai-development-version"></a></h2>
+<ul><li>Clarified the original documentation-first purpose across goals, agent routes, artifact authority, public guidance, and scaffold templates: help experts write and review the specification before feature implementation; derive code/tests from that spec and reconcile drift when it changes. This is not a new package direction or a claim of automated semantic enforcement.</li>
+<li>New scaffolds include conversational requirements-development guidance. Structural setup/validation does not establish specification readiness or expert acceptance. Existing owned files remain protected.</li>
+<li>Added opt-in <code><a href="../reference/check_context_evidence.html">check_context_evidence()</a></code> for caller-declared claim/source links, with offline local-file/checksum diagnostics and explicit unresolved or externally unchecked evidence. No new dependency or scaffold change is required.</li>
+<li>Migration application now refreshes Git eligibility before scaffold writes, rejecting sources untracked or modified in the index after planning.</li>
+<li>Tightened external evidence identifiers with bounded HTTP(S), DOI, and URN structural checks while preserving explicit externally-unchecked results.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2026.07.25.9000" id="reproducibleai-202607259000">reproducibleai 2026.07.25.9000<a class="anchor" aria-label="anchor" href="#reproducibleai-202607259000"></a></h2>
 <div class="section level4">

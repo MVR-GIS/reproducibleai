@@ -1,5 +1,13 @@
 # Agentic-context standard 0.1 design
 
+## Governing purpose
+
+Read [project purpose and requirements](../goals/project-purpose.md) first.
+Help experts write the spec, then let the spec govern scientific-grade agentic
+development. The deterministic
+standard supplies a documentation foundation; the agent platform assists expert
+authorship and executes within reviewed requirements.
+
 ## System boundary
 
 `{reproducibleai}` owns generic, deterministic R functions and versioned static
@@ -14,10 +22,11 @@ policy. Model execution and routing evaluation are not part of standard 0.1.
 ```text
 task prompt
   -> applicable AGENTS.md
-  -> conditional route
-  -> maintained repository evidence
-  -> implementation and verification
-  -> durable artifact update
+  -> governing purpose and owning specification
+  -> inspect evidence, elicit gaps, draft/review missing requirements
+  -> accepted written specification and implementation authority
+  -> implementation and verification against that specification
+  -> reconcile drift; update evidence and unresolved status
   -> checkpoint only when unfinished work must resume
 ```
 
@@ -27,7 +36,9 @@ checkpoints live under `dev/`. Full transcripts are not working context.
 
 The base template's conversational-onboarding route connects ordinary task
 language to that model. The agent inspects available context, elicits only
-material missing intent, and updates existing owning artifacts while working.
+material missing intent, and populates the owning specification for expert
+review before implementation. An empty scaffold or clear example task does not
+establish requirements readiness.
 This is additive guidance for new scaffolds, not a conversation interceptor or
 a new required structural-validation rule. Existing repository-owned guidance
 remains protected and requires reviewed edits to adopt the procedure.
@@ -93,7 +104,11 @@ Errors cover missing structural requirements, missing routes, unsupported
 versions, and missing seeded files. Warnings cover repository-owned drift and
 remaining legacy context.
 
-Validation evaluates structure, not scientific correctness or semantic quality.
+Validation evaluates structure, not expert acceptance, requirements completeness,
+implementation conformance, scientific correctness, or semantic quality. Helping
+detect and resolve drift is a core tooling requirement; current seed/checksum
+signals are partial capabilities. The detailed capability draft belongs in
+`../features/requirements-and-domain-context.md`, not in the structural validator.
 
 ## Routing-evaluation layer
 

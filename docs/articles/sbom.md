@@ -1,5 +1,15 @@
 # SBOM for R Package Repositories (renv + GitHub Actions)
 
+## Role in documentation-first development
+
+An SBOM preserves dependency/environment evidence supporting
+reproducible implementation and verification under an accepted
+specification. It does not establish the scientific requirements or
+their acceptance. Start with the [documentation-first
+workflow](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.md);
+use this optional workflow when environment provenance is part of the
+project’s requirements.
+
 ## Purpose
 
 This vignette documents how to configure an **R package repository** to

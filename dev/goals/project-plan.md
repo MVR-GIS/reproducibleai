@@ -1,21 +1,30 @@
 # Project plan
 
-## Purpose
-
-Develop `{reproducibleai}` as the reusable implementation of durable agentic
-context, human-agent decision governance, and quantitative evaluation of how
-effectively agents use that context.
+The standing [project purpose and governing requirements](project-purpose.md)
+govern this plan. This file records current priorities and progress, not a
+replacement statement of package purpose.
 
 ## Current objective
 
-Prioritize [invisible onboarding](../features/invisible-onboarding.md): a
-practitioner describes a task in ordinary language while the repository-aware
-agent reads available context, asks a small number of useful questions, and
-maintains the appropriate artifacts without teaching the framework first.
-The first increment supplies discoverable conversational guidance for this
-repository and new scaffolds, with no new execution engine or evidence prerequisite.
-Actual practitioner use should now identify confusing questions, repeated context
-requests, unnecessary delays, or meaningful requirements that were not captured.
+Prioritize [conversational requirements development](../features/invisible-onboarding.md).
+Establish the target project's documentation framework first, elicit durable
+design requirements through ordinary conversation, populate the owning artifacts,
+and present them for human acceptance before implementation. Accepted documents
+must govern subsequent work; agent confidence and passing tests cannot replace
+review of design intent.
+
+The RegionalCurve pilot failed this sequence: the assistant implemented curves
+before establishing its framework or presenting requirements for acceptance.
+Those edits remain uncommitted and unaccepted. Stop implementation and recover
+through `dev/checkpoints/current/onboarding-pilot-recovery.md`. Corrected guidance
+is in place, but a documentation-first pilot is still needed. Do not treat
+synthetic output correctness or scaffold tests as validation of this behavior.
+
+The [two-audience evaluation protocol](../features/agentic-routing-evaluation.md#draft-extension-evaluate-both-audiences-against-one-specification)
+is drafted for review: shared fixed scenarios and deterministic scoring, with
+separate human-comprehension and observed-agent-behavior results. It does not
+authorize experiments or implement a new runner. The package-wide documentation
+review is recorded in `../governance/documentation-first-review.md`.
 
 ## Paused evidence/reference work
 
@@ -72,7 +81,8 @@ The revised manual guidance addresses those gaps without changing Standard
 
 ## Human-agent collaboration acceptance criteria
 
-- Routine implementation proceeds without unnecessary human escalation.
+- Routine implementation under accepted, documented requirements proceeds
+  without unnecessary human escalation; this does not bypass requirements review.
 - Tacit expertise, intent, and visual or professional judgment trigger early,
   focused consultation rather than substitute investigation.
 - Reasoning-environment and repository-agent handoffs state the objective,

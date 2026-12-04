@@ -1,8 +1,15 @@
 # ADR-0013: Prioritize conversational onboarding for adoption
 
-- Status: accepted for an initial guidance implementation
+- Status: corrected by explicit maintainer clarification on 2026-12-04; initial implementation failed the intended documentation-first sequence
 - Date: 2026-12-04
 - Authority: maintainer reprioritization from context evidence to invisible onboarding
+
+## Clarified intent
+
+The documentation-first sequence clarifies the handoff's original purpose; it
+is not a change in package direction. The rejected procedure was an incorrect
+translation of that purpose. The standing owner is
+`dev/goals/project-purpose.md`; this record is not a second purpose specification.
 
 ## Context
 
@@ -15,10 +22,12 @@ new scaffolds do not carry a focused conversational-onboarding procedure.
 
 Make natural task conversation the first adoption improvement. Provide one
 concise workflow, route to it from local and newly seeded `AGENTS.md`, and connect
-it to the normal development workflow. The agent reads existing evidence, asks
-one or two material questions, proceeds when authorized behavior is clear, and
-maintains existing artifacts as part of the work. Consequential assumptions
-remain visible and accountable human judgment remains necessary.
+it to the normal development workflow. The agent establishes the documentation framework first, reads existing
+evidence, elicits requirements through focused questions, and populates the
+owning project artifacts. It presents those documents for human acceptance
+before feature implementation. Accepted documentation governs subsequent work;
+new design gaps return to documentation and review. The initial implementation
+incorrectly treated documentation as a byproduct and was rejected in the pilot.
 
 Distribute this as additive guidance for new scaffolds. It adds no public R API,
 profile, manifest field, validation rule, or new required structural category.
@@ -29,9 +38,10 @@ structural/version contract is unchanged.
 
 ## Consequences
 
-Practitioners need not complete forms or decide where to file knowledge before
-work starts. The platform's existing conversation/file capabilities perform the
-work; no interception engine, transcript store, readiness score, or mandatory
+Practitioners express and review requirements in ordinary language while the
+agent organizes them in the framework. Human review of durable documentation
+precedes feature implementation. The platform's conversation/file capabilities
+support this work; no interception engine, transcript store, readiness score, or mandatory
 evidence CSV is introduced. Template structure and non-overwrite behavior can be
 checked deterministically; naturalness and actual adoption benefit still need
 practitioner feedback. This implementation does not claim a new live benchmark.

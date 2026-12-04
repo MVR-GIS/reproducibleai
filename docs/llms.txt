@@ -1,16 +1,69 @@
 # reproducibleai
 
-[reproducibleai](https://mvr-gis.github.io/reproducibleai/) creates,
-migrates, and validates durable repository context for reproducible
-AI-assisted development. Instead of copying chat instructions and
-preserving transcripts as working context, it creates a concise root
-`AGENTS.md` that routes work into maintained artifacts under `dev/`.
+**Help experts write the spec. Let the spec govern the work.**
+
+[reproducibleai](https://mvr-gis.github.io/reproducibleai/) helps domain
+experts turn their knowledge, reasoning, and authoritative sources into
+durable written specifications for scientific-grade agentic development.
+AI helps elicit, organize, and draft; experts own the intent and review
+the specification. Design, code, tests, and verification then flow from
+the accepted written spec. Changes in intent return to the spec for
+review before implementation changes.
+
+An accepted spec change requires affected code, tests, and derived
+documentation to catch up. Remaining mismatches stay explicit until
+reconciled and verified.
+
+The specification preserves meanings, units, assumptions, constraints,
+source authority, applicability limits, and acceptance criteria. One
+human- and machine-readable artifact set lets fresh sessions recover
+that reasoning and supports agent autonomy within reviewed boundaries.
+The agent platform handles execution; this framework helps experts
+define and preserve what governs it.
+
+The package creates, migrates, and validates durable repository context
+for reproducible AI-assisted development. Instead of copying chat
+instructions and preserving transcripts as working context, it creates a
+concise root `AGENTS.md` that routes work into maintained artifacts
+under `dev/`.
 
 The standard separates standing instructions from goals, architecture,
 decisions, governance, workflows, schemas, feature specifications, and
 concise checkpoints. Git preserves superseded history. The package can
 also measure how effectively Codex follows those routes across repeated
 isolated runs.
+
+## The documentation-first workflow
+
+The written specification is the maintained set of project goals,
+feature requirements, domain meanings, decisions, constraints, and
+acceptance criteria. It can span linked artifacts; the framework does
+not require one giant spec.
+
+| Stage | What must exist before moving on |
+|----|----|
+| Establish the foundation | An accessible repository and appropriate scaffold, preserving existing work. A valid scaffold is a place to write requirements, not evidence they are ready. |
+| Help experts write the spec | Durable drafts that distinguish expert intent, source authority, observed legacy behavior, proposals, and open questions. |
+| Review the spec | Experts can inspect and correct the actual documents; governing requirements are accepted for the bounded change. |
+| Implement from the spec | Authorized design, code, data, and tests derived from accepted requirements. Reuse those requirements without repeating an interview for routine work. |
+| Verify and reconcile | Evidence that the work meets the current spec, with remaining mismatches explicit. Spec amendments return to review; affected code and tests must catch up. |
+
+**Implementation follows the reviewed spec. Documentation written
+afterward does not substitute for that review.** The agent platform
+chooses how to execute within the spec; experts retain authority over
+meaning and acceptance.
+
+Natural-language requirements and routing are functional inputs to the
+agent loop. Ambiguous or conflicting instructions can change scientific
+outcomes even when code tests pass. Review their authority, consistency,
+and resulting actions as engineering behavior, and distinguish
+structural checks from behavioral evidence.
+
+Start with [Write and review the
+specification](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.html).
+The repository’s standing [purpose and
+requirements](https://github.com/MVR-GIS/reproducibleai/blob/main/dev/goals/project-purpose.md)
+govern feature work and the current plan.
 
 ## Installation
 
@@ -24,6 +77,131 @@ The core package is local-first. Scaffolding, migration planning and
 application, structural validation, competency-question authoring,
 offline scoring, summaries, and report rendering do not require a Codex
 installation, cloud SaaS account, or administrator rights.
+
+## Scaffold a new R package
+
+``` r
+
+library(reproducibleai)
+
+use_agentic_context(
+  path = ".",
+  profiles = c("base", "r-package")
+)
+
+validate_agentic_context(".")
+```
+
+Scaffolding is deterministic and idempotent. Existing repository-owned
+content is never overwritten. Next populate and review the specification
+using the workflow above;
+[`validate_agentic_context()`](https://mvr-gis.github.io/reproducibleai/reference/validate_agentic_context.md)
+checks structure, not readiness to implement.
+
+## Start with the work you need to do
+
+After the one-time repository setup, open the project in a
+repository-aware agent and describe the task in your own words, for
+example:
+
+> I need to compare two surveys and flag the changes that matter.
+
+The seeded guidance asks the agent to read what the project already
+knows, elicit design requirements through focused questions, and
+populate the project documentation first. You review and accept the
+governing documents before feature implementation begins. The agent
+organizes your answers; you do not need to choose document categories or
+learn requirements jargon. Existing code informs the draft but does not
+substitute for accepted project requirements.
+
+This is conversational guidance, not a background chat service. It
+requires repository access and does not guarantee that every agent will
+comply. Existing repositories can adopt the conversational workflow and
+`AGENTS.md` route through reviewed edits; rerunning setup does not
+overwrite owned files.
+
+## Migrate an existing repository
+
+``` r
+
+plan <- plan_agentic_context_migration(".")
+
+# Review the structured operations before changing the repository.
+plan$operations
+
+result <- apply_agentic_context_migration(
+  plan,
+  approved = TRUE
+)
+```
+
+Planning is read-only: legacy content remains in place. Application
+creates and validates replacements before removing superseded files.
+Destructive operations are refused when a source is untracked, has
+uncommitted changes, or requires manual review. Git eligibility and
+source hashes are checked again at application preflight. This is not a
+lock against later concurrent edits. A successful application writes the
+migration report; a partial failure may leave changes without a
+completed report or rollback. Migration approval authorizes those
+filesystem operations, not the scientific/design content of moved
+documents. Inspect and review their requirements before feature
+implementation.
+
+## Drift detection: current capability and open requirement
+
+Helping detect and resolve drift is a core requirement: changes in the
+accepted spec must identify affected implementation and verification,
+and remaining mismatches must stay explicit until resolved. Current
+tooling supplies partial signals: structural findings, changes from
+seeded files, and checks of declared evidence links. It does not provide
+general semantic spec/code conformance or automatic scientific
+adjudication. Routing scores, matching checksums, and passing tests are
+distinct evidence; none alone accepts a spec or clears drift.
+
+## Offline evidence-link checks
+
+[`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
+checks caller-selected claim/source records separately from scaffold
+validation. It reports missing local files, changed recorded MD5
+checksums, missing citation metadata, and pending or disputed human
+review. External sources remain explicitly unchecked; the function makes
+no network calls.
+
+``` r
+
+evidence <- data.frame(
+  claim_id = "migration-source-safety",
+  claim_path = "dev/features/agentic-context-standard.md",
+  source_kind = "local",
+  source = "R/agentic-context.R",
+  locator = "apply_agentic_context_migration()",
+  revision = "reviewed working copy",
+  review_status = "reviewed"
+)
+result <- check_context_evidence(evidence, path = ".")
+result$records
+result$findings
+```
+
+Without a recorded checksum this example checks presence, not byte
+changes. Callers can supply a previously reviewed `source_hash` for
+comparison; do not silently replace that baseline before checking. A
+matching checksum or a declared review status does not establish that a
+source supports a claim.
+
+## Profiles
+
+Standard 0.1 includes:
+
+- `base`, which applies to every repository
+- `r-package`, which adds routes and workflow guidance for R package
+  development
+
+[`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
+reports evidence for candidate profiles but does not silently select or
+apply them.
+
+## Optional routing evaluation
 
 Live agentic-routing evaluation is an optional connected capability. It
 requires:
@@ -57,62 +235,11 @@ even when package installation succeeds.
 limitation and retains its offline functionality; it never attempts to
 bypass organizational controls.
 
-## Scaffold a new R package
-
-``` r
-
-library(reproducibleai)
-
-use_agentic_context(
-  path = ".",
-  profiles = c("base", "r-package")
-)
-
-validate_agentic_context(".")
-```
-
-Scaffolding is deterministic and idempotent. Existing repository-owned
-content is never overwritten.
-
-## Migrate an existing repository
-
-``` r
-
-plan <- plan_agentic_context_migration(".")
-
-# Review the structured operations before changing the repository.
-plan$operations
-
-result <- apply_agentic_context_migration(
-  plan,
-  approved = TRUE
-)
-```
-
-Planning is read-only: legacy content remains in place. Application
-creates and validates replacements before removing superseded files.
-Destructive operations are refused when a source is untracked, has
-uncommitted changes, or requires manual review.
-
-## Profiles
-
-Standard 0.1 includes:
-
-- `base`, which applies to every repository
-- `r-package`, which adds routes and workflow guidance for R package
-  development
-
-[`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
-reports evidence for candidate profiles but does not silently select or
-apply them.
-
-## Scope
-
 The agentic-routing evaluation API defines private competency questions,
 runs fresh read-only `codex exec` sessions, scores evidence routing and
 expected answer content, and writes aggregate health reports.
 
-The user workflow is presented as three connected articles:
+This optional evaluation workflow has three connected articles:
 
 1.  [Review and freeze the
     benchmark](https://mvr-gis.github.io/reproducibleai/articles/review-agentic-routing-benchmarks.html)
@@ -178,6 +305,8 @@ Please open an issue at
   : Create a flat competency-review table
 - [`check_agentic_routing_prerequisites()`](https://mvr-gis.github.io/reproducibleai/reference/check_agentic_routing_prerequisites.md)
   : Check local prerequisites for live agentic-routing evaluation
+- [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
+  : Check explicitly declared context evidence offline
 - [`derive_agentic_routing_questions()`](https://mvr-gis.github.io/reproducibleai/reference/derive_agentic_routing_questions.md)
   : Derive competency questions from durable development context
 - [`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
@@ -217,7 +346,10 @@ Please open an issue at
 
 # Articles
 
-### Articles
+### Documentation first
+
+- [Documentation first: help experts write the
+  spec](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.md):
 
 - [Reproducible Research in the Age of AI
   Agents](https://mvr-gis.github.io/reproducibleai/articles/rep-research-ai.md):
@@ -226,17 +358,16 @@ Please open an issue at
   analyst intent, system design decisions, and institutional knowledge
   as durable project artifacts.
 
+### Optional routing evaluation
+
 - [Agentic routing, Step 1: Review the
   benchmark](https://mvr-gis.github.io/reproducibleai/articles/review-agentic-routing-benchmarks.md):
-
 - [Agentic routing, Step 2: Run the
   evaluation](https://mvr-gis.github.io/reproducibleai/articles/agentic-routing-evaluation.md):
-
 - [Agentic routing, Step 3: Interpret routing
   health](https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.md):
 
-- [Durable agentic context for a
-  repository](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.md):
+### Environment provenance
 
 - [SBOM for R Package Repositories (renv + GitHub
   Actions)](https://mvr-gis.github.io/reproducibleai/articles/sbom.md):

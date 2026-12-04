@@ -1,9 +1,25 @@
 # reproducibleai: Reproducible AI-assisted development workflows
 
-`{reproducibleai}` provides tools for building reproducible, reviewable
-AI-assisted workflows around durable repository context.
+Help experts write the spec. Let the spec govern the work.
 
 ## Details
+
+`{reproducibleai}` provides tools and guidance that help domain experts
+elicit and document their knowledge as authoritative written
+specifications for scientific-grade agentic development. Experts own the
+intent and review the specification. Design, implementation, tests,
+verification, and derived documentation flow from that accepted
+specification. Changes in intent return to specification review before
+implementation changes. Accepted spec changes require affected code,
+tests, and derived documentation to catch up; remaining mismatches stay
+explicit until reconciled and verified.
+
+One human- and machine-readable artifact set preserves domain reasoning,
+source authority, meanings, units, assumptions, constraints, and
+acceptance criteria across sessions. The framework supports requirements
+authorship and recovery; the agent platform supplies execution
+capabilities. Structural validation does not establish scientific
+adequacy or human acceptance.
 
 The agentic-context standard:
 

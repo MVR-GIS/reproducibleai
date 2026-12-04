@@ -4,8 +4,9 @@ Document repeatable, repository-relevant procedures here. A workflow should stat
 
 ## Maintained workflows
 
-- `conversational-onboarding.md`: start from ordinary task language, recover known
-  context, ask only material missing questions, and maintain artifacts while working.
+- `conversational-onboarding.md`: recover governing purpose, elicit requirements
+  in ordinary language, populate the framework, and present documentation for
+  human acceptance before feature implementation.
 - `complete-development-task.md`: ordinary authorized implementation through
   completion.
 - `investigate-decide-implement.md`: early consultation, proportionate

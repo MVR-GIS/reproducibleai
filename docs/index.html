@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Reproducible AI">
-<meta name="description" content="Tools for creating, migrating, and validating durable repository context for reproducible AI-assisted development. A versioned scaffold routes standing agent instructions through AGENTS.md into maintained goals, architecture, decisions, governance, workflows, schemas, features, and concise checkpoints. Structured migration plans preserve legacy content until an explicitly approved application has created and validated its replacement. Competency-question evaluations measure routing effectiveness across repeated non-interactive Codex runs and produce durable aggregate health reports.">
-<meta property="og:description" content="Tools for creating, migrating, and validating durable repository context for reproducible AI-assisted development. A versioned scaffold routes standing agent instructions through AGENTS.md into maintained goals, architecture, decisions, governance, workflows, schemas, features, and concise checkpoints. Structured migration plans preserve legacy content until an explicitly approved application has created and validated its replacement. Competency-question evaluations measure routing effectiveness across repeated non-interactive Codex runs and produce durable aggregate health reports.">
+<meta name="description" content="Tools and guidance to help domain experts elicit and document authoritative written specifications for scientific-grade AI-assisted development. Expert-reviewed specifications govern design, implementation, tests, and verification. Durable repository context preserves this reasoning across sessions. A versioned scaffold routes standing agent instructions through AGENTS.md into maintained goals, architecture, decisions, governance, workflows, schemas, features, and concise checkpoints. Structured migration plans preserve legacy content until an explicitly approved application has created and validated its replacement. Competency-question evaluations measure routing effectiveness across repeated non-interactive Codex runs and produce durable aggregate health reports. Optional offline evidence-link diagnostics report missing local references, changed source checksums, and unresolved citation review metadata.">
+<meta property="og:description" content="Tools and guidance to help domain experts elicit and document authoritative written specifications for scientific-grade AI-assisted development. Expert-reviewed specifications govern design, implementation, tests, and verification. Durable repository context preserves this reasoning across sessions. A versioned scaffold routes standing agent instructions through AGENTS.md into maintained goals, architecture, decisions, governance, workflows, schemas, features, and concise checkpoints. Structured migration plans preserve legacy content until an explicitly approved application has created and validated its replacement. Competency-question evaluations measure routing effectiveness across repeated non-interactive Codex runs and produce durable aggregate health reports. Optional offline evidence-link diagnostics report missing local references, changed source checksums, and unresolved citation review metadata.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -31,16 +31,17 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/agentic-context.html">Documentation first</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/rep-research-ai.html">Reproducible Research with AI</a></li>
-    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Step 1: Review the benchmark</a></li>
-    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Step 2: Run the evaluation</a></li>
-    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Step 3: Interpret routing health</a></li>
-    <li><a class="dropdown-item" href="articles/agentic-context.html">Durable agentic context for a repository</a></li>
-    <li><a class="dropdown-item" href="articles/sbom.html">SBOM for R Package Repositories</a></li>
+<li><a class="dropdown-item" href="articles/agentic-context.html">Start here: write and review the spec</a></li>
+    <li><a class="dropdown-item" href="articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
+    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
+    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
+    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
+    <li><a class="dropdown-item" href="articles/sbom.html">SBOM and environment provenance</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -61,8 +62,52 @@
 </h1></div>
 <!-- badges: start -->
 
-<p><a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a> creates, migrates, and validates durable repository context for reproducible AI-assisted development. Instead of copying chat instructions and preserving transcripts as working context, it creates a concise root <code>AGENTS.md</code> that routes work into maintained artifacts under <code>dev/</code>.</p>
+<p><strong>Help experts write the spec. Let the spec govern the work.</strong></p>
+<p><a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a> helps domain experts turn their knowledge, reasoning, and authoritative sources into durable written specifications for scientific-grade agentic development. AI helps elicit, organize, and draft; experts own the intent and review the specification. Design, code, tests, and verification then flow from the accepted written spec. Changes in intent return to the spec for review before implementation changes.</p>
+<p>An accepted spec change requires affected code, tests, and derived documentation to catch up. Remaining mismatches stay explicit until reconciled and verified.</p>
+<p>The specification preserves meanings, units, assumptions, constraints, source authority, applicability limits, and acceptance criteria. One human- and machine-readable artifact set lets fresh sessions recover that reasoning and supports agent autonomy within reviewed boundaries. The agent platform handles execution; this framework helps experts define and preserve what governs it.</p>
+<p>The package creates, migrates, and validates durable repository context for reproducible AI-assisted development. Instead of copying chat instructions and preserving transcripts as working context, it creates a concise root <code>AGENTS.md</code> that routes work into maintained artifacts under <code>dev/</code>.</p>
 <p>The standard separates standing instructions from goals, architecture, decisions, governance, workflows, schemas, feature specifications, and concise checkpoints. Git preserves superseded history. The package can also measure how effectively Codex follows those routes across repeated isolated runs.</p>
+<div class="section level2">
+<h2 id="the-documentation-first-workflow">The documentation-first workflow<a class="anchor" aria-label="anchor" href="#the-documentation-first-workflow"></a>
+</h2>
+<p>The written specification is the maintained set of project goals, feature requirements, domain meanings, decisions, constraints, and acceptance criteria. It can span linked artifacts; the framework does not require one giant spec.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Stage</th>
+<th>What must exist before moving on</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Establish the foundation</td>
+<td>An accessible repository and appropriate scaffold, preserving existing work. A valid scaffold is a place to write requirements, not evidence they are ready.</td>
+</tr>
+<tr>
+<td>Help experts write the spec</td>
+<td>Durable drafts that distinguish expert intent, source authority, observed legacy behavior, proposals, and open questions.</td>
+</tr>
+<tr>
+<td>Review the spec</td>
+<td>Experts can inspect and correct the actual documents; governing requirements are accepted for the bounded change.</td>
+</tr>
+<tr>
+<td>Implement from the spec</td>
+<td>Authorized design, code, data, and tests derived from accepted requirements. Reuse those requirements without repeating an interview for routine work.</td>
+</tr>
+<tr>
+<td>Verify and reconcile</td>
+<td>Evidence that the work meets the current spec, with remaining mismatches explicit. Spec amendments return to review; affected code and tests must catch up.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Implementation follows the reviewed spec. Documentation written afterward does not substitute for that review.</strong> The agent platform chooses how to execute within the spec; experts retain authority over meaning and acceptance.</p>
+<p>Natural-language requirements and routing are functional inputs to the agent loop. Ambiguous or conflicting instructions can change scientific outcomes even when code tests pass. Review their authority, consistency, and resulting actions as engineering behavior, and distinguish structural checks from behavioral evidence.</p>
+<p>Start with <a href="https://mvr-gis.github.io/reproducibleai/articles/agentic-context.html">Write and review the specification</a>. The repository’s standing <a href="https://github.com/MVR-GIS/reproducibleai/blob/main/dev/goals/project-purpose.md" class="external-link">purpose and requirements</a> govern feature work and the current plan.</p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -70,24 +115,11 @@
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"MVR-GIS/reproducibleai"</span><span class="op">)</span></span></code></pre></div>
 <p>The core package is local-first. Scaffolding, migration planning and application, structural validation, competency-question authoring, offline scoring, summaries, and report rendering do not require a Codex installation, cloud SaaS account, or administrator rights.</p>
-<p>Live agentic-routing evaluation is an optional connected capability. It requires:</p>
-<ul>
-<li>a separately installed Codex CLI;</li>
-<li>an authenticated Codex CLI session;</li>
-<li>outbound connectivity to the Codex service; and</li>
-<li>permission under the computer’s application, endpoint, identity, and network policies.</li>
-</ul>
-<p>On Windows, OpenAI’s standalone installer installs into the user profile and does not require npm:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy ByPass <span class="op">-</span>c <span class="st">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></span></code></pre></div>
-<p>Restart the R IDE after installation, then run:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/check_agentic_routing_prerequisites.html">check_agentic_routing_prerequisites</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span></code></pre></div>
-<p>The diagnostic also discovers the standard user-local Windows installation when an IDE has a stale <code>PATH</code>. It does not install software, authenticate, contact a model, or consume model usage. On managed or disconnected equipment, live execution may remain prohibited even when package installation succeeds. <a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a> reports that limitation and retains its offline functionality; it never attempts to bypass organizational controls.</p>
 </div>
 <div class="section level2">
 <h2 id="scaffold-a-new-r-package">Scaffold a new R package<a class="anchor" aria-label="anchor" href="#scaffold-a-new-r-package"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/use_agentic_context.html">use_agentic_context</a></span><span class="op">(</span></span>
@@ -96,12 +128,22 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/validate_agentic_context.html">validate_agentic_context</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span></code></pre></div>
-<p>Scaffolding is deterministic and idempotent. Existing repository-owned content is never overwritten.</p>
+<p>Scaffolding is deterministic and idempotent. Existing repository-owned content is never overwritten. Next populate and review the specification using the workflow above; <code><a href="reference/validate_agentic_context.html">validate_agentic_context()</a></code> checks structure, not readiness to implement.</p>
+</div>
+<div class="section level2">
+<h2 id="start-with-the-work-you-need-to-do">Start with the work you need to do<a class="anchor" aria-label="anchor" href="#start-with-the-work-you-need-to-do"></a>
+</h2>
+<p>After the one-time repository setup, open the project in a repository-aware agent and describe the task in your own words, for example:</p>
+<blockquote>
+<p>I need to compare two surveys and flag the changes that matter.</p>
+</blockquote>
+<p>The seeded guidance asks the agent to read what the project already knows, elicit design requirements through focused questions, and populate the project documentation first. You review and accept the governing documents before feature implementation begins. The agent organizes your answers; you do not need to choose document categories or learn requirements jargon. Existing code informs the draft but does not substitute for accepted project requirements.</p>
+<p>This is conversational guidance, not a background chat service. It requires repository access and does not guarantee that every agent will comply. Existing repositories can adopt the conversational workflow and <code>AGENTS.md</code> route through reviewed edits; rerunning setup does not overwrite owned files.</p>
 </div>
 <div class="section level2">
 <h2 id="migrate-an-existing-repository">Migrate an existing repository<a class="anchor" aria-label="anchor" href="#migrate-an-existing-repository"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/plan_agentic_context_migration.html">plan_agentic_context_migration</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Review the structured operations before changing the repository.</span></span>
@@ -111,7 +153,31 @@
 <span>  <span class="va">plan</span>,</span>
 <span>  approved <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Planning is read-only: legacy content remains in place. Application creates and validates replacements before removing superseded files. Destructive operations are refused when a source is untracked, has uncommitted changes, or requires manual review.</p>
+<p>Planning is read-only: legacy content remains in place. Application creates and validates replacements before removing superseded files. Destructive operations are refused when a source is untracked, has uncommitted changes, or requires manual review. Git eligibility and source hashes are checked again at application preflight. This is not a lock against later concurrent edits. A successful application writes the migration report; a partial failure may leave changes without a completed report or rollback. Migration approval authorizes those filesystem operations, not the scientific/design content of moved documents. Inspect and review their requirements before feature implementation.</p>
+</div>
+<div class="section level2">
+<h2 id="drift-detection-current-capability-and-open-requirement">Drift detection: current capability and open requirement<a class="anchor" aria-label="anchor" href="#drift-detection-current-capability-and-open-requirement"></a>
+</h2>
+<p>Helping detect and resolve drift is a core requirement: changes in the accepted spec must identify affected implementation and verification, and remaining mismatches must stay explicit until resolved. Current tooling supplies partial signals: structural findings, changes from seeded files, and checks of declared evidence links. It does not provide general semantic spec/code conformance or automatic scientific adjudication. Routing scores, matching checksums, and passing tests are distinct evidence; none alone accepts a spec or clears drift.</p>
+</div>
+<div class="section level2">
+<h2 id="offline-evidence-link-checks">Offline evidence-link checks<a class="anchor" aria-label="anchor" href="#offline-evidence-link-checks"></a>
+</h2>
+<p><code><a href="reference/check_context_evidence.html">check_context_evidence()</a></code> checks caller-selected claim/source records separately from scaffold validation. It reports missing local files, changed recorded MD5 checksums, missing citation metadata, and pending or disputed human review. External sources remain explicitly unchecked; the function makes no network calls.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">evidence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  claim_id <span class="op">=</span> <span class="st">"migration-source-safety"</span>,</span>
+<span>  claim_path <span class="op">=</span> <span class="st">"dev/features/agentic-context-standard.md"</span>,</span>
+<span>  source_kind <span class="op">=</span> <span class="st">"local"</span>,</span>
+<span>  source <span class="op">=</span> <span class="st">"R/agentic-context.R"</span>,</span>
+<span>  locator <span class="op">=</span> <span class="st">"apply_agentic_context_migration()"</span>,</span>
+<span>  revision <span class="op">=</span> <span class="st">"reviewed working copy"</span>,</span>
+<span>  review_status <span class="op">=</span> <span class="st">"reviewed"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/check_context_evidence.html">check_context_evidence</a></span><span class="op">(</span><span class="va">evidence</span>, path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">records</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">findings</span></span></code></pre></div>
+<p>Without a recorded checksum this example checks presence, not byte changes. Callers can supply a previously reviewed <code>source_hash</code> for comparison; do not silently replace that baseline before checking. A matching checksum or a declared review status does not establish that a source supports a claim.</p>
 </div>
 <div class="section level2">
 <h2 id="profiles">Profiles<a class="anchor" aria-label="anchor" href="#profiles"></a>
@@ -126,16 +192,29 @@
 <p><code><a href="reference/detect_agentic_context_profiles.html">detect_agentic_context_profiles()</a></code> reports evidence for candidate profiles but does not silently select or apply them.</p>
 </div>
 <div class="section level2">
-<h2 id="scope">Scope<a class="anchor" aria-label="anchor" href="#scope"></a>
+<h2 id="optional-routing-evaluation">Optional routing evaluation<a class="anchor" aria-label="anchor" href="#optional-routing-evaluation"></a>
 </h2>
+<p>Live agentic-routing evaluation is an optional connected capability. It requires:</p>
+<ul>
+<li>a separately installed Codex CLI;</li>
+<li>an authenticated Codex CLI session;</li>
+<li>outbound connectivity to the Codex service; and</li>
+<li>permission under the computer’s application, endpoint, identity, and network policies.</li>
+</ul>
+<p>On Windows, OpenAI’s standalone installer installs into the user profile and does not require npm:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy ByPass <span class="op">-</span>c <span class="st">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></span></code></pre></div>
+<p>Restart the R IDE after installation, then run:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_agentic_routing_prerequisites.html">check_agentic_routing_prerequisites</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span></code></pre></div>
+<p>The diagnostic also discovers the standard user-local Windows installation when an IDE has a stale <code>PATH</code>. It does not install software, authenticate, contact a model, or consume model usage. On managed or disconnected equipment, live execution may remain prohibited even when package installation succeeds. <a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a> reports that limitation and retains its offline functionality; it never attempts to bypass organizational controls.</p>
 <p>The agentic-routing evaluation API defines private competency questions, runs fresh read-only <code>codex exec</code> sessions, scores evidence routing and expected answer content, and writes aggregate health reports.</p>
-<p>The user workflow is presented as three connected articles:</p>
+<p>This optional evaluation workflow has three connected articles:</p>
 <ol style="list-style-type: decimal">
 <li><a href="https://mvr-gis.github.io/reproducibleai/articles/review-agentic-routing-benchmarks.html">Review and freeze the benchmark</a></li>
 <li><a href="https://mvr-gis.github.io/reproducibleai/articles/agentic-routing-evaluation.html">Run the evaluation</a></li>
 <li><a href="https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.html">Interpret routing health</a></li>
 </ol>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_agentic_routing_prerequisites.html">check_agentic_routing_prerequisites</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">benchmark</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/derive_agentic_routing_questions.html">derive_agentic_routing_questions</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span>
