@@ -25,7 +25,9 @@
 #'   consistent with existing package tooling, not for security or authority.
 #'   A revision is descriptive metadata, not an independently checked version.
 #'   External source identifiers must use `http:`, `https:`, `doi:`, or `urn:`;
-#'   their existence, content, and hashes are never checked over the network.
+#'   basic scheme-specific structure is checked, not complete URI conformance or
+#'   registration. Their existence, content, and hashes are never checked over
+#'   the network. Scheme names are case-insensitive.
 #'
 #'   The caller selects the evidence scope. Findings cannot reveal undeclared
 #'   claims, establish source applicability, or certify semantic agreement.
@@ -99,8 +101,9 @@ check_context_evidence <- function(evidence, path = ".") {
       next
     }
     if (item$source_kind == "external") {
-      if (!grepl("^(https?://|doi:|urn:)[^[:space:]]+$", item$source)) {
-        add(i, "error", "invalid_external_identifier", item$source, "External identifiers must use http(s), doi, or urn syntax.")
+      if (!context_evidence_external(item$source)) {
+        add(i, "error", "invalid_external_identifier", item$source,
+            "External identifier lacks supported http(s), DOI, or URN structure.")
         next
       }
       records$source_state[[i]] <- "external_unchecked"
@@ -135,6 +138,18 @@ check_context_evidence <- function(evidence, path = ".") {
     }
   }
   list(records = records, findings = findings)
+}
+
+context_evidence_external <- function(identifier) {
+  # Bounded structural checks, not a URI parser or a resolution/registration test.
+  patterns <- c(
+    "^https?://(?:[^/?#\\s@\\\\]+@)?(?:\\[[0-9A-Za-z:.%_-]+\\]|[^:/?#\\s@\\[\\]\\\\]+)(?::[0-9]+)?(?:[/?#][^\\s\\\\]*)?$",
+    "^doi:10\\.[0-9]+(?:\\.[0-9]+)*/[^\\s]+$",
+    "^urn:[A-Za-z0-9][A-Za-z0-9-]{0,30}[A-Za-z0-9]:[^/?#\\s][^\\s]*$"
+  )
+  any(vapply(patterns, function(pattern) {
+    grepl(pattern, identifier, ignore.case = TRUE, perl = TRUE)
+  }, logical(1)))
 }
 
 context_evidence_file <- function(target, root) {

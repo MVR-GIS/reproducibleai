@@ -36,7 +36,9 @@ local source file, supplied by the caller. MD5 is used for change detection,
 consistent with existing package tooling, not for security or authority.
 A revision is descriptive metadata, not an independently checked version.
 External source identifiers must use \verb{http:}, \verb{https:}, \verb{doi:}, or \verb{urn:};
-their existence, content, and hashes are never checked over the network.
+basic scheme-specific structure is checked, not complete URI conformance or
+registration. Their existence, content, and hashes are never checked over
+the network. Scheme names are case-insensitive.
 
 The caller selects the evidence scope. Findings cannot reveal undeclared
 claims, establish source applicability, or certify semantic agreement.

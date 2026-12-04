@@ -1,11 +1,17 @@
 # Requirements and domain context
 
-- Status: accepted for repository-local pilot; local guidance and migration
+- Status: evidence/reference expansion paused by maintainer on 2026-12-04;
+  resume state in `dev/checkpoints/current/context-evidence-paused.md`.
+  Completed: local guidance and migration
   verification implemented; regional-curve source example exercised;
   one independent fresh-context recovery review completed; opt-in offline
   evidence-link diagnostic implemented under ADR-0012
 - Input: `../checkpoints/current/brainstorming-handoff.md`
 - Governing decision: [ADR-0011](../decisions/adr-0011-requirements-and-source-traceability-pilot.md), within ADR-0006 and ADR-0010 boundaries
+
+Current adoption priority is [invisible onboarding](invisible-onboarding.md).
+The implemented evidence tooling remains available; a Zotero or ontology
+integration is not a prerequisite for practitioners to get started.
 
 ## User outcome
 
@@ -206,6 +212,46 @@ that information model until reference-manager integration exists.
    parent-ontology change comparison. Specify access, format, review, licensing,
    and failure behavior before implementing connectors or periodic automation.
 
+The first file-based bibliography exercise now uses the existing RegionalCurve
+BibTeX source, standard Pandoc conversion to CSL JSON, and explicit reference-key
+matching with ordinary R. The same record supports two separately reviewed
+claims; absent DOI/URL metadata and changed capitalization remain observable.
+The existing reviewed DOI is not overwritten. See the
+[worked example](regional-curve-source-traceability.md#bibliographic-interchange-exercise).
+A live Zotero or true exported-library pilot awaits the selected group/library
+or export and its intended access scope. No account or missing organization
+policy is inferred merely to continue implementation.
+
+## Repository adoption
+
+This repository maintains a small set of explicit links in
+`dev/governance/context-evidence.csv`. The
+[review workflow](../workflows/check-context-evidence.md) uses standard CSV and R
+facilities, keeps checksum updates deliberate, and distinguishes errors,
+review warnings, and external-unchecked information. It adds no wrapper or
+automatic CI/live-source execution. The corpus covers selected migration,
+diagnostic, regional-curve, and parent-ontology claims, not every claim here.
+The maintained ten-link sample yields six matching local checksums and four
+externally unchecked sources, with no errors. Its expected review warnings are
+one disputed drainage-range claim and one pending parent mapping. The explicit
+adoption run verified that neither the sources nor the CSV changed during the
+diagnostic. Baseline hashes describe reviewed working-tree bytes, including
+line endings, rather than a cross-platform semantic digest.
+
+The local evidence vocabulary is also an explicitly scoped module with an
+optional, pinned USACE example parent binding in
+[context evidence](../schemas/context-evidence.md#curated-pilot-module-and-optional-parent-profile).
+The proposed claim-link/provenance mapping remains pending. No new parent
+snapshot, recurring schedule, complete organization policy, or formal semantic
+equivalence is assumed.
+
+A bounded follow-up by the authorized reviewer found that external identifier
+screening was too weak for its documented syntax-checking claim. Regression
+tests reproduced malformed HTTP/DOI/URN acceptance; scheme-specific structural
+checks and precise conformance limits now address that finding. The reviewer
+inspected the fix and found the reported mismatch addressed, without running
+the new tests independently. Source resolution remains explicitly unchecked.
+
 This ordering captures evidence now while allowing more than one citation manager
 or organization. It does not make telemetry experiments a prerequisite.
 
@@ -258,5 +304,5 @@ or organization. It does not make telemetry experiments a prerequisite.
   root. The selected real pilot links were also exercised with expected
   `present_unhashed`, `external_unchecked`, and `review_disputed` outcomes.
   No source metadata or checksum baseline was silently rewritten. The full
-  package suite passes 236 expectations; a source build with vignettes and
+  package suite passes 260 expectations; a source build with vignettes and
   `R CMD check --no-manual --no-build-vignettes` complete with status OK.

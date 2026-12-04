@@ -5,6 +5,8 @@
   externally unchecked evidence. No new dependency or scaffold change is required.
 * Migration application now refreshes Git eligibility before scaffold writes,
   rejecting sources untracked or modified in the index after planning.
+* Tightened external evidence identifiers with bounded HTTP(S), DOI, and URN
+  structural checks while preserving explicit externally-unchecked results.
 
 # reproducibleai 2026.07.25.9000
 

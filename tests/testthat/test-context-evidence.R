@@ -158,3 +158,24 @@ test_that("missing identities and claims cannot become silent successes", {
   evidence$source_hash <- toupper(evidence$source_hash)
   expect_identical(check_context_evidence(evidence, root)$records$source_state, "unchanged")
 })
+
+test_that("external identifier checks distinguish basic structure from resolution", {
+  root <- withr::local_tempdir()
+  evidence <- evidence_fixture(root)
+  evidence$source_kind <- "external"
+  evidence$source_hash <- ""
+  for (identifier in c("https:///report", "https://:443/report", "https://user\\name@example.invalid/",
+                       "doi:not-a-doi", "doi:10.1000/", "urn:example", "urn:a:record")) {
+    evidence$source <- identifier
+    out <- check_context_evidence(evidence, root)
+    expect_identical(out$records$source_state, "unknown", info = identifier)
+    expect_identical(out$findings$code, "invalid_external_identifier", info = identifier)
+  }
+  for (identifier in c("https://example.invalid/report#equation-1", "HTTPS://example.invalid:443/",
+                       "http://[::1]:8080/report", "DOI:10.1000.11/example", "urn:example:record-1")) {
+    evidence$source <- identifier
+    out <- check_context_evidence(evidence, root)
+    expect_identical(out$records$source_state, "external_unchecked", info = identifier)
+    expect_identical(out$findings$code, "external_unchecked", info = identifier)
+  }
+})

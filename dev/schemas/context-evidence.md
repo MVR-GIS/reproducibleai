@@ -41,6 +41,20 @@ comparisons do not parse the source or confirm the meaning of its locator.
 If both revision and checksum are missing, report `missing_pin`. Supplied
 metadata is not proof that a version is immutable or correctly identified.
 
+External identifiers receive bounded, case-insensitive structural checks:
+HTTP(S) requires a nonempty host component, optional numeric port, and no raw
+whitespace/backslashes; DOI requires a `10.` numeric prefix (optional numeric
+subdivisions), `/`, and nonempty whitespace-free suffix; URN requires a
+2-32-character ASCII alphanumeric/hyphen namespace identifier with alphanumeric
+ends, `:`, and a nonempty namespace-specific value. These checks do not implement
+complete URI/percent-encoding conformance, host/port verification, namespace
+registration, or namespace-specific suffix rules. All accepted external records
+still receive `external_unchecked`.
+
+Structural references: [DOI Handbook, numbering sections 2.2.1-2.2.3](https://www-old.doi.org/doi_handbook/2_Numbering.html),
+[RFC 8141, sections 2-2.2](https://www.rfc-editor.org/rfc/rfc8141.html#section-2),
+and [RFC 9110, HTTP URI scheme](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.1).
+
 The result has `records` (`row`, `claim_id`, `source_state`) and `findings`
 (`row`, `claim_id`, `level`, `code`, `path`, `message`). Findings use stable codes
 and the existing level/code/path/message convention. A zero-row input finding
@@ -149,6 +163,35 @@ acceptance and organizational registration/promotion are different statuses.
 
 This is a manual pilot procedure, not a Git mirroring mechanism, scheduler,
 network client, automatic merge, or implemented ontology synchronization API.
+
+## Curated pilot module and optional parent profile
+
+The local module `reproducibleai.context-evidence` consists of the shared
+definitions and relationships in this document. Its scope is this repository's
+claim/source and migration-evidence conventions; its curator is the repository
+maintainer. Status: local pilot. This identity does not mint an organization
+namespace or assert a formal OWL ontology. Native ontology assets can remain
+authoritative in projects that have them.
+
+This repository chooses the following example parent binding. These are local
+configuration choices, not USACE-specific package defaults or a new parsed schema.
+
+| Setting | Local choice and status |
+| --- | --- |
+| Binding | `usace-ukg-example` (optional; other repositories may choose none or several parents). |
+| Source | `https://github.com/cwbi-apps/usace-ukg-ontologies`; inspected snapshot `94e9ee04c2544b8e9d4a9ef396437cb94de6f38a`, repository version `2.0.0`. |
+| Parent term | `https://usace-data.com/ontology/governance#ProvenanceRecord`, in `TBWorkspace/USACE-KG/domain-specific/ontologies/governance.ttl` at that snapshot. |
+| Local concept | A claim/source link described by this document. It is not asserted to be an instance of the parent's OWL class. |
+| Proposed relationship | Related candidate; pending domain-owner review. No exact equivalence, specialization, or organizational promotion has been established. |
+| Governance evidence | `CONTRIBUTING.md` at the same snapshot describes contribution/promotion steps. It is not established as the complete emerging organization-wide module-alignment policy. |
+| Review ownership | Repository maintainer curates local records; the relevant organization/domain review role remains to be confirmed before adopting a mapping. |
+| Review trigger | Deliberate review when changing this module, or when an updated parent/policy snapshot is supplied. No recurring interval or remote fetch is configured. |
+| Alignment state | Parent snapshot identified; mapping pending; latest remote state and full policy alignment unknown. |
+
+The [feature specification](../features/requirements-and-domain-context.md#usace-example-inspected-evidence-and-limits)
+holds inspected source links and limits. Selected source links, not duplicated
+definitions, are maintained in `dev/governance/context-evidence.csv`. A different
+organization can replace the binding without changing the R API or scaffold.
 
 ## Pilot vocabulary: migration evidence
 

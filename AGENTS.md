@@ -20,6 +20,7 @@
 - Governance or artifact lifecycle: `dev/governance/`
 - Repeatable development procedures: `dev/workflows/`
 - Exact structural contracts: `dev/schemas/`
+- Claim/source review and offline evidence checks: `dev/workflows/check-context-evidence.md`, then the linked evidence contract and owning claim artifacts.
 - Cohesive user-visible capabilities: `dev/features/`
 - Resumable unfinished work: `dev/checkpoints/current/`
 - R package code, dependencies, tests, documentation, build/check tooling or development automation: read `dev/workflows/r-package-development.md` before choosing tools or editing; inspect the relevant package sources and metadata.

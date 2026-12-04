@@ -1,5 +1,11 @@
 # Brainstorming Context Handoff: Extending `reproducibleai`
 
+Current priority: `dev/features/invisible-onboarding.md`. Evidence/reference work
+is paused by maintainer direction and saved in
+`dev/checkpoints/current/context-evidence-paused.md`, including the selected
+Zotero group. The source-traceability progress below is background, not a request
+to keep expanding that feature before improving adoption.
+
 Repository reconciliation and accepted local pilot:
 `dev/features/requirements-and-domain-context.md`. That artifact owns the current
 specification and implementation sequence; ADR-0011 records the accepted scope.
@@ -11,9 +17,17 @@ One fresh subagent has recovered migration safety without the handoff and found
 a Git-eligibility gap; the preflight fix, regression evidence, and review limits
 are maintained in the feature specification. ADR-0012 and
 `dev/schemas/context-evidence.md` now define the implemented opt-in offline
-diagnostic, now exercised on selected real links. Remaining: assess actual
-adoption needs before broader tooling. Zotero and automated ontology alignment
-are later work.
+diagnostic, now exercised on selected real links. Repository adoption uses
+`dev/governance/context-evidence.csv` and
+`dev/workflows/check-context-evidence.md`; the module/parent example is scoped
+in the evidence contract. Remaining: real reference-manager inputs or a supplied
+parent/policy update to justify the next integration. Zotero and automated
+ontology alignment are later work.
+An offline bibliography bridge has also been exercised with existing BibTeX,
+standard CSL JSON conversion, and explicit key matching. It preserves missing
+metadata and per-claim review outcomes; it is not a live Zotero/exported-library
+validation. The next reference-manager step awaits a selected group/library or
+export and the intended access scope.
 The original intent below is retained while the pilot remains unfinished;
 it is not an accepted R API or an instruction to implement every candidate idea.
 

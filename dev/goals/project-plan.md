@@ -8,6 +8,21 @@ effectively agents use that context.
 
 ## Current objective
 
+Prioritize [invisible onboarding](../features/invisible-onboarding.md): a
+practitioner describes a task in ordinary language while the repository-aware
+agent reads available context, asks a small number of useful questions, and
+maintains the appropriate artifacts without teaching the framework first.
+The first increment is discoverable conversational guidance for this repository
+and new scaffolds, with no new execution engine or evidence prerequisite.
+
+## Paused evidence/reference work
+
+Context-evidence and reference/ontology integration remain in scope but are
+paused by maintainer direction. Resume details, completed checks, the selected
+Zotero group, and unresolved inputs are in
+`dev/checkpoints/current/context-evidence-paused.md`. The earlier work below is
+retained as background rather than the current implementation queue.
+
 Pilot requirements readiness, claim-to-source traceability, and modular domain
 context using existing artifacts and workflow, as accepted in ADR-0011 and
 maintained in `dev/features/requirements-and-domain-context.md`. Local guidance
@@ -20,7 +35,18 @@ The examples now ground the opt-in `check_context_evidence()` diagnostic under
 ADR-0012. It reports missing local references, changed optional checksums, and
 unresolved citation metadata without claiming semantic agreement. Selected links
 now exercise its local, external-unchecked, and disputed outcomes. Further
-adoption should identify a concrete missing capability before broader automation.
+adoption is now represented by a maintained selected-link CSV, the ordinary-R
+review workflow, and a scoped module with an optional pinned parent binding.
+External identifier screening was tightened after follow-up review. Broader
+automation still requires a concrete recurring need and the relevant source,
+access, and governance inputs.
+
+Bibliographic interoperability has now been exercised with the existing
+RegionalCurve BibTeX source, standard CSL JSON conversion, and explicit key
+mapping to the two regional claims. The next live/reference-manager increment
+needs the intended Zotero group/library or a selected export and its access
+scope. An ontology alignment increment instead needs a supplied candidate
+parent/policy snapshot and the responsible domain review role.
 
 Organization ontologies and their governance are configurable parent references;
 USACE is an example, not a package dependency. Claim-level citations are part of

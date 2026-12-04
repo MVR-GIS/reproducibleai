@@ -157,6 +157,37 @@ checker. Neither this check nor its examples modify RegionalCurve data.
 
 ## Findings that constrain the next increment
 
+### Bibliographic interchange exercise
+
+The existing `RegionalCurve/data-raw/regional_curve.bib` at the inspected commit
+was converted to CSL JSON with the installed Pandoc `3.10` using its standard
+`bibtex` reader and `csljson` writer. The raw bibliography's MD5 was
+`91c33343d5fc62b59b2efb9745fb47db`; it was not edited. This was an existing
+repository bibliography, not a newly supplied Zotero library/export.
+
+The conversion produced two records with distinct IDs, preserving the selected
+`Robinson2013` key, author, year, publisher, and report number. Its output has no
+DOI or URL because those fields are absent from the input. Title capitalization
+changed during conversion, so the output is not asserted to be a lossless or
+authoritative replacement for the original record.
+
+An explicit key match linked both selected regional claims to this one record.
+The existing DOI and precise source locators were retained; the width-equation
+claim stayed reviewed and the drainage-range claim stayed disputed. The checker
+still reported both sources as externally unchecked. Duplicate or absent keys
+must stop a join; matching a title is not an identity-resolution rule.
+
+The maintained evidence CSV now records the optional `reference_key` and pinned
+`reference_snapshot` for these two links. This captures bibliographic provenance
+without duplicating the metadata. The
+[ordinary-tool workflow](../workflows/check-context-evidence.md#optional-bibliography-interchange)
+documents conversion, key checks, and joins. No importer, database, new R
+dependency, automatic record enrichment, or live Zotero adapter was required for
+this example. A genuine Zotero pilot still requires a selected group/library or
+metadata export, its intended scope, and the permitted access method.
+
+### Retained boundaries
+
 1. Cite individual claims, not just a dataset or function as a whole. Equation,
    units, metadata, and applicability can have different review outcomes.
 2. Retain both the raw recorded value and source observation when they conflict.
