@@ -100,7 +100,40 @@ result <- apply_agentic_context_migration(
 Planning is read-only: legacy content remains in place. Application
 creates and validates replacements before removing superseded files.
 Destructive operations are refused when a source is untracked, has
-uncommitted changes, or requires manual review.
+uncommitted changes, or requires manual review. Git eligibility and
+source hashes are checked again at application preflight. This is not a
+lock against later concurrent edits. A successful application writes the
+migration report; a partial failure may leave changes without a
+completed report or rollback.
+
+## Offline evidence-link checks
+
+`check_context_evidence()` checks caller-selected claim/source records
+separately from scaffold validation. It reports missing local files,
+changed recorded MD5 checksums, missing citation metadata, and pending
+or disputed human review. External sources remain explicitly unchecked;
+the function makes no network calls.
+
+``` r
+evidence <- data.frame(
+  claim_id = "migration-source-safety",
+  claim_path = "dev/features/agentic-context-standard.md",
+  source_kind = "local",
+  source = "R/agentic-context.R",
+  locator = "apply_agentic_context_migration()",
+  revision = "reviewed working copy",
+  review_status = "reviewed"
+)
+result <- check_context_evidence(evidence, path = ".")
+result$records
+result$findings
+```
+
+Without a recorded checksum this example checks presence, not byte
+changes. Callers can supply a previously reviewed `source_hash` for
+comparison; do not silently replace that baseline before checking. A
+matching checksum or a declared review status does not establish that a
+source supports a claim.
 
 ## Profiles
 

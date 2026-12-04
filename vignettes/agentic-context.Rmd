@@ -77,3 +77,35 @@ errors because scaffolded files become repository-owned after creation.
 Template improvements apply to new scaffolds. Existing repositories require a
 reviewed edit of their owned files; rerunning setup will not overwrite them.
 Structural validation does not establish that an agent applied the instructions.
+
+## Optional evidence-link diagnostics
+
+The scaffold validator does not assess citation coverage or source applicability.
+For explicitly selected links, use `check_context_evidence()` with an ordinary
+data frame. Each row identifies a claim, its owning document, and one source.
+Several sources can support the same claim without sharing its review outcome.
+
+```{r eval=FALSE}
+evidence <- data.frame(
+  claim_id = "regional-width-equation",
+  claim_path = "dev/features/regional-curve-source-traceability.md",
+  source_kind = "external",
+  source = "doi:10.3133/sir20135078",
+  locator = "Table 5, equation 1, printed p. 19",
+  revision = "2013",
+  review_status = "reviewed"
+)
+check_context_evidence(evidence, path = ".")$findings
+```
+
+Even a declared reviewed citation returns `external_unchecked`: the function
+does not contact the publisher, read the report, or validate the equation.
+For a local source, an optional recorded MD5 `source_hash` enables byte-change
+detection. Changed bytes prompt review; missing review/pin/locator metadata is
+observable rather than silently treated as complete. Local paths must remain
+within the selected root. No files or records are rewritten.
+
+An empty input reports unknown coverage. Results contain per-record source
+states and attributed findings, not an overall scientific-validity score.
+Ordinary R or CSV tooling can supply the data; this API does not require a new
+registry, change Standard 0.1, or infer undeclared requirements from prose.

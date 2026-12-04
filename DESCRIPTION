@@ -16,6 +16,8 @@ Description: Tools for creating, migrating, and validating durable repository
   explicitly approved application has created and validated its replacement.
   Competency-question evaluations measure routing effectiveness across repeated
   non-interactive Codex runs and produce durable aggregate health reports.
+  Optional offline evidence-link diagnostics report missing local references,
+  changed source checksums, and unresolved citation review metadata.
 License: CC0
 Encoding: UTF-8
 URL: https://mvr-gis.github.io/reproducibleai/

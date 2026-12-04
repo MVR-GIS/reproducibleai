@@ -4,8 +4,16 @@ Repository reconciliation and accepted local pilot:
 `dev/features/requirements-and-domain-context.md`. That artifact owns the current
 specification and implementation sequence; ADR-0011 records the accepted scope.
 The workflow, evidence conventions, and migration-safety regression cases are
-in place. Remaining: independent fresh-session recovery and a practitioner-led
-domain/source example, then decide whether any automation is justified.
+in place. The maintainer-selected regional-curve/source example is exercised in
+`dev/features/regional-curve-source-traceability.md`; a drainage-range discrepancy
+remains explicitly unresolved without changing the source repository.
+One fresh subagent has recovered migration safety without the handoff and found
+a Git-eligibility gap; the preflight fix, regression evidence, and review limits
+are maintained in the feature specification. ADR-0012 and
+`dev/schemas/context-evidence.md` now define the implemented opt-in offline
+diagnostic, now exercised on selected real links. Remaining: assess actual
+adoption needs before broader tooling. Zotero and automated ontology alignment
+are later work.
 The original intent below is retained while the pilot remains unfinished;
 it is not an accepted R API or an instruction to implement every candidate idea.
 

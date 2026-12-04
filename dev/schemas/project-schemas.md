@@ -53,13 +53,18 @@ Application is prohibited while any operation has `manual_review` status.
 
 The required mutation order is:
 
-1. revalidate destructive sources
+1. revalidate destructive source existence, content hashes, current Git tracking,
+   and uncommitted-change status
 2. create scaffold
 3. copy mapped artifacts
 4. validate replacement structure
 5. remove superseded sources
 6. validate final structure
 7. write durable migration report
+
+Preflight is not a filesystem lock against later concurrent changes. The report
+is written after successful final validation; partial failures are not guaranteed
+to produce a report or roll back earlier writes/removals.
 
 ## Validation findings
 

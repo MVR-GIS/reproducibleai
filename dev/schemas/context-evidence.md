@@ -1,6 +1,7 @@
 # Context evidence conventions
 
-- Status: repository-local pilot; not a Standard 0.1 requirement or R API
+- Status: local evidence conventions plus an optional offline diagnostic;
+  not a Standard 0.1 scaffold requirement
 - Decision: [ADR-0011](../decisions/adr-0011-requirements-and-source-traceability-pilot.md)
 - Feature: [requirements and domain context](../features/requirements-and-domain-context.md)
 
@@ -10,6 +11,61 @@ Keep the relationship between a substantive claim, its meaning, its authority,
 and its verification discoverable in the artifact that owns the claim. Use
 ordinary Markdown and existing code/tests. The fields below describe useful
 information, not a mandatory serialization or a new database.
+
+## Optional offline diagnostic contract
+
+`check_context_evidence(evidence, path = ".")` checks explicitly selected links;
+it does not extract requirements from prose or scan the whole repository.
+The additive API is governed by [ADR-0012](../decisions/adr-0012-offline-evidence-link-diagnostics.md).
+The input is a data frame with unique column names and character columns:
+
+| Column | Meaning |
+| --- | --- |
+| `claim_id` | Required column. Non-empty caller-owned claim identifier; several rows can refer to the same claim. |
+| `claim_path` | Required column. Path to the claim's owning document, relative to `path`. |
+| `source_kind` | Required column. `local` or `external`. |
+| `source` | Required column. Local relative file path or external http(s), doi, or urn identifier. |
+| `locator` | Optional column. Precise page/equation/section/symbol/term locator; missing values produce a warning. |
+| `revision` | Optional column. Descriptive source edition/revision; not independently verified. |
+| `source_hash` | Optional column. For local files, a 32-digit hexadecimal MD5 baseline. External digests are not verified. |
+| `review_status` | Optional column. `pending` (default), `reviewed`, or `disputed`; the latter two are human declarations, not machine conclusions. |
+
+Optional missing values and `NA_character_` are normalized to empty strings;
+blank review status becomes `pending`. Extra columns are ignored by checks.
+Malformed table shape/types are R errors. Bad per-record values instead produce
+attributed findings. Empty input reports `coverage_unknown`, not success.
+
+Local paths must identify files within the selected root: no absolute paths,
+parent components, or resolved links outside it. Existence and optional checksum
+comparisons do not parse the source or confirm the meaning of its locator.
+If both revision and checksum are missing, report `missing_pin`. Supplied
+metadata is not proof that a version is immutable or correctly identified.
+
+The result has `records` (`row`, `claim_id`, `source_state`) and `findings`
+(`row`, `claim_id`, `level`, `code`, `path`, `message`). Findings use stable codes
+and the existing level/code/path/message convention. A zero-row input finding
+uses `NA_integer_` for row. Output order follows input order and fixed check order.
+
+Source states are `unknown`, `missing`, `outside_root`, `present_unhashed`,
+`unchanged`, `changed`, `unreadable`, or `external_unchecked`. Missing claim files
+or disputed reviews can coexist with an `unchanged` source: states describe only
+the source bytes, not the whole claim. No overall validity/completeness flag is
+returned. Neither findings nor states change the caller's records or files.
+
+Finding codes:
+
+- Errors: `missing_claim_id`, `claim_missing`, `claim_outside_root`, `claim_unreadable`,
+  `missing_source`, `invalid_source_kind`, `invalid_review_status`,
+  `invalid_external_identifier`, `source_missing`, `source_outside_root`,
+  `invalid_source_hash`, `source_unreadable`.
+- Warnings: `coverage_unknown`, `missing_locator`, `missing_pin`,
+  `review_pending`, `review_disputed`, `source_changed`.
+- Information: `external_unchecked`, `external_hash_unchecked`,
+  `local_hash_unchecked`.
+
+This checker never contacts an external source, validates a DOI registration,
+resolves a Zotero item, checks formula units, or decides whether a source
+supports a claim. Undeclared coverage and scientific applicability remain unknown.
 
 ## Claims and sources
 
@@ -25,6 +81,16 @@ local anchor or identifier only where another artifact needs to reference it.
 | Relationship | State whether the source requires the behavior, supports the claim, supplies a definition/formula, or merely offers background. Record adaptations and applicability limits. |
 | Review | Identify material uncertainty and the accountable decision/owner. A proposed interpretation remains proposed until accepted. |
 | Verification | Link the relevant function and named test/example; state what the evidence does and does not demonstrate. A passing test is not external scientific authority. |
+
+Review applies to individual claims, not automatically to an entire cited source
+or artifact. If a recorded value conflicts with an inspected source, retain both
+observations and their locators, identify the unresolved interpretation, and
+route correction to the owning repository/domain decision. A resolvable link,
+available bibliography, or matching checksum must not imply agreement.
+
+The [regional-curve example](../features/regional-curve-source-traceability.md)
+exercises these distinctions with an actual equation, coefficient row, output,
+and conflicting drainage-range metadata.
 
 For a scientific formula, keep the source edition and equation/page next to the
 formula's maintained requirement, identify variables and units, and link the

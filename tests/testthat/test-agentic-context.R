@@ -191,3 +191,54 @@ test_that("migration rejects source changes after planning before writing", {
   expect_false(file.exists(file.path(tmp, "AGENTS.md")))
   expect_false(file.exists(file.path(tmp, "dev", "agentic-context.yml")))
 })
+
+test_that("migration rechecks source tracking at application preflight", {
+  for (relative in c("dev/instructions/legacy.md", "dev/05_plan.md")) {
+    tmp <- local_git_repository(withr::local_tempdir())
+    source <- file.path(tmp, relative)
+    dir.create(dirname(source), recursive = TRUE, showWarnings = FALSE)
+    writeLines("reviewed source retained on disk", source)
+    git_commit_all(tmp)
+    plan <- plan_agentic_context_migration(tmp, profiles = "base")
+    expect_false(any(plan$operations$status == "manual_review"))
+    before_hash <- unname(tools::md5sum(source))
+
+    status <- system2("git", c(
+      "-C", shQuote(tmp), "rm", "--quiet", "--cached", "--", shQuote(relative)
+    ))
+    expect_identical(status, 0L)
+    expect_identical(unname(tools::md5sum(source)), before_hash)
+
+    expect_error(
+      apply_agentic_context_migration(plan, approved = TRUE, quiet = TRUE),
+      "no longer tracked"
+    )
+    expect_true(file.exists(source))
+    expect_false(file.exists(file.path(tmp, "AGENTS.md")))
+    expect_false(file.exists(file.path(tmp, "dev", "agentic-context.yml")))
+  }
+})
+
+test_that("migration rejects index-only source changes after planning", {
+  tmp <- local_git_repository(withr::local_tempdir())
+  relative <- "dev/05_plan.md"
+  source <- file.path(tmp, relative)
+  dir.create(dirname(source), recursive = TRUE, showWarnings = FALSE)
+  writeLines("reviewed source retained on disk", source)
+  git_commit_all(tmp)
+  plan <- plan_agentic_context_migration(tmp, profiles = "base")
+  before_hash <- unname(tools::md5sum(source))
+
+  status <- system2("git", c(
+    "-C", shQuote(tmp), "update-index", "--chmod=+x", "--", shQuote(relative)
+  ))
+  expect_identical(status, 0L)
+  expect_identical(unname(tools::md5sum(source)), before_hash)
+  expect_error(
+    apply_agentic_context_migration(plan, approved = TRUE, quiet = TRUE),
+    "source has uncommitted changes"
+  )
+  expect_identical(readLines(source), "reviewed source retained on disk")
+  expect_false(file.exists(file.path(tmp, "AGENTS.md")))
+  expect_false(file.exists(file.path(tmp, "dev", "agentic-context.yml")))
+})

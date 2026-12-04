@@ -33,10 +33,13 @@ fail validation; repository-owned edits relative to seed hashes remain warnings.
 - Scaffolding never overwrites differing files.
 - Profile detection never applies its recommendation.
 - Planning never writes.
-- Application never removes an untracked or modified source.
+- Application rejects destructive sources found untracked or modified during
+  planning or application preflight.
 - Replacement structure validates before legacy removal starts.
-- Destructive source hashes are rechecked immediately before mutation.
-- Every applied removal is recorded.
+- Destructive source hashes are rechecked at application preflight, before
+  scaffold writes; this is not a lock against concurrent edits later in the run.
+- Successfully completed applications record all removals in the migration
+  report. A partial failure can leave removals without a completed report.
 - Package templates stop being authoritative after they are seeded.
 - No model or Codex session is invoked by standard 0.1.
 
@@ -52,12 +55,17 @@ are defined in [context evidence](../schemas/context-evidence.md).
 | An untracked destructive source must block application and remain present. | [Migration plan](../schemas/project-schemas.md#migration-plan), which prohibits unresolved `manual_review` operations | `add_legacy_operation()` and `apply_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration refuses untracked destructive sources` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) |
 | A tracked source with uncommitted modifications at planning must block application and preserve its new content. | [ADR-0006, Decision](../decisions/adr-0006-agentic-context-standard.md#decision) | `git_inventory()`, `add_legacy_operation()`, and application preflight in [agentic-context.R](../../R/agentic-context.R) | `migration refuses tracked sources modified before planning` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) checks refusal, preserved content, and absence of scaffold writes. |
 | A source changed after planning must be rejected at application preflight, preserving the changed content. | [Migration ordering](../schemas/project-schemas.md#migration-ordering), step 1 | Source-hash comparison in `apply_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration rejects source changes after planning before writing` in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R) checks refusal, preserved content, and absence of scaffold/manifest writes. |
+| A destructive source must remain tracked and free of uncommitted changes at application preflight, even when its bytes match the reviewed plan. | [ADR-0006, Decision](../decisions/adr-0006-agentic-context-standard.md#decision) | Refreshed `git_inventory()` plus source checks in `apply_agentic_context_migration()` in [agentic-context.R](../../R/agentic-context.R) | `migration rechecks source tracking at application preflight` covers remove and move operations; `migration rejects index-only source changes after planning` covers an unchanged working-file hash with a changed Git index in [test-agentic-context.R](../../tests/testthat/test-agentic-context.R). |
 
 These are selected software-safety claims, not scientific assertions. The tests
 do not establish filesystem transactionality or protection from concurrent edits
 during an in-progress migration. No test here certifies semantic completeness of
 context. Changed-source cases were previously absent despite the old test title
 mentioning them; both cases now have explicit regression coverage.
+An independent recovery review additionally exposed stale planning-time Git
+eligibility. A temporary-fixture reproducer confirmed deletion after
+`git rm --cached` for both move and remove operations; refreshed application
+preflight and the named regressions now reject that state before scaffold writes.
 
 ## Related authority
 

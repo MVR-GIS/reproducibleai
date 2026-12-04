@@ -11,8 +11,16 @@ effectively agents use that context.
 Pilot requirements readiness, claim-to-source traceability, and modular domain
 context using existing artifacts and workflow, as accepted in ADR-0011 and
 maintained in `dev/features/requirements-and-domain-context.md`. Local guidance
-and the migration-safety claim/test example are in place. The next review is
-independent session recovery, followed by a practitioner-selected domain example.
+and the migration-safety claim/test example are in place. The maintainer-selected
+regional-curve example now traces a source equation to coefficients and outputs,
+and preserves a source/metadata discrepancy for domain review. One independently
+initialized reviewer recovered migration safety through normal routes and exposed
+a stale-Git-eligibility bug, now covered by a preflight fix and regressions.
+The examples now ground the opt-in `check_context_evidence()` diagnostic under
+ADR-0012. It reports missing local references, changed optional checksums, and
+unresolved citation metadata without claiming semantic agreement. Selected links
+now exercise its local, external-unchecked, and disputed outcomes. Further
+adoption should identify a concrete missing capability before broader automation.
 
 Organization ontologies and their governance are configurable parent references;
 USACE is an example, not a package dependency. Claim-level citations are part of

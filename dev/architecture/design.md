@@ -67,9 +67,14 @@ Migration is deliberately separated:
 1. `plan_agentic_context_migration()` inventories and classifies without writes.
 2. A human reviews the structured operations.
 3. `apply_agentic_context_migration(..., approved = TRUE)` rechecks source
-   hashes, creates the scaffold, copies mapped artifacts, and validates.
+   hashes and current Git eligibility, creates the scaffold, copies mapped
+   artifacts, and validates.
 4. Only after validation does it remove superseded sources.
 5. It writes a durable report enumerating adaptations and removals.
+
+The report is written on successful completion. A failure after mutation may
+leave partial changes without a report; migration does not promise rollback or
+a lock against edits after preflight.
 
 Untracked sources, uncommitted source changes, conflicting destinations, and
 unknown content become `manual_review` operations and block application.
@@ -145,3 +150,18 @@ Routing-evaluation API:
 - `write_agentic_routing_report()`
 
 SBOM functions remain separate package capabilities.
+
+## Optional evidence-link diagnostic
+
+`check_context_evidence()` is an additive offline API governed by ADR-0012,
+separate from scaffold validation and live routing evaluation. It accepts
+caller-selected data-frame rows and checks local path presence, optional source
+MD5 baselines, and declared citation/review metadata. Standard file and hash
+facilities supply the primitives; no store, Markdown parser, network adapter,
+new dependency, or required scaffold artifact is introduced.
+
+The result preserves per-link uncertainty with source states and attributed
+findings. External sources remain unchecked and human review remains a
+declaration. The diagnostic does not equate source presence or unchanged bytes
+with semantic support, source authority, or complete requirements. Its record
+and finding contracts are maintained in `dev/schemas/context-evidence.md`.

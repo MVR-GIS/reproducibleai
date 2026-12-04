@@ -1,7 +1,9 @@
 # Requirements and domain context
 
 - Status: accepted for repository-local pilot; local guidance and migration
-  verification implemented, independent fresh-session review still pending
+  verification implemented; regional-curve source example exercised;
+  one independent fresh-context recovery review completed; opt-in offline
+  evidence-link diagnostic implemented under ADR-0012
 - Input: `../checkpoints/current/brainstorming-handoff.md`
 - Governing decision: [ADR-0011](../decisions/adr-0011-requirements-and-source-traceability-pilot.md), within ADR-0006 and ADR-0010 boundaries
 
@@ -120,24 +122,21 @@ and authority. No live evaluation runs are authorized by this proposal.
    Acceptance: concrete missed requirements, ambiguities, or broken references
    justify each retained addition; no transcript, duplicated rule set, or new
    execution framework is required.
-4. **Specify a narrow offline diagnostic only if justified.** Candidate checks
-   are existence of explicitly declared local evidence paths, duplicate term
-   identifiers if identifiers prove useful, and changes to explicitly recorded
-   evidence hashes. Report a changed source as a review signal. Missing metadata
-   is unknown coverage, not success. Acceptance includes deterministic positive
-   and negative fixtures and preservation of all input files.
-5. **Consider package distribution separately.** Before implementation, settle
-   the minimal input/output contract, the limits of any new check, and the
-   distribution/versioning decision. Add code, tests, help, and documentation
-   together. Required scaffold changes need a reviewed standard-version and
-   customization-preserving adoption decision; optional guidance is assessed
-   on its actual compatibility impact.
+4. **Focused offline diagnostic implemented.** `check_context_evidence()` checks
+   declared local paths and optional MD5 baselines and reports missing metadata
+   or unresolved reviews. External sources remain unchecked. The exact optional
+   data-frame/output contract is in `dev/schemas/context-evidence.md`; ADR-0012
+   records the evidence for this scope. Duplicate ontology-term checks were not
+   added because these examples do not justify a term-identifier registry.
+5. **Optional package distribution.** Code, standard tests, function help,
+   README, and the existing vignette carry the additive API. No dependency,
+   scaffold, manifest, or Standard 0.1 change is required. Required scaffold
+   changes remain a separate reviewed version/adoption decision.
 
-No proposed function name or serialized schema is reserved yet. Do not reuse
-the seeded-file manifest as a requirements database or change
+Do not reuse the seeded-file manifest as a requirements database or change
 `validate_agentic_context()` so structural validity implies semantic readiness.
-If a diagnostic is justified, evaluate its own contract while reusing the
-existing `level`, `code`, `path`, and `message` finding convention where suitable.
+The offline API reuses the level/code/path/message convention with row and claim
+attribution, and returns no overall scientific-validity/completeness flag.
 
 ## Boundaries and remaining decisions
 
@@ -193,12 +192,16 @@ that information model until reference-manager integration exists.
 
 1. **Now:** exercise claim-level sources and a local vocabulary in migration
    safety; retain scientific formula/units/source requirements in the convention.
-2. **Next:** review recovery in a genuinely fresh session and apply the convention
-   to a practitioner-selected domain example. Include a real bibliographic item
-   or existing Zotero export when provided; do not invent reference records.
-3. **Then:** specify only offline checks justified by observed missing references,
-   ambiguous mappings, or stale reviewed sources. Citation presence alone cannot
-   establish support for a scientific claim.
+2. **Domain example exercised:** the maintainer selected a regional-curve
+   equation. The [worked example](regional-curve-source-traceability.md) connects
+   Robinson2013 to the equation, units, coefficient data, implementation, and
+   explicit arithmetic checks. A real Zotero library/export has not been supplied.
+   One independent fresh-context recovery review is also complete, as recorded
+   below; it is separate from the domain example's source/arithmetic verification.
+3. **Focused checks implemented:** exercise the opt-in offline diagnostic with
+   selected real claim/source links. Citation presence alone cannot establish
+   support for a scientific claim. Do not broaden coverage based on undeclared
+   assumptions or turn an existing discrepancy into an automatic correction.
 4. **Later:** evaluate optional reference-manager adapters (including Zotero) and
    parent-ontology change comparison. Specify access, format, review, licensing,
    and failure behavior before implementing connectors or periodic automation.
@@ -212,16 +215,48 @@ or organization. It does not make telemetry experiments a prerequisite.
   claim/source links. `dev/schemas/context-evidence.md` owns shared local terms,
   citation conventions, and manual parent-alignment procedure.
 - [Migration safety](agentic-context-standard.md#migration-safety-claims-and-verification)
-  links four claims to accepted contracts, implementation symbols, and named
+  links five claims to accepted contracts, implementation symbols, and named
   tests. The exercise exposed two missing changed-source regression cases;
   both are now covered without changing production R behavior.
 - The pilot distinguishes governing decisions, implemented behavior, tests,
   source hashes, and ontology definitions rather than treating them as equivalent
-  kinds of truth. No API, dependency, template, or structural-validator change
-  was needed to capture this evidence.
-- A genuinely independent fresh-session recovery exercise has not been run.
-  The next reviewer should start at `AGENTS.md` with the task "assess migration
-  source-change safety" and recover scope, authority, failure behavior, tests,
-  and limitations without this handoff or an earlier chat. This session's
-  inspection is not independent evidence. Existing paused model-run permissions
-  are unchanged.
+  kinds of truth. No public API, dependency, template, or structural-validator
+  change was needed. A narrowly scoped migration-preflight fix followed the
+  independent review's concrete safety finding.
+- [Regional-curve source traceability](regional-curve-source-traceability.md)
+  exercises the source convention against an actual publication and a pinned
+  implementation. Equation coefficients agree; recorded drainage-range metadata
+  conflicts with a listed study-site value and remains unresolved. The convention
+  now explicitly requires claim-specific review and retention of both sides of
+  such discrepancies. No RegionalCurve data or behavior was changed.
+- On 2026-12-04 the maintainer explicitly authorized a fresh subagent. With no
+  inherited chat history, it started at the workspace/repository `AGENTS.md` for
+  "assess migration source-change safety", then followed workflow, feature, ADR,
+  schema, implementation, and test routes. It was instructed to exclude
+  checkpoints and this pilot specification. It recovered scope, authority,
+  failure behavior, verification, and limits without the handoff and observed
+  all 50 then-current focused expectations passing.
+- Recovery succeeded, but review found a real safety gap: application retained
+  planning-time Git eligibility. A failing temporary-fixture regression confirmed
+  the issue for both remove and move sources after `git rm --cached`; application
+  now refreshes eligibility. An additional regression covers index-only changes
+  with unchanged source bytes. The focused suite now passes 70 expectations.
+  The same reviewer inspected the corrective diff and found both original
+  findings addressed within the clarified preflight/reporting contract, without
+  independently rerunning the post-fix tests. The full suite passes 184
+  expectations in the implementation session.
+- The reviewer also exposed overbroad report wording. Current feature/schema,
+  architecture, and README now state that reporting follows successful final
+  validation; partial failures need not produce a report or rollback. Concurrent
+  edits after preflight remain outside the guarantee.
+- This is one qualitative recovery observation plus a targeted safety review,
+  not a statistical routing benchmark, blinded experiment, or proof of general
+  recovery effectiveness. Existing paused evaluation permissions are unchanged.
+- The additive offline diagnostic is implemented with deterministic temporary
+  fixtures for missing files/metadata, unchanged/changed source bytes, disputed
+  external links, and paths or resolved directory links outside the selected
+  root. The selected real pilot links were also exercised with expected
+  `present_unhashed`, `external_unchecked`, and `review_disputed` outcomes.
+  No source metadata or checksum baseline was silently rewritten. The full
+  package suite passes 236 expectations; a source build with vignettes and
+  `R CMD check --no-manual --no-build-vignettes` complete with status OK.

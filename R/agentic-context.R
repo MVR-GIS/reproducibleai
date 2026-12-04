@@ -269,6 +269,8 @@ apply_agentic_context_migration <- function(plan,
   destructive <- plan$operations$action %in% c("move", "remove")
   report_path <- character()
   if (any(destructive)) {
+    # A reviewed plan does not freeze Git tracking or index eligibility.
+    current_git <- git_inventory(plan$path)
     report_path <- file.path(
       plan$path, "dev", "governance",
       paste0("migration-", plan$standard_version, ".md")
@@ -284,6 +286,13 @@ apply_agentic_context_migration <- function(plan,
     }
     if (!identical(unname(tools::md5sum(source)), plan$operations$source_hash[[i]])) {
       stop("Migration source changed after planning: ", source, call. = FALSE)
+    }
+    relative <- plan$operations$source[[i]]
+    if (!relative %in% current_git$tracked) {
+      stop("Migration source is no longer tracked: ", source, call. = FALSE)
+    }
+    if (relative %in% current_git$changed) {
+      stop("Migration source has uncommitted changes: ", source, call. = FALSE)
     }
   }
 
