@@ -10,10 +10,12 @@
 - Keep this file concise; route detailed knowledge into maintained artifacts under `dev/`.
 - Preserve unrelated user changes and keep work within the requested repository scope.
 - Distinguish verified evidence, reasonable inference, and unknowns.
+- Use the practitioner's task language; do not require knowledge of the scaffold layout or process terminology to begin useful work.
 - Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.
 
 ## Conditional context routes
 
+- New or unclear intent, joining existing work, or missing requirements: `dev/workflows/conversational-onboarding.md`.
 - Goals, scope, or success criteria: `dev/goals/`
 - Architecture, dependencies, or ownership boundaries: `dev/architecture/`
 - Consequential and durable choices: `dev/decisions/`

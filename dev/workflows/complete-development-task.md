@@ -8,6 +8,8 @@ A requested repository change is ready to implement.
 
 1. Read the workflow named by the applicable `AGENTS.md` route before choosing the implementation or tools.
 2. Confirm the requested scope and current Git evidence.
+   For missing intent or expected behavior, use `conversational-onboarding.md`
+   without requiring the practitioner to learn the context framework.
 3. Confirm that established contracts govern the result and that implementation
    is within delegated authority. If intent, tacit expertise, or consequential
    ambiguity remains, use the consult/investigate workflow before modifying

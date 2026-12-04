@@ -25,6 +25,13 @@ Root `AGENTS.md` contains concise, always-applicable rules and routes. Detailed
 goals, architecture, decisions, governance, workflows, schemas, features, and
 checkpoints live under `dev/`. Full transcripts are not working context.
 
+The base template's conversational-onboarding route connects ordinary task
+language to that model. The agent inspects available context, elicits only
+material missing intent, and updates existing owning artifacts while working.
+This is additive guidance for new scaffolds, not a conversation interceptor or
+a new required structural-validation rule. Existing repository-owned guidance
+remains protected and requires reviewed edits to adopt the procedure.
+
 ## Profiles
 
 The required `base` profile defines the common context structure. Declarative

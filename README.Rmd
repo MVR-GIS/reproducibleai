@@ -16,7 +16,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 [![License: CC0](https://img.shields.io/badge/license-CC0-blue.svg)](http://choosealicense.com/licenses/cc0-1.0/)
 <!-- badges: end -->
 
-`{reproducibleai}` creates, migrates, and validates durable repository context
+`{reproducibleai}` helps a repository-aware agent turn ordinary conversations
+about your work into maintained project knowledge. Describe the task in your
+own words; the guidance helps the agent recover what is known, ask useful
+questions, and leave context that the next session can use.
+
+The package creates, migrates, and validates durable repository context
 for reproducible AI-assisted development. Instead of copying chat instructions
 and preserving transcripts as working context, it creates a concise root
 `AGENTS.md` that routes work into maintained artifacts under `dev/`.
@@ -82,6 +87,24 @@ validate_agentic_context(".")
 
 Scaffolding is deterministic and idempotent. Existing repository-owned content
 is never overwritten.
+
+## Start with the work you need to do
+
+After the one-time repository setup, open the project in a repository-aware
+agent and describe the task in your own words, for example:
+
+> I need to compare two surveys and flag the changes that matter.
+
+The seeded guidance asks the agent to read what the project already knows,
+ask one or two useful questions where necessary, and maintain the project
+context while doing the work. You do not need to choose document categories,
+learn requirements jargon, or fill out an intake form. Consequential assumptions
+and decisions should remain visible so you can correct them.
+
+This is conversational guidance, not a background chat service. It requires
+repository access and does not guarantee that every agent will comply.
+Existing repositories can adopt the conversational workflow and `AGENTS.md`
+route through reviewed edits; rerunning setup does not overwrite owned files.
 
 ## Migrate an existing repository
 

@@ -8,6 +8,8 @@ A requested repository change is ready to implement.
 
 1. Read the workflow named by the applicable `AGENTS.md` route before choosing the implementation or tools.
 2. Confirm the requested scope and current Git evidence.
+   If material intent or expected behavior is missing, use
+   `conversational-onboarding.md` to ask a focused question and preserve progress.
 3. Implement the smallest coherent change while preserving unrelated work.
 4. Run checks proportionate to risk.
 5. Edit the existing artifact that owns the changed requirement or procedure; remove conflicting guidance rather than appending a completion narrative.

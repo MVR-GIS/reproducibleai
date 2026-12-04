@@ -1,8 +1,9 @@
 # Invisible onboarding through ordinary engineering conversation
 
-- Status: selected next implementation increment
+- Status: initial conversational guidance implemented locally and for new scaffolds
 - Priority: adoption first, by maintainer direction on 2026-12-04
 - Existing authority: ADR-0010's lean consultation and ordinary repository ownership
+- Implementation decision: [ADR-0013](../decisions/adr-0013-conversational-onboarding.md)
 
 ## User outcome
 
@@ -15,9 +16,10 @@ to the practitioner.
 
 ## First implementation
 
-Provide a concise conversational workflow and a discoverable route in this
-repository and the templates used for new scaffolds. Use the existing agent's
-conversation and file-editing capabilities. No conversation listener, hidden
+The [conversational workflow](../workflows/conversational-onboarding.md) has a
+discoverable route in this repository and the templates used for new scaffolds.
+It uses the existing agent's conversation and file-editing capabilities.
+No conversation listener, hidden
 profile, new runtime engine, readiness score, or new R function is needed.
 
 The workflow must cover a first task, joining existing work, routine work whose
@@ -51,3 +53,21 @@ finds the conversation natural. Real user feedback remains necessary.
 
 Context evidence, bibliography connectors, and automatic parent-ontology alignment
 are deferred under `dev/checkpoints/current/context-evidence-paused.md`.
+
+## Verification and next feedback
+
+Temporary base and R-package scaffolds were checked for installed guidance,
+the direct `AGENTS.md` route, strict structural validity, repeatable setup, and
+refusal to overwrite customized conversational guidance. A pre-change scaffold
+reconstructed from committed templates also remains structurally valid without
+the new workflow. The existing package suite passes all 260 expectations. A
+source build with vignettes and `R CMD check --no-manual --no-build-vignettes`
+complete with status OK; the README is regenerated from its maintained source.
+
+The conversation examples cover the intended first-task, resume, clear-task,
+consequential-gap, and optional-future-work cases. This is a scenario review of
+instructions, not an observed practitioner trial or live-agent benchmark.
+The next useful feedback is whether a practitioner can get a real bounded task
+moving without a process lesson, repeated known questions, or missing durable
+decisions. Keep improvements in this workflow; add automation only if use shows
+a concrete capability gap.

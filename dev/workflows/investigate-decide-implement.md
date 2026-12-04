@@ -32,13 +32,10 @@ human judgment.
 Distinguish verified facts, inferences, proposals, and unknowns when doing so
 prevents confusion. The labels are not a required reporting template.
 
-For a bounded change, check existing evidence for the intended result and scope,
-domain meanings and units, constraints and their sources, missing/invalid-input
-behavior, and an observable acceptance example. Ask only the one or two missing
-questions that affect the next action. Use ordinary engineering language; do
-not make the practitioner complete a framework questionnaire. Unresolved
-consequential choices stay explicit; routine implementation proceeds under
-established contracts.
+Use `conversational-onboarding.md` for the bounded readiness questions and natural
+conversation. Read known context first, ask only material missing questions, and
+keep unresolved consequential choices explicit. Routine implementation proceeds
+under established contracts.
 
 ### 3. Choose a disposition
 

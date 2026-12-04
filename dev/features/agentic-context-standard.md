@@ -15,6 +15,11 @@ workflows.
 3. Review the created `AGENTS.md`, routed artifacts, and manifest.
 4. Run `validate_agentic_context()`.
 
+After setup, the base scaffold routes new/unclear intent and joining existing
+work to `dev/workflows/conversational-onboarding.md`. The agent maintains context
+through ordinary task conversation; evidence-ledger or reference-manager setup
+is not an onboarding prerequisite. See [invisible onboarding](invisible-onboarding.md).
+
 ### Existing repository
 
 1. Call `plan_agentic_context_migration()` without changing the repository.

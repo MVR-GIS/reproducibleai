@@ -44,6 +44,27 @@ use_agentic_context(
 The function preflights every target. It creates missing files, skips identical
 files, and refuses to overwrite differing repository-owned content.
 
+## Ordinary conversation after setup
+
+The base scaffold includes `dev/workflows/conversational-onboarding.md` and a
+route from `AGENTS.md`. Once an operator has set up the repository, a practitioner
+can describe the task in ordinary language. The agent is instructed to read
+existing evidence, ask one or two questions only when the next action needs
+the answer, and maintain the appropriate context artifacts while working.
+The practitioner does not need to name the artifact types or learn a process
+vocabulary. Meaningful assumptions and decisions remain visible for correction.
+
+For a clear task, proceed with the work; an onboarding questionnaire is not a
+prerequisite. For a missing scientific threshold or other consequential choice,
+ask the practitioner instead of inventing a value. These instructions use the
+agent platform's existing capabilities; they are not a conversation listener
+or a guarantee of compliance.
+
+This guidance is seeded into new repositories. Existing Standard 0.1 repositories
+retain their owned files and structural validity; adoption is a reviewed edit
+of the workflow and its route. It does not require evidence-ledger setup,
+reference-manager access, or a new R API.
+
 ## Existing repositories
 
 Migration is intentionally two-phase:

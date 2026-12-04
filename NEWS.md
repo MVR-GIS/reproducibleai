@@ -1,5 +1,8 @@
 # reproducibleai (development version)
 
+* New scaffolds include conversational-onboarding guidance: read known context,
+  ask a small number of material questions in ordinary language, and maintain
+  the appropriate artifacts while working. Existing owned files remain protected.
 * Added opt-in `check_context_evidence()` for caller-declared claim/source links,
   with offline local-file/checksum diagnostics and explicit unresolved or
   externally unchecked evidence. No new dependency or scaffold change is required.

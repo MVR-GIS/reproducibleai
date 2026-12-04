@@ -12,8 +12,10 @@ Prioritize [invisible onboarding](../features/invisible-onboarding.md): a
 practitioner describes a task in ordinary language while the repository-aware
 agent reads available context, asks a small number of useful questions, and
 maintains the appropriate artifacts without teaching the framework first.
-The first increment is discoverable conversational guidance for this repository
-and new scaffolds, with no new execution engine or evidence prerequisite.
+The first increment supplies discoverable conversational guidance for this
+repository and new scaffolds, with no new execution engine or evidence prerequisite.
+Actual practitioner use should now identify confusing questions, repeated context
+requests, unnecessary delays, or meaningful requirements that were not captured.
 
 ## Paused evidence/reference work
 
