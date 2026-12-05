@@ -13,12 +13,20 @@ and present them for human acceptance before implementation. Accepted documents
 must govern subsequent work; agent confidence and passing tests cannot replace
 review of design intent.
 
-The RegionalCurve pilot failed this sequence: the assistant implemented curves
-before establishing its framework or presenting requirements for acceptance.
-Those edits remain uncommitted and unaccepted. Stop implementation and recover
-through `dev/checkpoints/current/onboarding-pilot-recovery.md`. Corrected guidance
-is in place, but a documentation-first pilot is still needed. Do not treat
-synthetic output correctness or scaffold tests as validation of this behavior.
+The first RegionalCurve attempt failed this sequence and its unaccepted candidate
+was preserved outside the clean package baseline. A subsequent maintainer-led
+chat produced the project specification at RegionalCurve commit `7466915`, with
+no package code/data changes. The maintainer reports a useful process with
+reasonable time; tedium was confined to early context-building questions, which
+stopped after a couple of rounds. Artifact review found strong purpose/domain/
+compatibility capture, plus stale open-question text. Maintainer-authorized
+consolidation now retires those questions, links current owners, and records the
+Bieger unit concern without changing code/data. A shared consistency procedure
+strengthens this behavior throughout the local and seeded agent workflows.
+The [pilot assessment](../features/invisible-onboarding.md#maintainer-led-regionalcurve-documentation-pilot)
+owns the evidence, limits, and remaining proposed improvements. The comparison-plot
+spec is still draft and source-backed verification remains scoped future work;
+consolidation does not authorize feature implementation.
 
 The [two-audience evaluation protocol](../features/agentic-routing-evaluation.md#draft-extension-evaluate-both-audiences-against-one-specification)
 is drafted for review: shared fixed scenarios and deterministic scoring, with

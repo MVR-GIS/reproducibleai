@@ -71,7 +71,10 @@ handoff.
 
 ### 5. Record consequential decisions
 
-After adjudication, update the narrowest applicable durable artifact. Do not
+After adjudication, update the narrowest applicable durable artifact and use
+[decision consolidation](maintain-specification-consistency.md) to retire
+resolved questions and reconcile affected references before continuing. Repeat
+that bounded pass for newly discovered conflicts during the work. Do not
 store the conversation or transitional packet when the resulting contract,
 code, test, or documentation is sufficient.
 

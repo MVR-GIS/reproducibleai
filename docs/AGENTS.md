@@ -38,6 +38,11 @@ feature workflow must not weaken those goals.
   documentation, present the governing requirements for human
   acceptance, and work under those accepted documents. Conversation
   alone is not a substitute.
+- After accepted decisions or discovered inconsistencies, and before
+  handoff/completion, use
+  `dev/workflows/maintain-specification-consistency.md` to update
+  owners, retire resolved questions, and reconcile affected references
+  during the loop.
 - Before implementation, read the workflow named by the matching route
   and use it to choose the change; finding or linking it is not
   sufficient.

@@ -4,6 +4,9 @@ Document repeatable, repository-relevant procedures here. A workflow should stat
 
 ## Maintained workflows
 
+- `maintain-specification-consistency.md`: bounded searches after decisions and
+  findings; consolidate owners, retire resolved questions, and reconcile routes
+  throughout the loop and before handoff/completion.
 - `conversational-onboarding.md`: recover governing purpose, elicit requirements
   in ordinary language, populate the framework, and present documentation for
   human acceptance before feature implementation.

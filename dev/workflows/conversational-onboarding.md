@@ -43,12 +43,17 @@ decisions, automatic implementation, or skipping human review.
    unstated design choices. A clear task can require a short draft and review
    without a long interview. Reuse previously accepted requirements; present
    material amendments for review before acting on them.
+   Record the accepted scope in its owning artifact, then apply
+   [decision consolidation](maintain-specification-consistency.md) before moving
+   on: update the original requirement, retire resolved questions, and reconcile
+   linked summaries. Do not leave a later approval competing with earlier drafts.
 5. **Implement under reviewed documentation and authority.** Only after the
    governing requirements are accepted and implementation is authorized, use
    the normal development workflow. State which documents govern the work.
    If implementation exposes a design gap, return to its owning documentation
-   and review the amendment before implementing that choice. Passing tests does
-   not substitute for acceptance of requirements.
+   and review the amendment before implementing that choice. Repeat the bounded
+   consistency pass when a new decision or contradiction arises during the loop;
+   passing tests does not substitute for acceptance or consistency of requirements.
 
 ## Conversation examples
 

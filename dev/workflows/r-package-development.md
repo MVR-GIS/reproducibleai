@@ -46,6 +46,11 @@ Keep installation and workstation setup explicit and independently usable.
   tests first, then broader checks proportionate to the change; do not rebuild
   every artifact for dev-only prose edits.
 
+Use [specification consistency](maintain-specification-consistency.md) when an
+accepted decision or source/code finding affects requirements, contracts, help,
+or examples. Search affected references, consolidate current authority, and
+regenerate derived documentation within the authorized scope before continuing.
+
 ## Completion
 
 Natural-language requirements and agent instructions are behavior-defining

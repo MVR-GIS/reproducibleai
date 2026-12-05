@@ -1,5 +1,10 @@
 # reproducibleai (development version)
 
+* Strengthened consolidation after decisions: shared local/scaffold guidance
+  searches affected requirements and references, retires resolved questions,
+  and reconciles current authority during the agent loop and before handoff or
+  completion. Existing owned guidance still requires reviewed adoption edits.
+
 * Clarified the original documentation-first purpose across goals, agent routes,
   artifact authority, public guidance, and scaffold templates: help experts write
   and review the specification before feature implementation; derive code/tests

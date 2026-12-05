@@ -28,6 +28,11 @@ A requested repository change is ready to implement.
 7. Review the final status and diff. Verify that the task route reaches current instructions without a historical report, and remove duplicate or superseded machinery.
 8. Create a checkpoint only if useful unfinished state remains.
 
+Use [specification consistency](maintain-specification-consistency.md) after
+accepted decisions, when investigation/implementation exposes a contradiction,
+and before handoff or completion. Reconcile affected owners and retire resolved
+questions as work proceeds, not only in a final documentation update.
+
 ## Completion evidence
 
 For an accepted specification change, identify affected design, code, data,

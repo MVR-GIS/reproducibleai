@@ -145,6 +145,13 @@ including in a repository that lacks the framework. A correct downstream
 calculation alone does not demonstrate that outcome. Optional evaluation tools
 do not make the package an automatic enforcement mechanism.
 
+An accepted decision must be consolidated into its owning requirement, with
+resolved questions retired and affected references reconciled during the loop.
+Use [specification consistency](../workflows/maintain-specification-consistency.md)
+after material decisions or discovered conflicts and before handoff/completion.
+Preserve genuine unknowns and implementation drift; a later approval paragraph
+does not make stale standing guidance harmless.
+
 For every proposed feature or workflow, ask: does it help experts express and
 review the specification, preserve its authority and recoverability, or verify
 work against it? An optimization that makes feature execution faster by bypassing

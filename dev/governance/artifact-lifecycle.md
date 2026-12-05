@@ -15,7 +15,11 @@
    reconcile affected code, data, tests, workflows, and derived documentation;
    verify against the current spec. Keep unresolved drift explicit rather than
    refreshing baselines or rewriting intent to make findings disappear.
-5. Maintain current rules in their existing purpose-named artifacts. Completion
+5. After accepted decisions and discovered inconsistencies, use
+   [decision consolidation](../workflows/maintain-specification-consistency.md)
+   during the loop and before handoff/completion. Retire resolved questions,
+   reconcile incoming references, and keep genuinely open work explicit.
+   Maintain current rules in their existing purpose-named artifacts. Completion
    updates record conformance and evidence; they do not replace prior requirements
    review. Remove conflicting guidance and verify the direct task route.
 6. Use checkpoints only for useful unfinished state. Retain historical decisions

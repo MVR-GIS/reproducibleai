@@ -1,6 +1,6 @@
 # Conversational specification development (invisible onboarding)
 
-- Status: initial pilot failed documentation-first intent; corrected guidance needs a reviewed pilot
+- Status: corrected guidance produced a maintainer-led documentation-first pilot; artifact consolidation and further behavioral validation remain
 - Priority: adoption first, by maintainer direction on 2026-12-04
 - Existing authority: ADR-0010's lean consultation and ordinary repository ownership
 - Implementation decision: [ADR-0013](../decisions/adr-0013-conversational-onboarding.md)
@@ -50,6 +50,45 @@ requires documentation and human acceptance before feature implementation.
   numerical examples that anchor answers.
 - Reuse existing owners and normal scaffold safeguards; no transcript archive,
   hidden profile, mandatory evidence CSV, or new runtime is required.
+
+## Consolidation after decisions
+
+Status: Strengthening of the existing artifact-maintenance behavior requested
+by the maintainer. Apply the shared
+[consistency procedure](../workflows/maintain-specification-consistency.md)
+after material acceptance, when a conflict is discovered, and before handoff or
+completion. This is part of the agent loop, not an end-of-session cleanup task.
+
+Search affected concepts, former wording, and incoming references. Update the
+owning requirement, preserve accepted scope and rationale, retire resolved
+questions, and reconcile current summaries before continuing. Use one owner and
+links instead of accumulating approval paragraphs or parallel requirements.
+Keep the pass proportionate to the affected scope; expand when findings reveal
+another owner. Preserve genuine unknowns and implementation drift. A conflict
+between accepted scientific requirements needs authority review, not an arbitrary
+choice based on the newer paragraph.
+
+Acceptance examples for the procedure:
+
+- An accepted input-policy table replaces an earlier claim that the policy is
+  still undecided; a later agent is routed to the table rather than asking again.
+- An accepted polygon field contract retires the old open-schema question while
+  leaving source GIS assets and distribution choices open.
+- An unaccepted plotting proposal stays draft during consolidation. Acceptance
+  of other requirements does not silently approve it.
+- A recorded source-unit discrepancy stays visible until reviewed reconciliation;
+  consolidation does not change coefficients or bless existing output.
+- Shared workflow/entry-point references agree, and affected derived documents
+  are regenerated. Structural checks alone do not prove semantic consistency.
+
+Verification of this guidance change: all 70 scaffold expectations pass. Fresh
+base and base/R-package scaffolds install the shared procedure, validate strictly,
+repeat without writes, and refuse to overwrite its local customization. Local,
+seeded, and RegionalCurve procedures agree; source/generated link checks pass.
+The procedure was applied to the observed RegionalCurve contradictions, while
+leaving its pending plotting proposal, implementation gaps, and numerical data
+untouched. This is a concrete consolidation application, not an independent
+behavioral comparison or a general semantic-consistency guarantee.
 
 ## Scope and limits
 
@@ -183,3 +222,95 @@ behavioral trial. The next behavioral pilot must demonstrate documents and
 human review before implementation; no live evaluation or new execution engine
 is authorized by this correction. Better routing reduces the demonstrated
 failure path but does not guarantee future agent compliance.
+
+## Maintainer-led RegionalCurve documentation pilot
+
+### Evidence and outcome
+
+Reviewed RegionalCurve commit `7466915` against the original package baseline
+`8aa469467e95b0c640723bed1d50ff0c98f4da94`. The intervening commits install the
+scaffold and develop requirements. All 34 changed/new files are instructions or
+documentation under `AGENTS.md` and `dev/`; package code, coefficients, data,
+public help, DESCRIPTION, and NAMESPACE remain unchanged. RegionalCurve's working
+tree was clean during review. Structural validation passes with seven expected
+`repository_owned_change` warnings, not requirements-approval findings.
+
+The maintainer, the original package developer, reports being pleased with how
+the new chat walked through the process and considers the total time reasonable.
+Follow-up feedback locates the tedium only in the first few turns: the agent
+asked two questions per round while initial context was thin, then stopped
+prompting after a couple of rounds. This supports the intended transition from
+elicitation into useful documentation work, not a diagnosis of a prolonged
+questionnaire. No measured duration, exact question count, or token cost is
+available. The complete chat transcript was not inspected in this review.
+
+The resulting artifacts recover the package's actual role: convenient faithful
+compilation of published relationships supporting fluvgeo, rather than novel
+model development. They preserve study identity, domain definitions and algebra,
+source/uncertainty limits, professional suitability judgment, missing metadata,
+compatibility obligations, and future spatial/extrapolation policies. They
+explicitly distinguish observed behavior, accepted target requirements, pending
+comparison-plot proposals, implementation authority, and verified conformance.
+Source-backed acceptance examples and a concrete curation workflow make the
+specification actionable without silently implementing it.
+
+This is a successful practical observation of the intended documentation-first
+outcome, with positive expert-user feedback. It is one maintainer and one task,
+not a controlled comparison, novice-usability result, timed benchmark, or proof
+that every conversational decision or scientific claim was correct. Artifact
+and Git evidence support the outcome; they do not reconstruct every approval
+interaction or substitute for a later implementation trial.
+
+### Specific weaknesses found
+
+- **Resolved decisions remain described as open.** In curve-compilation.md,
+  the early input-policy paragraph says invalid/empty inputs still need an
+  accepted contract, while its later accepted input table defines them. In
+  region-geometry.md, a paragraph still says exact fields remain open although
+  the linked accepted polygon contract defines them. The intended resolution
+  is recoverable, but an agent must reconcile stale text and may ask again.
+- **Some acceptance language is cumulative.** Goals and feature headers describe
+  successive approvals and newer drafts. That preserves caution, but a concise
+  current status and authoritative link would recover more reliably than an
+  approval chronology repeated across owners.
+- **Acceptance examples still need scoped fixtures.** The spec correctly leaves
+  source-backed cases, tolerances, and production verification outstanding.
+  Broad policy acceptance is not readiness to implement every feature at once.
+  The comparison-plot requirements are explicitly still a draft.
+- **Known source/data drift needs project-local visibility.** The existing Bieger
+  national/division metric-coefficient versus imperial RHG contract concern is
+  not in the new RegionalCurve documents. This is a legacy issue, not caused by
+  the pilot; it should join the owning observed-gaps section before relevant
+  implementation. The review rechecked the CSV coefficients, RHG help, and the
+  [primary paper](https://swat.tamu.edu/media/114657/bieger_etal_2015.pdf)
+  (Equation 1 and Tables 2–4). This is a bounded finding, not a complete source audit.
+
+### Proposed improvements to reproducibleai
+
+1. Add a consolidation step after substantive decisions and at the end of an
+   elicitation increment: update the original requirement, retire resolved open
+   questions, and reconcile linked summaries. Do not merely append later
+   acceptance paragraphs. Maintain one owner per decision, with concise links.
+2. Preserve the elicitation stopping behavior observed by the maintainer. The
+   reported friction was brief initial context-building, not repeated questions
+   throughout the task. A light refinement is to make one or two questions a
+   ceiling rather than a quota, accept a fuller opening explanation, and reuse
+   the resulting context. This pilot does not justify redesigning the interview,
+   adding mandatory mode choices, or optimizing away necessary expert input.
+3. End with a bounded readiness readback: what is accepted, what is draft, what
+   specific source/verification evidence the next increment needs, and whether
+   implementation is authorized. Keep it in existing owning artifacts rather
+   than creating another requirements registry or a universal readiness score.
+4. Use the two-audience protocol to track expert experience separately from
+   artifact/agent outcomes. This pilot contributes one positive human report
+   and a documentation-only artifact outcome, with concrete consolidation
+   defects. It supplies no measured efficiency improvement or population score.
+
+The maintainer authorized recommendation 1 and RegionalCurve consolidation.
+The shared consistency procedure is now connected to local and seeded agent
+instructions, decision/elicitation/development workflows, and artifact lifecycle.
+RegionalCurve's current summaries and stale open-question passages were
+consolidated, with the Bieger unit concern recorded in the owning compilation
+document. Its unapproved plotting draft, genuine evidence gaps, coefficients,
+and package implementation remain unchanged. Other review recommendations
+remain proposals; no new diagnostic API or automatic semantic validator was added.

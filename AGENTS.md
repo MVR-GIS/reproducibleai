@@ -25,6 +25,7 @@ owning feature/contract. A feature workflow must not weaken those goals.
 - Treat requirements, routes, and workflows as functional inputs to the agent loop: review their permitted actions, authority, consistency, and failure cases. Defects can affect scientific outcomes despite passing package tests.
 - Use the practitioner's task language; do not require knowledge of the scaffold layout or process terminology to begin useful work.
 - Before feature implementation, establish and populate the project documentation, present the governing requirements for human acceptance, and work under those accepted documents. Conversation alone is not a substitute.
+- After accepted decisions or discovered inconsistencies, and before handoff/completion, use `dev/workflows/maintain-specification-consistency.md` to update owners, retire resolved questions, and reconcile affected references during the loop.
 - Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.
 
 ## Conditional context routes

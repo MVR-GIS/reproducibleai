@@ -2,23 +2,33 @@
 
 ## reproducibleai (development version)
 
+- Strengthened consolidation after decisions: shared local/scaffold
+  guidance searches affected requirements and references, retires
+  resolved questions, and reconciles current authority during the agent
+  loop and before handoff or completion. Existing owned guidance still
+  requires reviewed adoption edits.
+
 - Clarified the original documentation-first purpose across goals, agent
   routes, artifact authority, public guidance, and scaffold templates:
   help experts write and review the specification before feature
   implementation; derive code/tests from that spec and reconcile drift
   when it changes. This is not a new package direction or a claim of
   automated semantic enforcement.
+
 - New scaffolds include conversational requirements-development
   guidance. Structural setup/validation does not establish specification
   readiness or expert acceptance. Existing owned files remain protected.
+
 - Added opt-in
   [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
   for caller-declared claim/source links, with offline
   local-file/checksum diagnostics and explicit unresolved or externally
   unchecked evidence. No new dependency or scaffold change is required.
+
 - Migration application now refreshes Git eligibility before scaffold
   writes, rejecting sources untracked or modified in the index after
   planning.
+
 - Tightened external evidence identifiers with bounded HTTP(S), DOI, and
   URN structural checks while preserving explicit externally-unchecked
   results.

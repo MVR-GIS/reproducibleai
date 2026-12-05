@@ -45,6 +45,7 @@ not require one giant spec.
 | Establish the foundation | An accessible repository and appropriate scaffold, preserving existing work. A valid scaffold is a place to write requirements, not evidence they are ready. |
 | Help experts write the spec | Durable drafts that distinguish expert intent, source authority, observed legacy behavior, proposals, and open questions. |
 | Review the spec | Experts can inspect and correct the actual documents; governing requirements are accepted for the bounded change. |
+| Consolidate the decision | Update the original requirement, retire resolved questions, and reconcile affected references before continuing. Keep genuine unknowns and implementation drift explicit. |
 | Implement from the spec | Authorized design, code, data, and tests derived from accepted requirements. Reuse those requirements without repeating an interview for routine work. |
 | Verify and reconcile | Evidence that the work meets the current spec, with remaining mismatches explicit. Spec amendments return to review; affected code and tests must catch up. |
 
@@ -58,6 +59,12 @@ agent loop. Ambiguous or conflicting instructions can change scientific
 outcomes even when code tests pass. Review their authority, consistency,
 and resulting actions as engineering behavior, and distinguish
 structural checks from behavioral evidence.
+
+Repeat a bounded consistency pass when a material decision or
+contradictory finding arises during development, and before handoff or
+completion. Search the affected concepts and references, not just the
+newest paragraph. A later approval must not leave earlier instructions
+asking the same resolved question.
 
 Start with [Write and review the
 specification](https://mvr-gis.github.io/reproducibleai/articles/agentic-context.html).
