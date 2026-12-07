@@ -1,7 +1,10 @@
 # Feature Design Handoff: Human-Readable Narrative Specification Book (`spec-book`)
 
-Status: queued for requirements/design after the vignette revision; the synthetic
-trial is deferred and is not a prerequisite. See the
+Status: requirements/design draft ready for review in the
+[owning feature](../../features/specification-book.md). The maintainer selected
+inclusion of drafts with clear status labels. The original request below is
+background; current design choices and remaining review live in that owner.
+The synthetic trial is deferred and is not a prerequisite. See the
 [current queue](../../goals/project-plan.md#current-and-next-increments).
 The proposed architecture and API names below are candidates, not accepted
 requirements. Begin with a bounded local assembly proof after design acceptance;

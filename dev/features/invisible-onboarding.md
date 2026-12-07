@@ -1,6 +1,6 @@
 # Conversational specification development (invisible onboarding)
 
-- Status: corrected guidance produced a maintainer-led documentation-first pilot; artifact consolidation and further behavioral validation remain
+- Status: documentation-first guidance and consolidation implemented; ready for ordinary project use with bounded evidence; synthetic trials deferred
 - Priority: adoption first, by maintainer direction on 2026-12-04
 - Existing authority: ADR-0010's lean consultation and ordinary repository ownership
 - Implementation decision: [ADR-0013](../decisions/adr-0013-conversational-onboarding.md)
@@ -111,8 +111,9 @@ the new workflow. Those initial implementation checks previously passed the
 correction, the 70 scaffold expectations pass; this confirms structural behavior,
 not human requirements review or conversational compliance.
 
-The pilot observations below document a simulated interaction and a failed
-maintainer hands-on case. Passing structural checks does not establish
+The pilot observations below document a simulated interaction, the failed first
+maintainer case, and the subsequent successful maintainer-led documentation case.
+Passing structural checks does not establish
 documentation-first behavior. Keep improvements in this workflow; add automation
 only if use shows a concrete capability gap.
 
@@ -169,16 +170,15 @@ conversational workflow.
 
 The maintainer explicitly rejected this sequence on 2026-12-04: document first,
 then let the documentation govern implementation. This is a failed pilot, not
-a completed or accepted feature addition. Implementation is stopped. Existing
-uncommitted RegionalCurve edits are preserved as premature, unaccepted work;
+a completed or accepted feature addition. That implementation was stopped. The
+premature RegionalCurve edits were preserved outside the clean working tree;
 they must not be promoted or used as approved requirements.
 
 Corrected local/seeded workflows, agent routes, development guidance, and public
-documentation now require the documentation-first sequence. A new pilot must
-establish RegionalCurve's framework and elicit/populate its project requirements,
-then present those documents for acceptance before implementation. This revised
-behavior has not yet been validated in an independent conversation. Recovery
-state and the unaccepted design choices are in
+documentation require the documentation-first sequence. The subsequent
+[maintainer-led pilot](#maintainer-led-regionalcurve-documentation-pilot) established
+the framework and reviewed specification before implementation; its evidence
+and limitations are maintained below. Recovery state and the preserved candidate are in
 `dev/checkpoints/current/onboarding-pilot-recovery.md`.
 
 ## Failure analysis and corrective routing
@@ -261,7 +261,7 @@ that every conversational decision or scientific claim was correct. Artifact
 and Git evidence support the outcome; they do not reconstruct every approval
 interaction or substitute for a later implementation trial.
 
-### Specific weaknesses found
+### Weaknesses found in the pre-consolidation review
 
 - **Resolved decisions remain described as open.** In curve-compilation.md,
   the early input-policy paragraph says invalid/empty inputs still need an
@@ -285,7 +285,7 @@ interaction or substitute for a later implementation trial.
   [primary paper](https://swat.tamu.edu/media/114657/bieger_etal_2015.pdf)
   (Equation 1 and Tables 2–4). This is a bounded finding, not a complete source audit.
 
-### Proposed improvements to reproducibleai
+### Disposition of the pilot improvements
 
 1. Add a consolidation step after substantive decisions and at the end of an
    elicitation increment: update the original requirement, retire resolved open
@@ -312,5 +312,9 @@ instructions, decision/elicitation/development workflows, and artifact lifecycle
 RegionalCurve's current summaries and stale open-question passages were
 consolidated, with the Bieger unit concern recorded in the owning compilation
 document. Its unapproved plotting draft, genuine evidence gaps, coefficients,
-and package implementation remain unchanged. Other review recommendations
-remain proposals; no new diagnostic API or automatic semantic validator was added.
+and package implementation remain unchanged. The readiness closeout now makes
+recommendations 2 and 3 explicit in local and seeded conversational guidance:
+questions are a ceiling, and the increment ends with a bounded readiness readback.
+Recommendation 4 is handled through separate human/agent observations in useful
+project work; the synthetic trial is deferred. No automatic semantic validator
+or new onboarding API is required.

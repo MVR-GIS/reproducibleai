@@ -8,3 +8,5 @@ choices, and concrete acceptance examples here or in linked owners. Retain
 source authority where relevant. Mark proposals and present the governing draft
 for human acceptance; a feature description inferred from code is not approval.
 After implementation, link verification and keep remaining drift explicit.
+
+Current design review: [human-readable specification book](specification-book.md).

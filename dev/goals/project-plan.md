@@ -74,19 +74,38 @@ of the proposed implementation architecture.
    rather than promised outcomes. Article rendering and local link checks pass;
    no human/agent effectiveness trial is claimed. The completed request checkpoint
    is retired; Git retains the original request and its review history.
-2. **Design an optional narrative specification book, then pilot it locally.**
-   The [request](../checkpoints/current/specification-book-feature-request.md)
-   is independently schedulable, but its full reusable scope is not a small
-   documentation edit. First specify source ownership, inclusion/exclusion of
-   draft/accepted/historical artifacts, narrative maintenance, relative links,
-   build prerequisites, output ownership/order, and freshness/coverage limits.
-   Obtain acceptance before implementation. Start with one local assembly proof
-   using existing tools; downstream scaffolding, public helpers, validation, and
-   CI integration follow only if that proof justifies them. Current profiles are
-   `base` and `r-package`; the validator checks structure/seed changes rather
-   than semantic coverage, and the repository currently has no pkgdown build
-   workflow to extend. Presentation remains derived from the existing owning
-   artifacts, including `AGENTS.md`; the book must not become another authority.
+2. **Specification book requirements/design (current review).** The
+   [owning draft](../features/specification-book.md) reconciles the request with
+   existing profiles, source ownership, rendering/link constraints, and pkgdown.
+   The maintainer selected inclusion of drafts with clear status labels. Proposed
+   next scope is a temporary local preview using actual package owners, then full
+   inventory and site integration; reusable helpers/scaffolding and CI follow only
+   if justified. No book implementation or tests have started. Review the proposed
+   requirements and design before implementation.
+
+## Readiness for ordinary project use
+
+The closeout review covers the accepted requirements/onboarding increment and
+its subsequent consolidation and evaluation work, not every candidate in the
+original handoffs. The usable increment's design-build-verification loop is
+complete enough for maintainer-led use; effectiveness observations remain bounded.
+
+| Capability | Implemented / verified | Remaining boundary |
+| --- | --- | --- |
+| Documentation-first conversational requirements | Local and seeded routes/workflow, acceptance boundary, and actual RegionalCurve documentation outcome. Question count is now explicitly a ceiling; a linked readiness readback ends the increment. | Ordinary project feedback will test comprehension and behavior; no universal adoption or efficiency claim. |
+| Consolidation after decisions | Shared consistency procedure, local/seeded development and governance routes, and applied RegionalCurve consolidation. Stale pilot status and completed approvals are reconciled. | Genuine scientific choices and implementation drift remain open; structural tests cannot judge prose semantics. |
+| Scaffold/migration tooling | Existing create-only, strict validation, repeatability, and non-overwrite protections pass package checks. | Existing repositories own their instructions. Installing a newer package does not update them; review targeted edits rather than rerunning setup to overwrite them. |
+| Separate human/agent scoring | Versioned ten-criterion offline scorer and negative regressions are implemented; unassessed and critical-failure states remain distinct. | Synthetic trials are deferred. Planned records are not actual performance evidence. |
+| Claim/source and domain-module pilot | Opt-in link/checksum/citation diagnostic and scoped manual module/parent conventions are usable. | Zotero integration, automated ontology alignment, and additional evidence expansion remain paused; they are not setup prerequisites. |
+| Drift detection/resolution | Accepted authority, manual impact/consolidation procedure, and selected structural/evidence change signals are implemented. | General semantic spec/code reconciliation tooling remains an active unmet goal with draft design; no current checker certifies conformance. Telemetry/ablation experiments are separate deferred proposals. |
+
+The readiness closeout passes all 318 expectations and source build/check
+(`R CMD check --no-manual --no-build-vignettes`: status OK). The active R 4.6.0
+library was stale and is now refreshed from this source. All 21 installed
+template files match source; installed scorer exports and fresh base/R-package
+scaffold validity/repeatability were verified. These are deterministic software
+checks, not a renewed human/agent trial. RegionalCurve implementation remains
+unchanged, including its explicitly recorded unit concern and preserved candidate.
 
 ## Paused evidence/reference work
 

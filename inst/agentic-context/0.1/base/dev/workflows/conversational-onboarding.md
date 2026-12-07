@@ -26,6 +26,9 @@ decisions, automatic implementation, or skipping human review.
    internal checklist or require artifact-category expertise. Ask for the
    practitioner's criteria before suggesting numerical thresholds. Unsupported
    examples can anchor an answer even when called examples.
+   One or two questions is a ceiling, not a quota. Reuse a fuller opening
+   explanation and existing accepted context; ask only about substantive gaps.
+   Stop eliciting when the bounded requirement is clear enough to draft/review.
 3. **Populate the framework first.** Write emerging goals, feature requirements,
    domain terms, contracts, decisions, and acceptance examples in their owning
    project artifacts. Distinguish user-confirmed requirements, observed legacy
@@ -47,6 +50,10 @@ decisions, automatic implementation, or skipping human review.
    [decision consolidation](maintain-specification-consistency.md) before moving
    on: update the original requirement, retire resolved questions, and reconcile
    linked summaries. Do not leave a later approval competing with earlier drafts.
+   End the increment with a brief linked readback: what is accepted, what
+   remains draft or unresolved, which source/verification evidence the next
+   increment needs, and whether implementation is authorized. Keep those facts
+   in their existing owners; do not add a readiness score or another registry.
 5. **Implement under reviewed documentation and authority.** Only after the
    governing requirements are accepted and implementation is authorized, use
    the normal development workflow. State which documents govern the work.

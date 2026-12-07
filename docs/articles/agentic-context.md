@@ -117,7 +117,12 @@ The agent is instructed to read existing evidence, elicit design
 requirements through focused questions, and populate the project
 documentation before feature implementation. The practitioner does not
 need to name the artifact types or learn a process vocabulary.
-Meaningful assumptions and decisions remain visible for correction.
+Meaningful assumptions and decisions remain visible for correction. One
+or two questions is a ceiling, not a quota: reuse what the practitioner
+already explained and ask only about substantive gaps. End an increment
+with a brief linked summary of accepted requirements, drafts/unknowns,
+evidence still needed, and implementation authority. No additional
+readiness report is required.
 
 Present the governing draft documents for human acceptance before
 implementing. A repository without the framework needs its documentation

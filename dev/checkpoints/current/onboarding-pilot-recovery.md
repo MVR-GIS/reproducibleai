@@ -48,8 +48,9 @@ plan added 21 scaffold files. Strict validation has no findings; repeat setup
 writes nothing. No original RegionalCurve tracked files changed. The scaffold
 files were subsequently committed by the maintainer before the new chat. The
 maintainer then developed project-specific requirements in a documentation-only
-chat. Review used clean commit `7466915`; subsequent maintainer-authorized
-consolidation and consistency-guidance changes are uncommitted. The preserved
+chat. Review used clean commit `7466915`; maintainer-authorized consolidation and
+consistency guidance were subsequently committed and pushed at RegionalCurve
+`33fcf44` and reproducibleai `c714e2a`. The preserved
 candidate was not reapplied and package code/data remain unchanged.
 
 The candidate contains 52 equations for 18 provinces and preserves 248 original
@@ -58,7 +59,7 @@ note. That evidence concerns technical behavior only, not design acceptance.
 Source/conversion details are retained in the candidate's data-raw provenance.
 The maintainer supplied `C:/workspace/FluvialGeomorph/jawr12282-sup-0001-datas1.docx`.
 
-## Unaccepted design choices requiring review
+## Historical gaps at the failed pilot boundary
 
 - Study/province naming and integration into the existing region lookup API.
 - Imperial conversion and compatibility policy, including the discovered
@@ -68,7 +69,10 @@ The maintainer supplied `C:/workspace/FluvialGeomorph/jawr12282-sup-0001-datas1.
 - Handling missing dimensions, study ranges, uncertainty, applicability limits,
   source provenance, and reproducible data preparation.
 - Project-wide purpose, users, stewardship, requirements, and acceptance
-  criteria, which were not elicited merely by selecting a paper.
+  criteria were not elicited merely by selecting a paper; these were subsequently
+  documented and reviewed in the maintainer-led session. Current RegionalCurve
+  owners govern the remaining design/verification choices; this historical list
+  does not reopen decisions accepted there.
 
 ## Next action
 
