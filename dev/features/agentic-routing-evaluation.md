@@ -244,6 +244,31 @@ complete with status OK; affected help, article, home, news, and LLM documentati
 are regenerated. These checks validate the scoring implementation, not actual
 human comprehension or agent behavior; both performance lanes remain unassessed.
 
+### Small pilot: comprehension and consolidation behavior
+
+Status: deferred by maintainer direction. No human or agent trials ran. The
+preparation effort exceeded its current value; the preferred next evidence
+comes from useful project work rather than a separate synthetic exercise.
+
+The accepted three behaviors and offline scorer remain in place. Watch ordinary
+work for accepted decisions being consolidated, genuinely open choices being
+preserved, and implementation drift remaining explicit. Keep brief human and
+agent observations separate when evidence arises; do not require a study,
+recruitment, or new reporting ceremony. A recurring failure can justify a focused
+regression case or renewed trial proposal. No behavioral effectiveness is claimed
+from the existing deterministic checks.
+
+The synthetic package, participant archive, reviewer key, provenance, initial
+observation sheets, and preparation checks are preserved in workspace
+`.agents/evaluations/reproducibleai-consolidation-pilot-v1/`, outside this repository.
+Its original protocol is retained in `reviewer/protocol-before-deferral.md`.
+A byte-verified complete snapshot is in sibling
+`reproducibleai-consolidation-pilot-v1-preserved.zip`, with a SHA-256 sidecar.
+The remote-free fixture baseline remains
+`ec20dcb35f9e30206513558cbf00e85c09dcfa42`; all 50 planned criterion rows remain
+unassessed. The final materials review was not completed. Do not resume
+preparation or execution without explicit maintainer direction.
+
 ## Related authority
 
 - Decision: `dev/decisions/adr-0007-agentic-routing-evaluation.md`

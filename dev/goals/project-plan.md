@@ -42,14 +42,51 @@ states, and critical-failure reporting without combining lanes. Controlled
 regression observations test scoring integrity, not participant effectiveness.
 All 318 package expectations pass, including 58 new scorer expectations; the
 source build and package check complete with status OK. Actual human and agent
-performance remains unassessed. The next evaluation step is to review a bounded
-trial protocol and evidence collection before collecting performance results.
+performance remains unassessed. Further evidence will come from ordinary
+project use, with human and agent observations kept separate when useful.
 The earlier read-only question review bundle remains in the workspace's
 `.agents/evaluations/reproducibleai-consolidation-review-1ddc11d36634/` directory.
 Required paths and byte-identical JSON round-trip were verified for that bundle;
 it has not been frozen or executed. User acceptance of the three behaviors
-authorizes this offline test increment, not a live experiment. Collecting actual
-human responses and agent artifact/action evidence remains separate work.
+authorizes this offline test increment, not a live experiment. The
+[small-pilot plan](../features/agentic-routing-evaluation.md#small-pilot-comprehension-and-consolidation-behavior)
+is deferred by maintainer direction: preparation cost exceeded its current value.
+The package and review materials are preserved in workspace
+`.agents/evaluations/reproducibleai-consolidation-pilot-v1/` and a byte-verified
+sibling `reproducibleai-consolidation-pilot-v1-preserved.zip`. Final materials
+review was not completed; no trials ran and all 50 planned criterion rows remain
+unassessed. There is no scheduled restart or synthetic-trial prerequisite for
+the next features. Revisit only if observed project failures justify the effort
+and the maintainer explicitly requests it.
+
+## Current and next increments
+
+The maintainer accepted the completed vignette revision and deferred the
+synthetic trial. These increments do not depend on the paused ontology/reference
+work, a general drift engine, or a new agent runner. Queueing is not acceptance
+of the proposed implementation architecture.
+
+1. **Research rationale vignette revision (complete and accepted).** The
+   revision is maintained in `vignettes/rep-research-ai.Rmd`, with regenerated HTML and Markdown article
+   copies. The essay now explains SME-centered workflows, specialized requirements,
+   review transparency, agent-assisted documentation, and one specification for
+   humans and agents. Productivity and reliability remain goals to evaluate,
+   rather than promised outcomes. Article rendering and local link checks pass;
+   no human/agent effectiveness trial is claimed. The completed request checkpoint
+   is retired; Git retains the original request and its review history.
+2. **Design an optional narrative specification book, then pilot it locally.**
+   The [request](../checkpoints/current/specification-book-feature-request.md)
+   is independently schedulable, but its full reusable scope is not a small
+   documentation edit. First specify source ownership, inclusion/exclusion of
+   draft/accepted/historical artifacts, narrative maintenance, relative links,
+   build prerequisites, output ownership/order, and freshness/coverage limits.
+   Obtain acceptance before implementation. Start with one local assembly proof
+   using existing tools; downstream scaffolding, public helpers, validation, and
+   CI integration follow only if that proof justifies them. Current profiles are
+   `base` and `r-package`; the validator checks structure/seed changes rather
+   than semantic coverage, and the repository currently has no pkgdown build
+   workflow to extend. Presentation remains derived from the existing owning
+   artifacts, including `AGENTS.md`; the book must not become another authority.
 
 ## Paused evidence/reference work
 

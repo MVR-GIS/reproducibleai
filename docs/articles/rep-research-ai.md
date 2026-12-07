@@ -56,6 +56,15 @@ The cost of documenting all of this reasoning manually has historically
 been high enough that much of it simply was not captured. AI-assisted
 development creates an opportunity to change that.
 
+The consequence appears during peer review. Between the source data and
+the finished map, model, or recommendation lies a box that might as well
+say “magic happens here.” A reviewer can inspect the output and rerun
+the code yet still have to take a leap of faith about the assumptions,
+applicability limits, and judgments connecting them. A useful scientific
+record makes those links inspectable: which requirement governed the
+calculation, which source supports the formula, why a transformation was
+appropriate, and what remains uncertain.
+
 ### AI changes the economics of documentation
 
 Large language models are often discussed primarily as mechanisms for
@@ -85,6 +94,21 @@ architectural rationale, constraints, and design requirements**.
 Historically, recording this material required the analyst to stop doing
 the work and become a documentation author.
 
+That interruption matters. An experienced analyst may already reason
+carefully about methods, inspect intermediate results, and consult
+authoritative sources. The missing step can be the clerical work of
+transcribing, organizing, and cross-referencing those judgments under a
+deadline. Incomplete documentation can reflect the cost of that work
+even when the underlying analysis is rigorous.
+
+The design premise of `reproducibleai` is to build around that expert
+workflow. The practitioner should be able to describe a problem, explain
+a constraint, or challenge a draft in ordinary language. The agent
+should carry the drafting and organization into the project record,
+bringing substantive choices back for review. Requiring the expert to
+become a prompt engineer or repeatedly explain the repository’s filing
+system would add another burden.
+
 With an AI agent already participating in the work, much of the raw
 material has been expressed naturally as part of the analytical process.
 This suggests a different use for AI:
@@ -95,6 +119,13 @@ This suggests a different use for AI:
 
 The objective is not to preserve every conversation. The objective is to
 preserve what matters after the conversation ends.
+
+This approach must earn its place in useful work. Its intended
+productivity benefit is less clerical effort and repeated explanation
+while preserving the quality of expert decisions. Extra interviews,
+review rituals, and evaluation infrastructure also cost time. Whether
+the balance improves productivity is a question to assess in actual
+projects, not a benefit conferred by installing the package.
 
 ## From reproducible computation to reproducible intent
 
@@ -152,6 +183,32 @@ principle:
 This distinction is essential for reproducibility. A project should not
 require access to a particular person’s AI conversation history in order
 to understand how the project works.
+
+## One specification for experts and agents
+
+The same written specification must serve two audiences. Human experts
+and peer reviewers need a comprehensible account of intent, rationale,
+sources, limits, and unresolved choices. Agents need recoverable
+authority, scope, obligations, and evidence for completion. Consistent
+terms, explicit status, direct routes, and concrete examples help both
+audiences use the same maintained artifacts.
+
+These instructions are functional inputs to development. A misplaced
+unit requirement, an obsolete question that still looks open, or a draft
+mistaken for acceptance can change an agent’s actions and the resulting
+scientific output. Clear prose matters because it governs behavior, not
+simply because it reads well. Human comprehension and observed agent
+behavior therefore need separate assessment; success with one audience
+does not establish success with the other.
+
+Maintaining that specification is part of the work. After an expert
+accepts a decision, the agent should update its owning requirement,
+retire the resolved question, and reconcile affected summaries.
+Genuinely open choices remain open. When an accepted change leaves code
+or data behind, that drift remains visible until authorized
+reconciliation and verification are complete. Clean documents and
+passing legacy tests cannot, on their own, establish conformance to the
+current specification.
 
 ## Govern the record, not the agent’s thought process
 
@@ -278,6 +335,15 @@ new agent where authoritative information lives. Structured project
 artifacts provide the actual knowledge. Independent agent sessions can
 then test whether that organization works.
 
+Useful evidence can come from ordinary project work: whether a colleague
+can explain the intended boundary, whether a fresh agent finds the
+governing requirement, and whether its actual edits respect that
+boundary. Keep those human and agent observations distinct. A correct
+answer about a procedure does not establish that an agent followed it.
+Focused trials can investigate a recurring failure when their value
+justifies the additional effort; a separate experiment need not precede
+every useful improvement.
+
 The question becomes not:
 
 > Did we write enough documentation?
@@ -322,6 +388,33 @@ toward familiar disciplines:
 For rigorous scientific organizations, these are much stronger
 foundations than dependence on increasingly elaborate prompts.
 
+## Specialized knowledge needs explicit requirements
+
+A one-shot prompt can be useful for an isolated syntax question or a
+bounded task with established requirements. An analytical project
+maintained over years also needs a durable account of purpose, local
+meanings, accepted methods, and changing constraints. Prompt phrasing
+alone cannot establish which of several plausible conventions is
+authoritative for that project.
+
+General model knowledge is especially insufficient as authority for
+local institutional rules, unpublished decisions, or specialized
+applicability limits. Even a model familiar with a method cannot infer
+that the organization has accepted it for a particular purpose. The
+expert must supply or review those requirements. The agent can help
+uncover omissions and reconcile sources, but its plausible
+reconstruction is still a contribution for review.
+
+Retrieval-augmented generation (RAG) can help find relevant passages in
+a source collection. Retrieving a passage does not establish its
+authority, currency, applicability, or precedence when sources disagree.
+An expert-reviewed specification gives that retrieval a governing
+framework: what question needs evidence, which authorities apply, and
+which meanings and constraints the result must preserve. Source
+references should remain attached to the claims they support so a
+reviewer can inspect the connection. Retrieval and execution still
+require verification against that framework.
+
 ## Machine-readable domain knowledge
 
 The same reasoning extends beyond software documentation. Scientific and
@@ -337,10 +430,13 @@ But as organizations begin using agents across increasingly complex data
 and software systems, machine-readable domain semantics become valuable
 infrastructure.
 
-An agent that can determine not merely that two databases contain a
-field named `reach`, but what a Reach means within an authoritative
-engineering model, can reason much more reliably across systems. In this
-sense, durable agentic context exists on a continuum:
+For example, identifying a field named `reach` in two databases is only
+a start. An explicit domain definition helps an agent recover what a
+Reach means within each authoritative engineering model and where those
+meanings differ. Any proposed mapping still needs verification against
+the projects’ contracts.
+
+In this sense, durable agentic context exists on a continuum:
 
 **narrative intent → structured requirements → schemas and contracts →
 controlled vocabulary → formal semantics**
@@ -436,11 +532,11 @@ recovery → observed gaps/drift → reviewed spec/tooling improvements**
 - Practices that survive this process can then be generalized for other
   projects.
 
-This empirical approach is important because agent capabilities are
-changing rapidly. Governance designed around assumptions about what an
-AI system cannot do may become obsolete quickly—or may actively
-interfere with capabilities the system already possesses. A more
-worthwile objective is to make the **scientific record itself better**.
+This empirical approach keeps governance accountable to observed needs
+rather than assumptions about an agent’s capabilities. A procedure that
+repeatedly adds effort without improving the record or the work should
+be reconsidered. The enduring objective is to make the **scientific
+record itself better**.
 
 ## Showing our work
 

@@ -1,5 +1,15 @@
 # Feature Design Handoff: Human-Readable Narrative Specification Book (`spec-book`)
 
+Status: queued for requirements/design after the vignette revision; the synthetic
+trial is deferred and is not a prerequisite. See the
+[current queue](../../goals/project-plan.md#current-and-next-increments).
+The proposed architecture and API names below are candidates, not accepted
+requirements. Begin with a bounded local assembly proof after design acceptance;
+reusable scaffolding, validation, and CI are later scope. Preserve the existing
+authority of `AGENTS.md` and owning `dev/` artifacts. Assess actual reading gaps
+and build behavior rather than assuming all existing connective narrative is
+absent or every pkgdown build deletes other outputs.
+
 ## 1. Handoff Purpose & Workflow Directive
 
 This document initiates a new feature design cycle inside `{reproducibleai}`. 
