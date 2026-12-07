@@ -1,5 +1,11 @@
 # reproducibleai (development version)
 
+* Added `instruction_test_criteria()` and offline `score_instruction_trials()`
+  for the three accepted consolidation cases. Human comprehension and observed
+  agent behavior remain separate, missing judgments stay unassessed, and critical
+  failures cannot be offset by passes. Scores summarize declared evidence;
+  they do not automate semantic assessment or run participants/models.
+
 * Strengthened consolidation after decisions: shared local/scaffold guidance
   searches affected requirements and references, retires resolved questions,
   and reconciles current authority during the agent loop and before handoff or

@@ -21,6 +21,58 @@ Step 3 consumes the aggregate report created in Step 2. It separates
 execution validity, routing behavior, answer grounding, efficiency, and
 stochastic stability before anyone changes repository instructions.
 
+## Instruction trials: separate human and agent evidence
+
+Routing answers and observed task behavior are different evidence. The
+three expert-accepted consolidation cases cover propagating accepted
+decisions, preserving acceptance boundaries, and retaining unresolved
+implementation drift. Use
+[`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
+as the shared assessment rubric. The package does not infer
+comprehension or semantic correctness from matching words.
+
+Record one row per observed criterion with lane, trial ID,
+case/criterion IDs, outcome, evidence type/reference, criteria version,
+and instruction revision. Humans use `human_response` evidence reviewed
+against expert intent. Agent behavior uses `artifact_state` or
+`action_trace`; a read-only answer alone is not behavior evidence. The
+scorer checks declared record integrity, not evidence contents or
+reviewer truthfulness. Keep gold rubrics and raw trial evidence outside
+the repository being evaluated.
+
+``` r
+
+criteria <- reproducibleai::instruction_test_criteria()
+planned <- data.frame(
+  lane = "human_comprehension", trial_id = "planned-human-1",
+  case_id = criteria$case_id, criterion_id = criteria$criterion_id,
+  outcome = "unassessed", evidence_type = "", evidence = "",
+  criteria_version = criteria$criteria_version,
+  instruction_revision = "example-instruction-snapshot"
+)
+reproducibleai::score_instruction_trials(planned)$lanes
+#>                  lane trials passed failed unassessed critical_failures
+#> 1 human_comprehension      1      0      0          1                 0
+#> 2      agent_behavior      0      0      0          0                 0
+#>       status
+#> 1 unassessed
+#> 2 unassessed
+```
+
+This registers an unperformed trial, not a human result. The agent lane
+also appears explicitly unassessed. Inspect `$observations`, `$cases`,
+and `$trials` before `$lanes`; no combined human/agent score is
+produced. Every required criterion must pass for a trial to pass; any
+failed criterion fails it, and missing criteria otherwise prevent a
+pass. Critical failures remain visible despite other passes. Score
+instruction revisions separately and compare their versioned reports
+without mixing populations or treating unassessed as success.
+
+The regression suite uses clearly labeled controlled observations,
+including negative examples, to verify these rules. It does not measure
+real human or agent performance. Live trials and an actual writable
+agent runner remain separate, explicitly authorized work.
+
 ## Read results in the right order
 
 Interpret each layer only when the preceding layer is valid:

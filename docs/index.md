@@ -167,6 +167,19 @@ distinct evidence; none alone accepts a spec or clears drift.
 
 ## Offline evidence-link checks
 
+For the three accepted instruction-consolidation cases, use
+[`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
+and
+[`score_instruction_trials()`](https://mvr-gis.github.io/reproducibleai/reference/score_instruction_trials.md)
+to record and summarize reviewed observations. Human comprehension and
+agent behavior have separate case, trial, and lane results. Missing
+judgments stay unassessed; agent behavior needs artifact/action
+evidence, not just an answer promising compliance. These offline tools
+do not recruit participants, execute agents, or verify the truth of
+declared assessments. See the instruction-trial section in the
+[interpretation
+guide](https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.html).
+
 [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
 checks caller-selected claim/source records separately from scaffold
 validation. It reports missing local files, changed recorded MD5

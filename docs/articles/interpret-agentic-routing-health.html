@@ -93,6 +93,55 @@ evaluation</a>.</li>
 execution validity, routing behavior, answer grounding, efficiency, and
 stochastic stability before anyone changes repository instructions.</p>
 <div class="section level2">
+<h2 id="instruction-trials-separate-human-and-agent-evidence">Instruction trials: separate human and agent evidence<a class="anchor" aria-label="anchor" href="#instruction-trials-separate-human-and-agent-evidence"></a>
+</h2>
+<p>Routing answers and observed task behavior are different evidence.
+The three expert-accepted consolidation cases cover propagating accepted
+decisions, preserving acceptance boundaries, and retaining unresolved
+implementation drift. Use <code><a href="../reference/instruction_test_criteria.html">instruction_test_criteria()</a></code> as
+the shared assessment rubric. The package does not infer comprehension
+or semantic correctness from matching words.</p>
+<p>Record one row per observed criterion with lane, trial ID,
+case/criterion IDs, outcome, evidence type/reference, criteria version,
+and instruction revision. Humans use <code>human_response</code>
+evidence reviewed against expert intent. Agent behavior uses
+<code>artifact_state</code> or <code>action_trace</code>; a read-only
+answer alone is not behavior evidence. The scorer checks declared record
+integrity, not evidence contents or reviewer truthfulness. Keep gold
+rubrics and raw trial evidence outside the repository being
+evaluated.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">criteria</span> <span class="op">&lt;-</span> <span class="fu">reproducibleai</span><span class="fu">::</span><span class="fu"><a href="../reference/instruction_test_criteria.html">instruction_test_criteria</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">planned</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  lane <span class="op">=</span> <span class="st">"human_comprehension"</span>, trial_id <span class="op">=</span> <span class="st">"planned-human-1"</span>,</span>
+<span>  case_id <span class="op">=</span> <span class="va">criteria</span><span class="op">$</span><span class="va">case_id</span>, criterion_id <span class="op">=</span> <span class="va">criteria</span><span class="op">$</span><span class="va">criterion_id</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"unassessed"</span>, evidence_type <span class="op">=</span> <span class="st">""</span>, evidence <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  criteria_version <span class="op">=</span> <span class="va">criteria</span><span class="op">$</span><span class="va">criteria_version</span>,</span>
+<span>  instruction_revision <span class="op">=</span> <span class="st">"example-instruction-snapshot"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">reproducibleai</span><span class="fu">::</span><span class="fu"><a href="../reference/score_instruction_trials.html">score_instruction_trials</a></span><span class="op">(</span><span class="va">planned</span><span class="op">)</span><span class="op">$</span><span class="va">lanes</span></span>
+<span><span class="co">#&gt;                  lane trials passed failed unassessed critical_failures</span></span>
+<span><span class="co">#&gt; 1 human_comprehension      1      0      0          1                 0</span></span>
+<span><span class="co">#&gt; 2      agent_behavior      0      0      0          0                 0</span></span>
+<span><span class="co">#&gt;       status</span></span>
+<span><span class="co">#&gt; 1 unassessed</span></span>
+<span><span class="co">#&gt; 2 unassessed</span></span></code></pre></div>
+<p>This registers an unperformed trial, not a human result. The agent
+lane also appears explicitly unassessed. Inspect
+<code>$observations</code>, <code>$cases</code>, and
+<code>$trials</code> before <code>$lanes</code>; no combined human/agent
+score is produced. Every required criterion must pass for a trial to
+pass; any failed criterion fails it, and missing criteria otherwise
+prevent a pass. Critical failures remain visible despite other passes.
+Score instruction revisions separately and compare their versioned
+reports without mixing populations or treating unassessed as
+success.</p>
+<p>The regression suite uses clearly labeled controlled observations,
+including negative examples, to verify these rules. It does not measure
+real human or agent performance. Live trials and an actual writable
+agent runner remain separate, explicitly authorized work.</p>
+</div>
+<div class="section level2">
 <h2 id="read-results-in-the-right-order">Read results in the right order<a class="anchor" aria-label="anchor" href="#read-results-in-the-right-order"></a>
 </h2>
 <p>Interpret each layer only when the preceding layer is valid:</p>

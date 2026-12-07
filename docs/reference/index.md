@@ -16,6 +16,8 @@
   : Derive competency questions from durable development context
 - [`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
   : Detect applicable agentic-context profiles
+- [`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
+  : Criteria for documentation-first instruction trials
 - [`new_agentic_routing_question()`](https://mvr-gis.github.io/reproducibleai/reference/new_agentic_routing_question.md)
   : Define an agentic-routing competency question
 - [`plan_agentic_context_migration()`](https://mvr-gis.github.io/reproducibleai/reference/plan_agentic_context_migration.md)
@@ -30,6 +32,8 @@
   : Run repeated agentic-routing evaluations
 - [`score_agentic_routing_run()`](https://mvr-gis.github.io/reproducibleai/reference/score_agentic_routing_run.md)
   : Score one agentic-routing response
+- [`score_instruction_trials()`](https://mvr-gis.github.io/reproducibleai/reference/score_instruction_trials.md)
+  : Score human and agent instruction trials separately
 - [`summarize_agentic_routing()`](https://mvr-gis.github.io/reproducibleai/reference/summarize_agentic_routing.md)
   : Summarize an agentic-routing evaluation
 - [`use_agentic_context()`](https://mvr-gis.github.io/reproducibleai/reference/use_agentic_context.md)

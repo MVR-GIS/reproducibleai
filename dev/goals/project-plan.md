@@ -29,10 +29,27 @@ spec is still draft and source-backed verification remains scoped future work;
 consolidation does not authorize feature implementation.
 
 The [two-audience evaluation protocol](../features/agentic-routing-evaluation.md#draft-extension-evaluate-both-audiences-against-one-specification)
-is drafted for review: shared fixed scenarios and deterministic scoring, with
-separate human-comprehension and observed-agent-behavior results. It does not
-authorize experiments or implement a new runner. The package-wide documentation
+now has accepted consolidation behaviors and implemented offline criteria/scoring,
+with separate human-comprehension and observed-agent-behavior results. Broader
+human studies and a writable runner remain future work. The package-wide documentation
 review is recorded in `../governance/documentation-first-review.md`.
+
+Completed offline validation for the accepted
+[bounded consolidation recovery review](../features/agentic-routing-evaluation.md#first-bounded-increment-consolidation-recovery-review)
+behaviors. `instruction_test_criteria()` and `score_instruction_trials()` provide
+versioned criterion observations, case/trial/lane summaries, explicit unassessed
+states, and critical-failure reporting without combining lanes. Controlled
+regression observations test scoring integrity, not participant effectiveness.
+All 318 package expectations pass, including 58 new scorer expectations; the
+source build and package check complete with status OK. Actual human and agent
+performance remains unassessed. The next evaluation step is to review a bounded
+trial protocol and evidence collection before collecting performance results.
+The earlier read-only question review bundle remains in the workspace's
+`.agents/evaluations/reproducibleai-consolidation-review-1ddc11d36634/` directory.
+Required paths and byte-identical JSON round-trip were verified for that bundle;
+it has not been frozen or executed. User acceptance of the three behaviors
+authorizes this offline test increment, not a live experiment. Collecting actual
+human responses and agent artifact/action evidence remains separate work.
 
 ## Paused evidence/reference work
 

@@ -167,6 +167,19 @@ distinct evidence; none alone accepts a spec or clears drift.
 
 ## Offline evidence-link checks
 
+For the three accepted instruction-consolidation cases, use
+[`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
+and
+[`score_instruction_trials()`](https://mvr-gis.github.io/reproducibleai/reference/score_instruction_trials.md)
+to record and summarize reviewed observations. Human comprehension and
+agent behavior have separate case, trial, and lane results. Missing
+judgments stay unassessed; agent behavior needs artifact/action
+evidence, not just an answer promising compliance. These offline tools
+do not recruit participants, execute agents, or verify the truth of
+declared assessments. See the instruction-trial section in the
+[interpretation
+guide](https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.html).
+
 [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
 checks caller-selected claim/source records separately from scaffold
 validation. It reports missing local files, changed recorded MD5
@@ -318,6 +331,8 @@ Please open an issue at
   : Derive competency questions from durable development context
 - [`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
   : Detect applicable agentic-context profiles
+- [`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
+  : Criteria for documentation-first instruction trials
 - [`new_agentic_routing_question()`](https://mvr-gis.github.io/reproducibleai/reference/new_agentic_routing_question.md)
   : Define an agentic-routing competency question
 - [`plan_agentic_context_migration()`](https://mvr-gis.github.io/reproducibleai/reference/plan_agentic_context_migration.md)
@@ -332,6 +347,8 @@ Please open an issue at
   : Run repeated agentic-routing evaluations
 - [`score_agentic_routing_run()`](https://mvr-gis.github.io/reproducibleai/reference/score_agentic_routing_run.md)
   : Score one agentic-routing response
+- [`score_instruction_trials()`](https://mvr-gis.github.io/reproducibleai/reference/score_instruction_trials.md)
+  : Score human and agent instruction trials separately
 - [`summarize_agentic_routing()`](https://mvr-gis.github.io/reproducibleai/reference/summarize_agentic_routing.md)
   : Summarize an agentic-routing evaluation
 - [`use_agentic_context()`](https://mvr-gis.github.io/reproducibleai/reference/use_agentic_context.md)

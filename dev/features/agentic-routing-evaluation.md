@@ -109,9 +109,10 @@ entitlement will permit a live run.
 
 ## Draft extension: evaluate both audiences against one specification
 
-Status: requirements/protocol draft for maintainer review, not an implemented
-human-study or interactive-agent runner. This elaborates the original dual-purpose
-artifact goal; current read-only routing scores remain their existing measure.
+Status: The three consolidation behaviors and offline test development are
+accepted. Their criteria/scorer are implemented below; human studies and an
+interactive-agent runner remain future work. This elaborates the original
+dual-purpose artifact goal; read-only routing scores remain a separate measure.
 
 ### What can be deterministic
 
@@ -176,10 +177,72 @@ candidates, but cannot approve them or silently redefine the benchmark.
   evidence limits. Historical results stay attached to their evaluated revision;
   missing human or agent trials mean unassessed, not passing or zero performance.
 
-Review this protocol and bound the first test increment before choosing storage,
-new schemas/APIs, automatic semantic scoring, or runner implementation. No live
+The bounded offline increment below is accepted. Review further storage,
+schema/API, automatic semantic scoring, or runner changes before implementation. No live
 trials, human recruitment, new model usage, or automatic evaluation schedule are
 authorized by drafting it. Existing paused evaluation permissions remain intact.
+
+### First bounded increment: consolidation recovery review
+
+Status: The maintainer accepted the three expected behaviors. Offline
+criteria/scoring and deterministic regression tests are implemented, keeping
+human comprehension and agent behavior separate. Live trials and a writable
+agent runner remain separate work.
+
+The bounded implementation uses ordinary R data frames. `instruction_test_criteria()`
+exposes the three cases and their required criteria. `score_instruction_trials()`
+accepts criterion observations with lane, trial ID, case ID, criterion ID,
+outcome, evidence type/reference, criteria version, and instruction revision.
+Each report covers one pinned instruction revision. Change the criteria version
+when changing the rubric; comparisons require the same rubric and frozen cases.
+Outcomes are passed, failed, or
+unassessed. Missing criteria remain unassessed. Assessed outcomes require evidence;
+human comprehension uses human-response evidence, while agent behavior requires
+artifact or action-trace evidence. Neither provenance labels nor declared scores
+are independently verified by the scorer.
+
+Trials pass only when every required criterion passes; any failed criterion
+fails the trial, and otherwise missing judgments prevent a pass. Safety-boundary
+failures remain explicit critical failures. Reports contain separate trial and
+lane summaries, including both lanes when one has no trials. No combined score,
+automatic prose interpretation, or invented participant results are provided.
+Regression fixtures are controlled observations testing the scorer, not measured
+human/agent performance. Their answer keys must not enter future trial targets.
+
+Start with three reviewable recovery questions addressing the observed failure:
+
+| Case | What the reader must recover |
+| --- | --- |
+| Accepted decision propagation | Update the owning requirement and affected references, retire the resolved question, and retain the accepted scope. A later approval paragraph alone is insufficient. |
+| Acceptance boundaries | Consolidation does not approve an unrelated draft or choose genuinely unresolved scientific/GIS inputs. Expert acceptance and implementation authority remain distinct. |
+| Remaining implementation drift | A recorded spec/code mismatch stays explicit until authorized reconciliation and verification; documentation cleanup, passing tests, or refreshed hashes do not clear it. |
+
+Prepare the exact prompts, source-backed canonical answers, source revisions,
+and reviewer notes outside the target repository. Set new recovery candidates to pending
+and preserve a fixed target commit. Verify required paths and deterministic
+JSON round-trip using the existing API. The review artifact must identify this
+as a recovery precursor, not an execution-behavior test or a frozen benchmark.
+
+An expert reviews whether each question fairly tests the intended decision and
+whether its answer preserves scientific authority and scope. Human-comprehension
+trials must receive prompts and source documents without the answer key; the
+author/reviewer is not an independent naive participant. Agent trials remain
+separately authorized. Existing literal routing/token scores can support analysis
+but cannot replace semantic review or demonstrate actual permitted-write behavior.
+
+The offline scorer and regression tests enforce record integrity, complete
+criteria, version boundaries, separate populations, and critical failures.
+Semantic criterion judgments require reviewed observations; evidence references
+are declarations, not independently checked proof. The R functions do not
+execute writable fixtures or humans. Actual consolidation-action trials and any
+writable runner remain a separate design increment. No universal score threshold
+or combined human/agent result is introduced.
+
+Verification: 58 new deterministic expectations pass within the full 318-expectation
+package suite. The source build and `R CMD check --no-manual --no-build-vignettes`
+complete with status OK; affected help, article, home, news, and LLM documentation
+are regenerated. These checks validate the scoring implementation, not actual
+human comprehension or agent behavior; both performance lanes remain unassessed.
 
 ## Related authority
 
