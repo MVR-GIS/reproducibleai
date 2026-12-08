@@ -151,6 +151,11 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Markdown regions for scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
   </div>
 </li>
@@ -548,6 +553,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#standard-manifest" id="toc-standard-manifest" class="nav-link" data-scroll-target="#standard-manifest">Standard manifest</a></li>
   <li><a href="#generation-update-plan" id="toc-generation-update-plan" class="nav-link" data-scroll-target="#generation-update-plan">Generation update plan</a></li>
   <li><a href="#immutable-generation-catalog" id="toc-immutable-generation-catalog" class="nav-link" data-scroll-target="#immutable-generation-catalog">Immutable generation catalog</a></li>
+  <li><a href="#markdown-regions-and-enrolled-manifests" id="toc-markdown-regions-and-enrolled-manifests" class="nav-link" data-scroll-target="#markdown-regions-and-enrolled-manifests">Markdown regions and enrolled manifests</a></li>
   <li><a href="#profiles" id="toc-profiles" class="nav-link" data-scroll-target="#profiles">Profiles</a></li>
   <li><a href="#migration-plan" id="toc-migration-plan" class="nav-link" data-scroll-target="#migration-plan">Migration plan</a></li>
   <li><a href="#migration-ordering" id="toc-migration-ordering" class="nav-link" data-scroll-target="#migration-ordering">Migration ordering</a></li>
@@ -600,7 +606,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/schemas/project-schemas.md">dev/schemas/project-schemas.md</a></p>
-<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: c625004803f4249ac079868a1451e3beb2c55f78e4ee2ce59496b4cb03ba4f9e. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: b4839a27bf030d8a7786c9f9c06a247b8c51d88e. Working-tree change: yes. SHA-256: a0cabf2353579284f1a322f6024088c2369ae8e95f00a3dbd4a09e355a272ef0. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -642,6 +648,29 @@ ul.task-list li input[type="checkbox"] {
 <section id="immutable-generation-catalog" class="level3">
 <h3 class="anchored" data-anchor-id="immutable-generation-catalog">Immutable generation catalog</h3>
 <p>Installed <code>seeds/&lt;full-sha256-digest&gt;.json</code> records schema 1, Standard 0.1, rendering version 1, frozen profile-route substitution data, and named profile/template UTF-8/LF contents. The digest covers canonical compact JSON payload bytes. The compact storage path keeps source-archive paths portable without truncating the digest. <code>agentic-context/current-generation</code> selects the installed default. Template changes require a new immutable record; old catalog files are retained. No remote lookup or model execution occurs.</p>
+</section>
+<section id="markdown-regions-and-enrolled-manifests" class="level3">
+<h3 class="anchored" data-anchor-id="markdown-regions-and-enrolled-manifests">Markdown regions and enrolled manifests</h3>
+<p>The accepted <a href="artifact-dev-features-markdown-regions-md-ee4eab80608c.html#authoring-contract-version-1">region contract</a> defines the paired-comment grammar, supported text contexts, and protected bytes. It is an opt-in extension: ordinary setup still writes schema 2 and uses the unchanged untagged generation. Schema 3 is written only by reviewed enrollment. Manifest schemas 1, 2, and 3 remain readable; unknown or non-integer versions are refused. A schema-1/2 document cannot contain region registration metadata.</p>
+<p>Schema 3 retains installation provenance, legacy MD5 hashes, upstream whole-file baselines, and the existing file dispositions. An enrolled <code>file_states[path]</code> additionally has:</p>
+<ul>
+<li><code>region_contract_version</code>: integer <code>1</code>;</li>
+<li><code>regions</code>: nonempty object keyed by IDs, in physical file order. IDs are unique across all enrolled paths and match <code>[a-z][a-z0-9]*([.-][a-z0-9]+)*</code>.</li>
+</ul>
+<p>Every region record has <code>kind</code> (<code>framework</code> or <code>project</code>) and <code>path</code> (exactly its containing repository-relative file path). Project IDs use the <code>project.</code> prefix and have no upstream generation baseline. Project text and untagged spans remain protected regardless of labels.</p>
+<p>Every framework record additionally has:</p>
+<ul>
+<li><code>disposition</code>: <code>adopted</code>, <code>local_variation</code>, <code>deferred</code>, or <code>unassessed</code>;</li>
+<li><code>reason</code>: nonempty human-readable review rationale;</li>
+<li><code>considered_generation</code>: exact <code>sha256-</code> plus 64 lowercase hex digits;</li>
+<li>for adopted/local-variation states, <code>baseline_generation</code> (same ID format), <code>baseline_repository</code> (nonempty rendering name), <code>baseline_profiles</code> (the ordered active profile array), and <code>baseline_text_sha256</code> (64 lowercase hex digits for the upstream body after CRLF-to-LF normalization only);</li>
+<li><code>comparison_evidence</code>: records reviewed enrollment without historical region comparison, an unavailable old body, or a verified old body. Initial enrollment must not manufacture historical text. A later no-op retains the accepted record.</li>
+</ul>
+<p>Deferred/unassessed framework regions require a deferred/unassessed containing file and <code>update_status = "partial"</code>. They preserve known prior baseline data; new target consideration does not falsely establish a verified baseline. No customized body becomes the upstream seed. Application raw preconditions and protected-span hashes remain distinct from canonical upstream body hashes.</p>
+<p>Catalog schema 2 retains the schema-1 template/rendering payload and adds <code>region_contract_version = 1</code> plus <code>regions</code>, an object keyed by profile/template path and then region ID, with string kind values. Declarations exactly match parsed marked-template IDs, kinds, and order; IDs are unique across its files. The generation digest includes these records and the marked contents. Published catalogs remain immutable. The maintainer snapshot helper can supply explicit <code>region_templates</code> with <code>activate = FALSE</code>; this adds an opt-in installed asset without changing current setup templates or their default pointer.</p>
+<p>Update plan schema 2 adds <code>regions</code>, keyed by affected path. Each entry contains per-framework <code>comparisons</code> with ID, classification, baseline assessment, action, disposition, reason, old/local/target/candidate bodies, and body diff; <code>protected_sha256</code> fingerprints the exact protected spans; <code>review</code> identifies the need to assess full-file routes/assumptions. Blocked entries carry <code>problems</code>. The existing <code>comparisons</code> still owns the complete file candidate/diff and <code>preconditions</code> still covers complete raw files and manifest. Its digest covers all region records; editing a frozen plan invalidates application. Version-1 plans remain supported; unknown versions are refused.</p>
+<p>Initial enrollment uses a path’s existing <code>resolutions</code> entry with <code>action = "replace"</code>, exact character <code>content</code>, a nonempty <code>reason</code>, and logical <code>adopt_regions = TRUE</code>. Later <code>region_resolutions</code> is a named list by enrolled path then framework ID, each with retain/defer/replace, a nonempty reason, and character content for replacement. Project IDs and overlapping whole-file/body resolutions are refused. Empty replacement bodies are valid; nonempty bodies receive a final newline before their closing marker. The full resulting candidate is frozen for review, including its local uniform LF/CRLF convention.</p>
+<p>Full-file raw/Git eligibility and rollback remain unchanged. Structural failures must not fall back to whole-file replacement. The validator reports enrolled pairing/kind/order faults as <code>invalid_region_boundaries</code> errors; malformed or duplicate registration is an <code>invalid_manifest</code> error. Local whole-file seed variation remains a warning and never authorizes replacement. These findings assess structure, not semantic agreement or scientific acceptance.</p>
 </section>
 <section id="profiles" class="level3">
 <h3 class="anchored" data-anchor-id="profiles">Profiles</h3>

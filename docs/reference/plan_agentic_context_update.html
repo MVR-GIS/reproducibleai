@@ -9,7 +9,7 @@ No AI service, agent runtime, network call, or automatic merge is used."></head>
 
     <a class="navbar-brand me-2" href="../index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,8 @@ No AI service, agent runtime, network call, or automatic merge is used.</p>
 <span>  path <span class="op">=</span> <span class="st">"."</span>,</span>
 <span>  target <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  resolutions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  baselines <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  baselines <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  region_resolutions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -82,6 +83,12 @@ No AI service, agent runtime, network call, or automatic merge is used.</p>
 <dt id="arg-baselines">baselines<a class="anchor" aria-label="anchor" href="#arg-baselines"></a></dt>
 <dd><p>Named list of historical rendered UTF-8 text, checked against
 recorded legacy hashes. Historical content is never guessed or downloaded.</p></dd>
+
+
+<dt id="arg-region-resolutions">region_resolutions<a class="anchor" aria-label="anchor" href="#arg-region-resolutions"></a></dt>
+<dd><p>Optional named lists by enrolled path then framework
+region ID, each using retain/defer/replace, reason, and content for replace.
+Whole-file enrollment uses adopt_regions = TRUE in that path's resolution.</p></dd>
 
 </dl></div>
     <div class="section level2">

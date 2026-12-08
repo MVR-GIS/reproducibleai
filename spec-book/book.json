@@ -92,7 +92,9 @@
     "dev/decisions/adr-0005-local-agentic-dev.md": "Proposed decision; source retains an older heading identifier",
     "dev/decisions/adr-0009-human-agent-decision-governance.md": "Superseded by ADR-0010",
     "dev/agentic-context.yml": "Installed scaffold metadata; hashes are not conformance evidence",
-    "dev/governance/context-evidence.csv": "Declared claim/source records; individual review states retained"
+    "dev/governance/context-evidence.csv": "Declared claim/source records; individual review states retained",
+    "dev/features/markdown-regions.md": "Accepted requirements/design, verified implementation, and approved self-enrollment",
+    "dev/features/scaffold-updater.md": "Implemented file-level updater with scoped real-project adoption evidence"
   },
   "exclude": [],
   "external_references": {}

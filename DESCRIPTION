@@ -1,6 +1,6 @@
 Package: reproducibleai
 Title: Reproducible AI
-Version: 2026.12.8.9000
+Version: 2026.12.8.9001
 Authors@R: c(
     person("Michael", "Dougherty", , 
            "Michael.P.Dougherty@usace.army.mil", role = c("aut", "cre"),

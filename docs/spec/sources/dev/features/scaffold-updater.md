@@ -162,34 +162,21 @@ Use the lightweight framework/instance distinction and established template-upda
 patterns while keeping the bounded R-native, offline-capable design. This does not authorize a
 new modeling engine, format migration, Python dependency, or AI dependency.
 
-### Continued exploration: explicit boundaries inside text artifacts
+### Region extension: explicit boundaries inside text artifacts
 
-Status: queued separately from the initial updater and its self-adoption.
+The accepted [Markdown-region requirements and design](markdown-regions.md)
+extend this updater for explicitly enrolled mixed files. Prefer separate routed
+files where practical. All content remains project-owned; project and untagged
+spans remain protected. Verified body baselines make some proposals mechanical
+without certifying meaning. File-level planning/application remains supported.
 
-Explicit framework/instance boundaries can make more future changes mechanical:
-prefer separate routed plain-text files for shared guidance and local requirements
-where practical. A possible later design uses named Markdown regions with recorded
-generation/baseline hashes for mixed files. Region markers alone are insufficient:
-edits within a region, missing/duplicate markers, cross-region dependencies, and
-changed instruction meaning still need detection and reviewed reconciliation.
-All regions remain project-owned. Never guess boundaries in existing prose.
-
-This is a design exploration, not part of the first updater's write scope. The
-first increment records explicit per-file baseline and disposition metadata and
-provides a safe foundation for later region-level comparison. Adopting a new
-authoring convention or migrating existing artifacts requires a separate reviewed
-design; it must preserve ordinary text-file editing and independent repositories.
-
-The preferred next authoring design is separate routed Markdown files where
-the responsibilities are separable: generic review procedure in one workflow,
-project-specific review obligations in another. For inherently mixed artifacts
-such as AGENTS, a later opt-in convention could name a framework region using
-ordinary Markdown comments and retain its identity/baseline in the manifest.
-Project regions remain separately editable text. A recognized unchanged region
-can have a mechanical replacement proposal; edits inside it, malformed/duplicate
-boundaries, or changed cross-region assumptions require review. The first updater
-does not interpret region markers. Review a concrete convention before adopting
-it, including how book rendering should present its metadata.
+The bounded extension uses versioned marker, manifest, catalog, and plan records,
+with the same whole-file Git eligibility and recovery boundary. Enrollment is
+not inferred and an unmarked target cannot silently overwrite enrolled files.
+The default remains untagged. Reproducibleai's separately approved two-file
+enrollment is applied and verified; other repositories still need their own
+reviewed plans. Book presentation remains separately queued; essential
+requirements remain visible in owner text independently of rendering.
 
 ## Accepted implementation design
 
@@ -340,7 +327,7 @@ changes, then retain published snapshots. openssl and yaml are core dependencies
 for standard SHA-256 and non-executing typed parsing; no AI client or Python
 runtime is introduced.
 
-Verification: the source archive and all eight vignettes build; package checking
+Initial file-level verification: the source archive and all eight vignettes build; package checking
 finishes with status OK and 439 expectations pass without test warnings/skips.
 The added updater cases cover read-only and repeatable plans, local variations,
 collisions, missing/retired owners, legacy evidence and line endings, scoped
@@ -362,6 +349,13 @@ warnings, and re-planning preserves all 22 source paths. The manifest records
 target generation; this establishes future baselines without reconstructing
 unknown historical seed text.
 
-fgstudio remains at read-only review, with no scaffold update applied and its
-existing working changes untouched. Region-tagging design and spec-book
-presentation improvements remain separately queued.
+The separately approved fgstudio update is applied, verified, and pushed in
+[commit 906b005](https://github.com/FluvialGeomorph/fgstudio/commit/906b00561a9ec109df689ea4a8a6df9c09d831d7).
+It includes 12 narrow local-document merges, three template refreshes, three new
+workflows, and the schema-2 manifest. The current checkpoint and scripts index
+remain byte-for-byte intact. All 41 pre-existing working changes were preserved
+and excluded from the 19-file commit. Scaffold validation passes with 14
+intentional local variations; a repeat plan preserves all 22 scaffold paths.
+The local book was refreshed and passes freshness/integrity checks. This is
+scoped software/application evidence, not a human-comprehension or observed-agent
+trial. No other repository rollout is implied.

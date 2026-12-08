@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,10 +152,54 @@ sibling repositories automatically.</p>
 <p>Review affected routes and requirements, consolidate resolved
 questions, and refresh derived documentation where needed. A structural
 pass does not prove instruction effectiveness, accepted scientific
-meaning, or code conformance. Book presentation refinements and finer
-boundaries within mixed text documents remain separate work. Existing
-plain-text owners and project-specific artifacts remain authoritative
-and independently usable.</p>
+meaning, or code conformance. Book presentation refinements remain
+separate work. Existing plain-text owners and project-specific artifacts
+remain authoritative and independently usable.</p>
+</div>
+<div class="section level2">
+<h2 id="opt-in-boundaries-within-a-mixed-file">Opt-in boundaries within a mixed file<a class="anchor" aria-label="anchor" href="#opt-in-boundaries-within-a-mixed-file"></a>
+</h2>
+<p>Named Markdown comment pairs can identify framework-derived bodies
+while keeping project-specific and untagged content protected. Prefer
+separate files where practical. Every region remains project-owned; a
+framework label never grants overwrite authority. The installed default
+remains untagged.</p>
+<p>Initial enrollment requires an exact full-file candidate and an
+explicit installed region-capable generation supplied with the review
+proposal:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">enrollment</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"AGENTS.md"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  action <span class="op">=</span> <span class="st">"replace"</span>, adopt_regions <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  reason <span class="op">=</span> <span class="st">"The owner reviewed boundaries and preservation of local requirements."</span>,</span>
+<span>  content <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="st">"reviewed-AGENTS.md"</span>, encoding <span class="op">=</span> <span class="st">"UTF-8"</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plan_agentic_context_update.html">plan_agentic_context_update</a></span><span class="op">(</span><span class="va">path</span>, target <span class="op">=</span> <span class="va">region_target</span>,</span>
+<span>                                    resolutions <span class="op">=</span> <span class="va">enrollment</span><span class="op">)</span></span>
+<span><span class="co"># Inspect plan$comparisons and plan$manifest_candidate before approval.</span></span></code></pre></div>
+<p>Enrollment records schema-3 provenance; older tools reject that
+format rather than silently treating the enrolled file as replaceable.
+Schema-1/2 repositories remain supported. Keep passing the explicit
+region target until an appropriate region-capable default is
+deliberately adopted; selecting an unmarked generation for an enrolled
+file requires structural review.</p>
+<p>After enrollment, body-specific reconciliation uses the same
+plan/apply APIs:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bodies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"AGENTS.md"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"base.agent.rules"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  action <span class="op">=</span> <span class="st">"retain"</span>, reason <span class="op">=</span> <span class="st">"Reviewed local requirements remain applicable."</span></span>
+<span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plan_agentic_context_update.html">plan_agentic_context_update</a></span><span class="op">(</span><span class="va">path</span>, target <span class="op">=</span> <span class="va">region_target</span>,</span>
+<span>                                    region_resolutions <span class="op">=</span> <span class="va">bodies</span><span class="op">)</span></span>
+<span><span class="va">plan</span><span class="op">$</span><span class="va">regions</span><span class="op">[[</span><span class="st">"AGENTS.md"</span><span class="op">]</span><span class="op">]</span>   <span class="co"># Bodies, baseline assessments, protected hashes.</span></span>
+<span><span class="va">plan</span><span class="op">$</span><span class="va">comparisons</span><span class="op">[[</span><span class="st">"AGENTS.md"</span><span class="op">]</span><span class="op">]</span> <span class="co"># Complete file candidate and diff.</span></span></code></pre></div>
+<p>The first increment proposes replacements only for existing framework
+bodies. Adding/removing/moving boundaries requires explicit structural
+reconciliation. Unresolved meaning and malformed markers block dependent
+writes. Existing write targets must be clean in Git even when edits are
+outside the changed body. Protected spans and complete file hashes are
+rechecked; no agent or AI service is needed. Structural checks cannot
+establish that new shared guidance agrees with untouched local
+requirements: review the full file and affected routes.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

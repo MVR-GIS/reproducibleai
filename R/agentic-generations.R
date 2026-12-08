@@ -1,11 +1,21 @@
+agentic_supported_version <- function(x, allowed) {
+  is.integer(x) && length(x) == 1L && !is.na(x) && x %in% allowed
+}
+
 # Static generation data preserves the old render inputs needed for comparison.
 # Copier/Cruft provide this pattern; their runtimes and network update behavior
 # are unnecessary for the bounded installed-asset, R-native contract here.
 agentic_sha256 <- function(bytes) paste(as.character(openssl::sha256(bytes)), collapse = "")
 
+agentic_raw_text <- function(bytes) {
+  text <- rawToChar(bytes)
+  Encoding(text) <- "UTF-8"
+  text
+}
+
 agentic_text <- function(bytes) {
   if (any(bytes == as.raw(0))) stop("Scaffold content must be UTF-8 text, not binary.", call. = FALSE)
-  text <- rawToChar(bytes)
+  text <- agentic_raw_text(bytes)
   if (is.na(iconv(text, from = "UTF-8", to = "UTF-8", sub = NA)))
     stop("Scaffold content must be valid UTF-8.", call. = FALSE)
   gsub("\r\n", "\n", text, fixed = TRUE)
@@ -40,7 +50,7 @@ agentic_generation_load <- function(id = NULL) {
   path <- file.path(dirname(root), "seeds", paste0(sub("^sha256-", "", id), ".json"))
   if (!file.exists(path)) stop("Scaffold generation is unavailable locally: ", id, call. = FALSE)
   payload <- jsonlite::read_json(path)
-  if (!identical(payload$schema_version, 1L) || !identical(payload$rendering_version, 1L) ||
+  if (!agentic_supported_version(payload$schema_version, c(1L, 2L)) || !identical(payload$rendering_version, 1L) ||
       !is.list(payload$rendering) || !is.character(payload$rendering$base_route) ||
       !is.character(payload$rendering$r_package_route) ||
       !identical(agentic_generation_id(payload), id)) stop("Invalid or altered generation catalog.", call. = FALSE)
@@ -49,6 +59,7 @@ agentic_generation_load <- function(id = NULL) {
     if (!pieces[1] %in% c("base", "r-package")) stop("Unsupported generation profile.")
     agentic_update_relative(paste(pieces[-1], collapse = "/"))
   }
+  agentic_region_catalog_validate(payload)
   list(id = id, payload = payload)
 }
 
@@ -78,7 +89,7 @@ agentic_generation_files <- function(generation, profiles, repository) {
 # Maintainer-only asset maintenance: snapshot deterministic templates, never a
 # customer's owners. Existing generation files are immutable; only the pointer
 # advances. Invoke explicitly after reviewing template changes (see workflow).
-agentic_record_generation <- function(path = ".") {
+agentic_record_generation <- function(path = ".", region_templates = list(), activate = !length(region_templates)) {
   root <- agentic_context_root(path)
   templates <- file.path(root, "inst", "agentic-context", agentic_standard_version())
   if (!dir.exists(templates)) stop("Expected package source templates under inst/agentic-context.")
@@ -91,6 +102,18 @@ agentic_record_generation <- function(path = ".") {
       base_route = render_agentic_template("{{PROFILE_ROUTES}}", "generation", "base"),
       r_package_route = render_agentic_template("{{PROFILE_ROUTES}}", "generation", c("base", "r-package"))),
     files = contents)
+  if (length(region_templates)) {
+    agentic_update_named(region_templates, names(contents), "region_templates")
+    payload$schema_version <- 2L
+    payload$region_contract_version <- 1L
+    payload$regions <- list()
+    for (p in names(region_templates)) {
+      payload$files[[p]] <- agentic_text(agentic_bytes(region_templates[[p]]))
+      payload$regions[[p]] <- lapply(agentic_region_parse(charToRaw(payload$files[[p]]))$regions, `[[`, "kind")
+    }
+    agentic_region_catalog_validate(payload)
+  }
+  activate <- validate_flag(activate, "activate")
   id <- agentic_generation_id(payload)
   folder <- file.path(root, "inst", "seeds")
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
@@ -99,7 +122,7 @@ agentic_record_generation <- function(path = ".") {
     if (!identical(agentic_generation_id(jsonlite::read_json(destination)), id))
       stop("Refusing to overwrite an altered immutable generation.")
   } else jsonlite::write_json(payload, destination, auto_unbox = TRUE, pretty = TRUE)
-  writeLines(id, file.path(root, "inst", "agentic-context", "current-generation"), useBytes = TRUE)
+  if (activate) writeLines(id, file.path(root, "inst", "agentic-context", "current-generation"), useBytes = TRUE)
   invisible(id)
 }
 
@@ -131,7 +154,7 @@ agentic_update_path <- function(root, path) {
 agentic_manifest_read <- function(path) {
   if (!file.exists(path) || dir.exists(path)) stop("A scaffold manifest is required; use legacy migration for other layouts.", call. = FALSE)
   x <- yaml::yaml.load(agentic_text(agentic_read_bytes(path)), eval.expr = FALSE)
-  if (!is.list(x) || !identical(x$schema_version, 1L) && !identical(x$schema_version, 2L))
+  if (!is.list(x) || !agentic_supported_version(x$schema_version, c(1L, 2L, 3L)))
     stop("Unsupported manifest schema; no update can be applied.", call. = FALSE)
   if (!is.character(x$standard_version) || length(x$standard_version) != 1L ||
       !is.list(x$seeded_files) || !length(x$seeded_files) || is.null(names(x$seeded_files)) ||
@@ -144,7 +167,7 @@ agentic_manifest_read <- function(path) {
     hash <- x$seeded_files[[name]]
     if (!is.character(hash) || length(hash) != 1L || !grepl("^[a-f0-9]{32}$", hash)) stop("Invalid legacy seed hash.")
   }
-  if (identical(x$schema_version, 2L)) {
+  if (x$schema_version %in% c(2L, 3L)) {
     if (!is.list(x$file_states) || anyDuplicated(tolower(names(x$file_states))) || !all(names(x$seeded_files) %in% names(x$file_states)) ||
         !is.character(x$update_status) || length(x$update_status) != 1L || !x$update_status %in% c("current", "partial"))
       stop("Invalid schema-2 generation state.", call. = FALSE)
@@ -167,6 +190,9 @@ agentic_manifest_read <- function(path) {
     deferred <- any(vapply(x$file_states, function(s) s$disposition %in% c("deferred", "unassessed"), logical(1)))
     if (deferred && identical(x$update_status, "current")) stop("Manifest falsely declares a fully current scaffold.")
   }
+  has_regions <- any(vapply(x$file_states, function(s) !is.null(s$regions), logical(1)))
+  if (has_regions && !identical(x$schema_version, 3L)) stop("Region metadata requires manifest schema 3.")
+  if (identical(x$schema_version, 3L)) agentic_region_manifest_validate(x)
   x
 }
 

@@ -186,6 +186,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Markdown regions for scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
   </div>
 </li>
@@ -613,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Role / authority:</strong> Consult the source’s explicit status; inclusion implies no acceptance or conformance</p>
+<p><strong>Role / authority:</strong> Implemented file-level updater with scoped real-project adoption evidence</p>
 <p>This document is read within the intent and requirements part. The source below is reproduced in full; its explicit status and authority remain decisive.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -628,7 +633,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/features/scaffold-updater.md">dev/features/scaffold-updater.md</a></p>
-<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: b827c83f5cbbfdc53ef86479fa5c9bb40b65ae399aec8af142aafc041318dd1b. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: b4839a27bf030d8a7786c9f9c06a247b8c51d88e. Working-tree change: yes. SHA-256: 76afc36fc12a75e1d0f7e5b03bb24bdd3324858083e7534b7c40987c56f7cace. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -683,12 +688,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="https://www.omg.org/spec/MOF/">MOF</a> is a formal modeling specification and <a href="https://www.omg.org/spec/ReqIF/">ReqIF</a> specifies requirements interchange. Neither is selected: no demonstrated interchange or formal-model tooling need currently justifies changing the package’s representation for this updater.</li>
 </ul>
 <p>Use the lightweight framework/instance distinction and established template-update patterns while keeping the bounded R-native, offline-capable design. This does not authorize a new modeling engine, format migration, Python dependency, or AI dependency.</p>
-<section id="continued-exploration-explicit-boundaries-inside-text-artifacts" class="level4">
-<h4 class="anchored" data-anchor-id="continued-exploration-explicit-boundaries-inside-text-artifacts">Continued exploration: explicit boundaries inside text artifacts</h4>
-<p>Status: queued separately from the initial updater and its self-adoption.</p>
-<p>Explicit framework/instance boundaries can make more future changes mechanical: prefer separate routed plain-text files for shared guidance and local requirements where practical. A possible later design uses named Markdown regions with recorded generation/baseline hashes for mixed files. Region markers alone are insufficient: edits within a region, missing/duplicate markers, cross-region dependencies, and changed instruction meaning still need detection and reviewed reconciliation. All regions remain project-owned. Never guess boundaries in existing prose.</p>
-<p>This is a design exploration, not part of the first updater’s write scope. The first increment records explicit per-file baseline and disposition metadata and provides a safe foundation for later region-level comparison. Adopting a new authoring convention or migrating existing artifacts requires a separate reviewed design; it must preserve ordinary text-file editing and independent repositories.</p>
-<p>The preferred next authoring design is separate routed Markdown files where the responsibilities are separable: generic review procedure in one workflow, project-specific review obligations in another. For inherently mixed artifacts such as AGENTS, a later opt-in convention could name a framework region using ordinary Markdown comments and retain its identity/baseline in the manifest. Project regions remain separately editable text. A recognized unchanged region can have a mechanical replacement proposal; edits inside it, malformed/duplicate boundaries, or changed cross-region assumptions require review. The first updater does not interpret region markers. Review a concrete convention before adopting it, including how book rendering should present its metadata.</p>
+<section id="region-extension-explicit-boundaries-inside-text-artifacts" class="level4">
+<h4 class="anchored" data-anchor-id="region-extension-explicit-boundaries-inside-text-artifacts">Region extension: explicit boundaries inside text artifacts</h4>
+<p>The accepted <a href="artifact-dev-features-markdown-regions-md-ee4eab80608c.html">Markdown-region requirements and design</a> extend this updater for explicitly enrolled mixed files. Prefer separate routed files where practical. All content remains project-owned; project and untagged spans remain protected. Verified body baselines make some proposals mechanical without certifying meaning. File-level planning/application remains supported.</p>
+<p>The bounded extension uses versioned marker, manifest, catalog, and plan records, with the same whole-file Git eligibility and recovery boundary. Enrollment is not inferred and an unmarked target cannot silently overwrite enrolled files. The default remains untagged. Reproducibleai’s separately approved two-file enrollment is applied and verified; other repositories still need their own reviewed plans. Book presentation remains separately queued; essential requirements remain visible in owner text independently of rendering.</p>
 </section>
 </section>
 <section id="accepted-implementation-design" class="level3">
@@ -810,10 +813,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="implementation-and-use">Implementation and use</h3>
 <p>The public planning/application API and scoped recovery are in <a href="references/R/agentic-update.R" title="Exact repository source snapshot (outside specification chapters); locator: ">agentic-update.R</a>; immutable catalog, UTF-8 hashing, typed manifest parsing, and explicit provenance are in <a href="references/R/agentic-generations.R" title="Exact repository source snapshot (outside specification chapters); locator: ">agentic-generations.R</a>. Setup/validation integrate schema 2 in <a href="references/R/agentic-context.R" title="Exact repository source snapshot (outside specification chapters); locator: ">agentic-context.R</a>, retaining schema-1 input. The <a href="references/tests/testthat/test-agentic-update.R" title="Exact repository source snapshot (outside specification chapters); locator: ">tests</a> exercise update decisions, unknown evidence, no-op repetition, scoped Git safety, and failure recovery. Follow the <a href="artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html">update workflow</a> and <a href="references/vignettes/scaffold-updates.Rmd" title="Exact repository source snapshot (outside specification chapters); locator: ">user article</a>. The exact data contracts remain in <a href="artifact-dev-schemas-project-schemas-md-5051450040e8.html">project schemas</a>.</p>
 <p>New targets use an installed immutable generation catalog. Modified legacy owners may still lack recoverable old text; caller-supplied verified historical text or reviewed resolutions are required. The initial catalog does not invent historical generations. Maintainers explicitly call the internal <code>reproducibleai:::agentic_record_generation(path)</code> after reviewing package template changes, then retain published snapshots. openssl and yaml are core dependencies for standard SHA-256 and non-executing typed parsing; no AI client or Python runtime is introduced.</p>
-<p>Verification: the source archive and all eight vignettes build; package checking finishes with status OK and 439 expectations pass without test warnings/skips. The added updater cases cover read-only and repeatable plans, local variations, collisions, missing/retired owners, legacy evidence and line endings, scoped Git/index changes, altered plans, deferred decisions across generations, immutable rendering data, staged validation, and injected recovery failures. These are deterministic software results, not human/agent effectiveness trials.</p>
+<p>Initial file-level verification: the source archive and all eight vignettes build; package checking finishes with status OK and 439 expectations pass without test warnings/skips. The added updater cases cover read-only and repeatable plans, local variations, collisions, missing/retired owners, legacy evidence and line endings, scoped Git/index changes, altered plans, deferred decisions across generations, immutable rendering data, staged validation, and injected recovery failures. These are deterministic software results, not human/agent effectiveness trials.</p>
 <p>Initial read-only plans on reproducibleai and fgstudio each inventoried 22 scaffold paths, with 7 and 14 review items respectively. Legacy customization without verified old text was exposed as missing comparison evidence, not proof that local instructions were obsolete. Review bundles remain outside the repos.</p>
 <p>The maintainer approved reproducibleai’s five narrow documentation merges and schema-2 manifest migration in plan <code>e8eb0b77502e</code>. Application wrote exactly those six approved files; all other pre-existing file bytes and the Git index were unchanged. Validation passes with seven intentional local-variation warnings, and re-planning preserves all 22 source paths. The manifest records 15 target-matching files and seven reviewed local variations against the verified target generation; this establishes future baselines without reconstructing unknown historical seed text.</p>
-<p>fgstudio remains at read-only review, with no scaffold update applied and its existing working changes untouched. Region-tagging design and spec-book presentation improvements remain separately queued.</p>
+<p>The separately approved fgstudio update is applied, verified, and pushed in <a href="https://github.com/FluvialGeomorph/fgstudio/commit/906b00561a9ec109df689ea4a8a6df9c09d831d7">commit 906b005</a>. It includes 12 narrow local-document merges, three template refreshes, three new workflows, and the schema-2 manifest. The current checkpoint and scripts index remain byte-for-byte intact. All 41 pre-existing working changes were preserved and excluded from the 19-file commit. Scaffold validation passes with 14 intentional local variations; a repeat plan preserves all 22 scaffold paths. The local book was refreshed and passes freshness/integrity checks. This is scoped software/application evidence, not a human-comprehension or observed-agent trial. No other repository rollout is implied.</p>
 </section>
 </section>
 

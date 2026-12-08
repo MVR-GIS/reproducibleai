@@ -42,3 +42,29 @@ The applier rechecks scoped bytes/Git state, validates staged candidates, and
 writes provenance last. On failure it attempts to restore only its own unchanged
 writes; later edits are preserved and partial recovery is reported. Inspect that
 evidence before further work. Preflight is not a filesystem lock.
+
+
+## Opt-in Markdown regions
+
+Use the accepted [region contract](../features/markdown-regions.md) for a genuinely
+mixed file; prefer separate files when practical. Existing untagged files keep
+the ordinary file-level workflow. Tags alone do not enroll a repository.
+
+For initial enrollment, obtain the explicitly selected installed region-capable
+target and prepare a full-file candidate. Review the boundaries, all preserved
+requirements, and the manifest migration. Re-plan with that path's normal
+replacement resolution plus `adopt_regions = TRUE`. Do not apply until the owner
+accepts the exact diff. Save pending proposals outside the target repository.
+
+For enrolled files, keep the explicit target while the installed default remains
+untagged. Inspect `plan$regions` for body comparisons and protected-span hashes,
+and `plan$comparisons` for the complete file diff. Reconcile a framework body
+through `region_resolutions`, keyed first by path then ID, with retain/defer/replace,
+a reason, and replacement content when needed. Project/untagged content is
+protected. A whole-file resolution and body resolutions cannot overlap.
+
+Review changed cross-boundary assumptions even when the body was unchanged
+locally. Missing/malformed, reordered, or relabeled registered boundaries need
+explicit repair; never fall back to overwriting the file. The whole existing
+write target must remain tracked and clean, including edits outside a region.
+Current means reviewed framework alignment, not scientific or code conformance.

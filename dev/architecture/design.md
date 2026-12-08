@@ -114,6 +114,13 @@ installs only reviewed candidates, and writes provenance last. Its recovery
 attempt preserves concurrent edits and reports partial recovery explicitly.
 No AI service, automatic merge, Git commit, or sibling checkout is required.
 
+The accepted [Markdown-region extension](../features/markdown-regions.md) adds
+opt-in body comparisons to the same updater. It retains the file as the
+write/recovery unit and protects project/untagged spans. Enrolled files use
+schema-3 provenance; existing schema-1/2 owners and the untagged default remain
+supported. No separate authority layer, boundary inference, or update engine is
+introduced. Concrete repository enrollment still requires its own exact review.
+
 ## Validation
 
 Validation returns a structured object with `valid` and a findings data frame.

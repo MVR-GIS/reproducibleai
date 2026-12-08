@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="reproducibleai-development-version">reproducibleai (development version)<a class="anchor" aria-label="anchor" href="#reproducibleai-development-version"></a></h2>
-<ul><li><p>Added offline <code><a href="../reference/plan_agentic_context_update.html">plan_agentic_context_update()</a></code> and <code><a href="../reference/apply_agentic_context_update.html">apply_agentic_context_update()</a></code> with immutable seed generations, reviewed text resolutions, scoped Git/file preconditions, explicit deferrals, and recovery that preserves later edits. New scaffolds record schema-2 provenance; legacy manifests remain readable. No AI service or agent runtime is required.</p></li>
+<ul><li><p>Extended the offline scaffold updater with opt-in named Markdown regions, verified body baselines, protected project/untagged text, schema-3 enrollment provenance, and conservative boundary validation. Existing untagged setup and its default generation are unchanged; enrollment requires an exact reviewed plan. Region updates retain whole-file Git eligibility and recovery checks.</p></li>
+<li><p>Added offline <code><a href="../reference/plan_agentic_context_update.html">plan_agentic_context_update()</a></code> and <code><a href="../reference/apply_agentic_context_update.html">apply_agentic_context_update()</a></code> with immutable seed generations, reviewed text resolutions, scoped Git/file preconditions, explicit deferrals, and recovery that preserves later edits. New scaffolds record schema-2 provenance; legacy manifests remain readable. No AI service or agent runtime is required.</p></li>
 <li><p>Added opt-in <code><a href="../reference/use_spec_book.html">use_spec_book()</a></code>, <code><a href="../reference/build_spec_book.html">build_spec_book()</a></code>, and <code><a href="../reference/check_spec_book.html">check_spec_book()</a></code> for project-owned specification books. Builds stage and verify detailed source snapshots, replace only managed output, retain local reference evidence, and report freshness separately from semantic conformance.</p></li>
 <li><p>Added <code><a href="../reference/instruction_test_criteria.html">instruction_test_criteria()</a></code> and offline <code><a href="../reference/score_instruction_trials.html">score_instruction_trials()</a></code> for the three accepted consolidation cases. Human comprehension and observed agent behavior remain separate, missing judgments stay unassessed, and critical failures cannot be offset by passes. Scores summarize declared evidence; they do not automate semantic assessment or run participants/models.</p></li>
 <li><p>Strengthened consolidation after decisions: shared local/scaffold guidance searches affected requirements and references, retires resolved questions, and reconciles current authority during the agent loop and before handoff or completion. Existing owned guidance still requires reviewed adoption edits.</p></li>

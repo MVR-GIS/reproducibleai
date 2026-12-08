@@ -453,6 +453,7 @@ validate_agentic_context <- function(path = ".", strict = FALSE) {
         paste("Expected standard version", agentic_standard_version())
       )
     }
+    findings <- rbind(findings, agentic_region_validate_files(root, manifest$states))
     for (target in names(manifest$files)) {
       absolute <- file.path(root, target)
       if (!file.exists(absolute)) {

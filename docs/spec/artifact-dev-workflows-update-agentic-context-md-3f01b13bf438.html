@@ -151,6 +151,11 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Markdown regions for scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
   </div>
 </li>
@@ -548,6 +553,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#trigger-and-outcome" id="toc-trigger-and-outcome" class="nav-link" data-scroll-target="#trigger-and-outcome">Trigger and outcome</a></li>
   <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
   <li><a href="#boundaries-and-recovery" id="toc-boundaries-and-recovery" class="nav-link" data-scroll-target="#boundaries-and-recovery">Boundaries and recovery</a></li>
+  <li><a href="#opt-in-markdown-regions" id="toc-opt-in-markdown-regions" class="nav-link" data-scroll-target="#opt-in-markdown-regions">Opt-in Markdown regions</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -589,7 +595,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/workflows/update-agentic-context.md">dev/workflows/update-agentic-context.md</a></p>
-<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 327c8d687af8f5fe3d5ba3e0d18cd007e392088607a73e07f4e99153fb448d17. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: b4839a27bf030d8a7786c9f9c06a247b8c51d88e. Working-tree change: yes. SHA-256: 4b3b11f2a75eaef8f4cae0cf93d950bd76829af00d7a3a54db045e696d3145a5. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -614,6 +620,13 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="boundaries-and-recovery">Boundaries and recovery</h3>
 <p>A human can perform the complete review and resolution directly; an agent may assist externally. No model, AI account, network call, or agent runtime is required by the update functions. Each repository operates independently.</p>
 <p>No automatic merge, deletion, rename, profile migration, Git commit/push, stash, reset, dependency update, book presentation change, or sibling update is implied. The applier rechecks scoped bytes/Git state, validates staged candidates, and writes provenance last. On failure it attempts to restore only its own unchanged writes; later edits are preserved and partial recovery is reported. Inspect that evidence before further work. Preflight is not a filesystem lock.</p>
+</section>
+<section id="opt-in-markdown-regions" class="level3">
+<h3 class="anchored" data-anchor-id="opt-in-markdown-regions">Opt-in Markdown regions</h3>
+<p>Use the accepted <a href="artifact-dev-features-markdown-regions-md-ee4eab80608c.html">region contract</a> for a genuinely mixed file; prefer separate files when practical. Existing untagged files keep the ordinary file-level workflow. Tags alone do not enroll a repository.</p>
+<p>For initial enrollment, obtain the explicitly selected installed region-capable target and prepare a full-file candidate. Review the boundaries, all preserved requirements, and the manifest migration. Re-plan with that path’s normal replacement resolution plus <code>adopt_regions = TRUE</code>. Do not apply until the owner accepts the exact diff. Save pending proposals outside the target repository.</p>
+<p>For enrolled files, keep the explicit target while the installed default remains untagged. Inspect <code>plan$regions</code> for body comparisons and protected-span hashes, and <code>plan$comparisons</code> for the complete file diff. Reconcile a framework body through <code>region_resolutions</code>, keyed first by path then ID, with retain/defer/replace, a reason, and replacement content when needed. Project/untagged content is protected. A whole-file resolution and body resolutions cannot overlap.</p>
+<p>Review changed cross-boundary assumptions even when the body was unchanged locally. Missing/malformed, reordered, or relabeled registered boundaries need explicit repair; never fall back to overwriting the file. The whole existing write target must remain tracked and clean, including edits outside a region. Current means reviewed framework alignment, not scientific or code conformance.</p>
 </section>
 </section>
 

@@ -8,6 +8,9 @@
 #'   (retain, defer, or replace), reason, and content for replace (UTF-8 lines).
 #' @param baselines Named list of historical rendered UTF-8 text, checked against
 #'   recorded legacy hashes. Historical content is never guessed or downloaded.
+#' @param region_resolutions Optional named lists by enrolled path then framework
+#'   region ID, each using retain/defer/replace, reason, and content for replace.
+#'   Whole-file enrollment uses adopt_regions = TRUE in that path's resolution.
 #' @return An agentic_context_update_plan with inventory, operations, full
 #'   comparisons/diffs, candidate contents, preconditions, problems, and plan_id.
 #' @details Review exact candidates and their meaning before applying. Re-plan
@@ -15,7 +18,7 @@
 #'   are outside the write set. Unknown baselines remain explicit review items.
 #' @export
 plan_agentic_context_update <- function(path = ".", target = NULL,
-                                       resolutions = list(), baselines = list()) {
+                                       resolutions = list(), baselines = list(), region_resolutions = list()) {
   root <- agentic_context_root(path)
   generation <- agentic_generation_load(target)
   plan <- list(schema_version = 1L, path = root, target_generation = generation$id,
@@ -42,11 +45,12 @@ plan_agentic_context_update <- function(path = ".", target = NULL,
   paths <- sort(union(names(manifest$seeded_files), names(upstream)))
   agentic_update_named(resolutions, paths, "resolutions")
   agentic_update_named(baselines, paths, "baselines")
+  agentic_update_named(region_resolutions, paths, "region_resolutions")
   for (p in paths) agentic_update_path(root, p)
   plan$git <- agentic_update_git(root, c(paths, "dev/agentic-context.yml"))
   if (!plan$git$available) plan$problems <- "Application requires a Git repository with a committed baseline. Inventory remains available."
   next_manifest <- manifest
-  next_manifest$schema_version <- 2L
+  next_manifest$schema_version <- if (identical(manifest$schema_version, 3L)) 3L else 2L
   next_manifest$target_generation <- generation$id
   next_manifest$file_states <- list()
   for (p in paths) {
@@ -57,58 +61,68 @@ plan_agentic_context_update <- function(path = ".", target = NULL,
     n <- upstream[[p]]
     old_state <- manifest$file_states[[p]]
     b <- agentic_update_baseline(p, local, manifest, profiles, baselines[[p]])
+    regional <- agentic_region_update(p, local, n, old_state, generation, basename(root), profiles,
+      resolutions[[p]], region_resolutions[[p]])
     same <- function(x, y) !is.null(x) && !is.null(y) && identical(agentic_text(x), agentic_text(y))
-    action <- "manual_review"; disposition <- "unassessed"; classification <- "unknown_baseline"
-    reason <- "The old seed cannot be verified; preserve the owner pending reconciliation."
-    candidate <- NULL
-    if (same(local, n)) {
-      action <- "preserve"; disposition <- "adopted"; classification <- "already_target"
-      reason <- "The local owner already matches the target seed."
-    } else if (is.null(local) && !p %in% names(manifest$seeded_files) && !is.null(n)) {
-      action <- "create"; disposition <- "adopted"; classification <- "new_seed"
-      reason <- "A newly introduced seed path is absent locally."; candidate <- n
-    } else if (is.null(local)) {
-      classification <- "missing_owner"; reason <- "A previously seeded owner is missing; it may have been intentionally deleted."
-    } else if (is.null(n)) {
-      classification <- "retired_upstream"; reason <- "The target removes this path; automatic deletion or rename is not supported."
-    } else if (same(local, b)) {
-      action <- "replace"; disposition <- "adopted"; classification <- "unchanged_seed"
-      reason <- "The owner matches its verified seed; the target supplies changed guidance."; candidate <- n
-    } else if (same(n, b)) {
-      action <- "preserve"; disposition <- "local_variation"; classification <- "local_only"
-      reason <- if (!is.null(old_state$reason) && identical(old_state$disposition, "local_variation")) old_state$reason else "Local variation is preserved; upstream is unchanged."
-    } else if (!is.null(b)) {
-      classification <- "both_changed"; reason <- "Both upstream and local text changed; reviewed reconciliation is required."
-    } else if (!p %in% names(manifest$seeded_files)) {
-      classification <- "new_path_collision"; reason <- "A new seed path collides with an existing local owner."
-    }
-    if (identical(old_state$disposition, "deferred") && identical(old_state$considered_generation, generation$id)) {
-      action <- "defer"; disposition <- "deferred"; reason <- old_state$reason; candidate <- NULL
-    } else if (identical(old_state$disposition, "deferred")) {
-      action <- "manual_review"; disposition <- "unassessed"; classification <- "prior_deferral"
-      reason <- paste("A prior deferral needs review for this generation:", old_state$reason); candidate <- NULL
-    }
-    resolution <- resolutions[[p]]
-    if (!is.null(resolution)) {
-      if (!is.list(resolution) || !is.character(resolution$action) || length(resolution$action) != 1L ||
-          !resolution$action %in% c("retain", "defer", "replace") ||
-          !is.character(resolution$reason) || length(resolution$reason) != 1L || !nzchar(trimws(resolution$reason)))
-        stop("Each resolution needs action and a substantive reason: ", p, call. = FALSE)
-      reason <- resolution$reason
-      if (resolution$action == "defer") {
-        action <- "defer"; disposition <- "deferred"; candidate <- NULL
-      } else if (resolution$action == "retain") {
-        if (is.null(local) || is.null(n)) stop("Retain requires an existing owner and target seed; defer missing/retired paths: ", p)
-        action <- "preserve"; disposition <- if (same(local, n)) "adopted" else "local_variation"; candidate <- NULL
-      } else {
-        if (is.null(n)) stop("Cannot replace a retired path in this increment: ", p)
-        candidate <- agentic_bytes(resolution$content)
-        action <- if (is.null(local)) "create" else "replace"
-        disposition <- if (same(candidate, n)) "adopted" else "local_variation"
+    if (!is.null(regional)) {
+      plan$schema_version <- 2L
+      plan$regions[[p]] <- regional$details
+      action <- regional$action; disposition <- regional$disposition
+      classification <- regional$classification; reason <- regional$reason; candidate <- regional$candidate
+      if (!is.null(regional$state$regions)) next_manifest$schema_version <- 3L
+    } else {
+      action <- "manual_review"; disposition <- "unassessed"; classification <- "unknown_baseline"
+      reason <- "The old seed cannot be verified; preserve the owner pending reconciliation."
+      candidate <- NULL
+      if (same(local, n)) {
+        action <- "preserve"; disposition <- "adopted"; classification <- "already_target"
+        reason <- "The local owner already matches the target seed."
+      } else if (is.null(local) && !p %in% names(manifest$seeded_files) && !is.null(n)) {
+        action <- "create"; disposition <- "adopted"; classification <- "new_seed"
+        reason <- "A newly introduced seed path is absent locally."; candidate <- n
+      } else if (is.null(local)) {
+        classification <- "missing_owner"; reason <- "A previously seeded owner is missing; it may have been intentionally deleted."
+      } else if (is.null(n)) {
+        classification <- "retired_upstream"; reason <- "The target removes this path; automatic deletion or rename is not supported."
+      } else if (same(local, b)) {
+        action <- "replace"; disposition <- "adopted"; classification <- "unchanged_seed"
+        reason <- "The owner matches its verified seed; the target supplies changed guidance."; candidate <- n
+      } else if (same(n, b)) {
+        action <- "preserve"; disposition <- "local_variation"; classification <- "local_only"
+        reason <- if (!is.null(old_state$reason) && identical(old_state$disposition, "local_variation")) old_state$reason else "Local variation is preserved; upstream is unchanged."
+      } else if (!is.null(b)) {
+        classification <- "both_changed"; reason <- "Both upstream and local text changed; reviewed reconciliation is required."
+      } else if (!p %in% names(manifest$seeded_files)) {
+        classification <- "new_path_collision"; reason <- "A new seed path collides with an existing local owner."
       }
+      if (identical(old_state$disposition, "deferred") && identical(old_state$considered_generation, generation$id)) {
+        action <- "defer"; disposition <- "deferred"; reason <- old_state$reason; candidate <- NULL
+      } else if (identical(old_state$disposition, "deferred")) {
+        action <- "manual_review"; disposition <- "unassessed"; classification <- "prior_deferral"
+        reason <- paste("A prior deferral needs review for this generation:", old_state$reason); candidate <- NULL
+      }
+      resolution <- resolutions[[p]]
+      if (!is.null(resolution)) {
+        if (!is.list(resolution) || !is.character(resolution$action) || length(resolution$action) != 1L ||
+            !resolution$action %in% c("retain", "defer", "replace") ||
+            !is.character(resolution$reason) || length(resolution$reason) != 1L || !nzchar(trimws(resolution$reason)))
+          stop("Each resolution needs action and a substantive reason: ", p, call. = FALSE)
+        reason <- resolution$reason
+        if (resolution$action == "defer") {
+          action <- "defer"; disposition <- "deferred"; candidate <- NULL
+        } else if (resolution$action == "retain") {
+          if (is.null(local) || is.null(n)) stop("Retain requires an existing owner and target seed; defer missing/retired paths: ", p)
+          action <- "preserve"; disposition <- if (same(local, n)) "adopted" else "local_variation"; candidate <- NULL
+        } else {
+          if (is.null(n)) stop("Cannot replace a retired path in this increment: ", p)
+          candidate <- agentic_bytes(resolution$content)
+          action <- if (is.null(local)) "create" else "replace"
+          disposition <- if (same(candidate, n)) "adopted" else "local_variation"
+        }
+      }
+      if (!is.null(candidate) && !is.null(local) && grepl("\r\n", agentic_raw_text(local), fixed = TRUE))
+        candidate <- agentic_bytes(agentic_text(candidate), crlf = TRUE)
     }
-    if (!is.null(candidate) && !is.null(local) && grepl("\r\n", rawToChar(local), fixed = TRUE))
-      candidate <- agentic_bytes(agentic_text(candidate), crlf = TRUE)
     if (!is.null(candidate) && identical(candidate, local)) { action <- "preserve"; candidate <- NULL }
     status <- if (action == "manual_review") "manual_review" else "ready"
     if (action %in% c("create", "replace") && !is.null(local) &&
@@ -125,10 +139,14 @@ plan_agentic_context_update <- function(path = ".", target = NULL,
       if (!is.null(candidate) && same(candidate, n)) diff else agentic_update_diff(local, n, p)
     } else ""
     plan$comparisons[[p]] <- list(old_seed = if (!is.null(b)) agentic_text(b),
-      local = if (!is.null(local)) rawToChar(local), target = if (!is.null(n)) agentic_text(n),
-      candidate = if (!is.null(candidate)) rawToChar(candidate),
+      local = if (!is.null(local)) agentic_raw_text(local), target = if (!is.null(n)) agentic_text(n),
+      candidate = if (!is.null(candidate)) agentic_raw_text(candidate),
       diff = diff, target_diff = target_diff)
-    if (disposition %in% c("adopted", "local_variation") && !is.null(n)) {
+    if (!is.null(regional) && !is.null(regional$state)) {
+      state <- regional$state
+      if (!is.null(n) && !identical(old_state$baseline_generation, state$baseline_generation))
+        next_manifest$seeded_files[[p]] <- agentic_md5(n)
+    } else if (disposition %in% c("adopted", "local_variation") && !is.null(n)) {
       state <- agentic_seed_state(n, generation$id, basename(root), disposition, reason)
       if (action == "preserve" && identical(old_state$baseline_generation, generation$id) &&
           identical(old_state$disposition, disposition)) state$reason <- old_state$reason
@@ -142,18 +160,23 @@ plan_agentic_context_update <- function(path = ".", target = NULL,
       state$reason <- reason
     }
     state$considered_generation <- generation$id
+    if (action == "manual_review") state$disposition <- "unassessed"
     next_manifest$file_states[[p]] <- state
   }
   incomplete <- any(vapply(next_manifest$file_states, function(s) s$disposition %in% c("unassessed", "deferred"), logical(1)))
   next_manifest$update_status <- if (incomplete) "partial" else "current"
   if (!incomplete) next_manifest$generation_id <- generation$id
+  if (identical(next_manifest$schema_version, 3L)) {
+    registration <- tryCatch(agentic_region_manifest_validate(next_manifest), error = identity)
+    if (inherits(registration, "error")) plan$problems <- c(plan$problems, conditionMessage(registration))
+  }
   next_manifest$profiles <- as.list(profiles)
   plan$preconditions[["dev/agentic-context.yml"]] <- agentic_update_fingerprint(agentic_read_bytes(manifest_path))
   if (identical(agentic_manifest_encode(next_manifest), agentic_manifest_encode(manifest))) {
-    plan$manifest_candidate <- rawToChar(agentic_read_bytes(manifest_path))
+    plan$manifest_candidate <- agentic_raw_text(agentic_read_bytes(manifest_path))
   } else {
     next_manifest$last_updated_by <- list(package = "reproducibleai", package_version = spec_book_version())
-    plan$manifest_candidate <- rawToChar(agentic_bytes(agentic_manifest_encode(next_manifest)))
+    plan$manifest_candidate <- agentic_raw_text(agentic_bytes(agentic_manifest_encode(next_manifest)))
   }
   if (!identical(charToRaw(enc2utf8(plan$manifest_candidate)), agentic_read_bytes(manifest_path)) &&
       (!"dev/agentic-context.yml" %in% plan$git$tracked || "dev/agentic-context.yml" %in% plan$git$dirty))
@@ -182,6 +205,7 @@ apply_agentic_context_update <- function(plan, approved = FALSE, quiet = FALSE) 
   if (length(plan$problems) || any(plan$operations$status != "ready"))
     stop("Update has unresolved review/preflight findings: ", paste(c(plan$problems,
       plan$operations$path[plan$operations$status != "ready"]), collapse = "; "), call. = FALSE)
+  if (!agentic_supported_version(plan$schema_version, c(1L, 2L))) stop("Unsupported update plan schema.", call. = FALSE)
   root <- agentic_context_root(plan$path)
   paths <- names(plan$preconditions)
   for (p in paths) {
@@ -364,5 +388,6 @@ print.agentic_context_update_plan <- function(x, ...) {
   if (nrow(x$operations)) print(x$operations[c("path", "classification", "action", "status")], row.names = FALSE)
   if (length(x$problems)) cat("Preflight findings:\n", paste0("- ", x$problems, collapse = "\n"), "\n", sep = "")
   cat("Inspect $comparisons for exact old/local/target/candidate text and diffs.\n")
+  if (length(x$regions)) cat("Inspect $regions for body comparisons, protected-span hashes, and cross-boundary review.\n")
   invisible(x)
 }

@@ -8,7 +8,8 @@ plan_agentic_context_update(
   path = ".",
   target = NULL,
   resolutions = list(),
-  baselines = list()
+  baselines = list(),
+  region_resolutions = list()
 )
 }
 \arguments{
@@ -21,6 +22,10 @@ plan_agentic_context_update(
 
 \item{baselines}{Named list of historical rendered UTF-8 text, checked against
 recorded legacy hashes. Historical content is never guessed or downloaded.}
+
+\item{region_resolutions}{Optional named lists by enrolled path then framework
+region ID, each using retain/defer/replace, reason, and content for replace.
+Whole-file enrollment uses adopt_regions = TRUE in that path's resolution.}
 }
 \value{
 An agentic_context_update_plan with inventory, operations, full

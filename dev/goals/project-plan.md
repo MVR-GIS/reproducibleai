@@ -7,11 +7,15 @@ replacement statement of package purpose.
 ## Current objective
 
 The [documentation-first conversational workflow](../features/invisible-onboarding.md)
-governs all increments. The
-[scaffold updater's first real update](../features/scaffold-updater.md) is applied
-and verified on this package following maintainer approval. fgstudio remains at
-read-only plan review; no update has been applied there. Region-tagging design
-and spec-book presentation improvements remain separately queued.
+governs all increments. The [file-level scaffold updater](../features/scaffold-updater.md)
+is implemented, with individually approved updates applied and verified on this
+package and fgstudio. The fgstudio scaffold commit is pushed with all unrelated
+work preserved. The accepted [Markdown-region extension](../features/markdown-regions.md)
+and the separately approved reproducibleai enrollment are applied and verified.
+This increment is complete for ordinary maintainer use and feedback. Keep the
+explicit region target while the installed default remains untagged; additional
+repository enrollments require their own reviewed plans.
+Spec-book presentation improvements remain separately queued.
 
 The governing sequence remains: establish the target project's documentation
 framework first, elicit durable
@@ -96,20 +100,35 @@ of the proposed implementation architecture.
    population test. Evaluate real-project use before further presentation or
    condensation work; remote publishing and CI are not automatically enabled.
 
-3. **Version-aware scaffold updater (implemented; self-update applied and verified).** The
+3. **Version-aware scaffold updater (implemented; initial reviewed adoptions complete).** The
    [owning specification](../features/scaffold-updater.md) governs a per-repository
    plan/review/apply flow, verified seed comparisons, preserved customization,
-   and explicit unknown/deferred states. Package checking is OK with 439 passing
-   expectations. The maintainer-approved self-update applied five documentation
+   and explicit unknown/deferred states. Initial file-level checking passed 439
+   expectations; the region owner records the current extension verification. The maintainer-approved self-update applied five documentation
    merges and the schema-2 manifest, preserving local requirements and existing
    working changes. Validation passes with seven intentional local variations;
-   a repeat plan preserves all 22 scaffold files. fgstudio's separate plan still
-   needs review and approval before application. Package versions,
+   a repeat plan preserves all 22 scaffold files. fgstudio's approved update is
+   applied, verified, and pushed, with 14 intentional local variations and all
+   41 unrelated working changes preserved. Its repeat plan also preserves all
+   22 paths. The feature owner records the scoped evidence. Package versions,
    scaffold standards, and repository-owned guidance are distinct. Book adoption
    does not upgrade AGENTS/workflows. The current migration planner covers legacy
    layouts, not a three-way old-seed/local-owner/new-seed update. Inventory and
    reviewed reconciliation across the workspace follow individual reviewed plans;
    preserve customization and expose conflicts rather than overwrite instructions.
+
+4. **Markdown regions (implemented, verified, and self-enrolled).** The
+   [owning specification](../features/markdown-regions.md) defines opt-in paired
+   boundaries, protected project/untagged text, verified body comparisons,
+   versioned provenance, and extensions to the existing updater. The approved
+   two-file enrollment adds eight comments around four existing AGENTS.md
+   sections, preserving all original wording/order, and records schema-3
+   provenance. Strict validation passes with eight intentional local variations.
+   Repeat planning preserves all 22 paths; repeat application writes nothing.
+   The prior implementation build/check is OK with 544 passing expectations;
+   application changes no package code. Keep whole-file Git safeguards and the
+   untagged default. Additional enrollment, template-wide/workspace rollout,
+   default activation, synthetic trials, and book styling are not included.
 
 ## Readiness for ordinary project use
 
@@ -122,7 +141,7 @@ complete enough for maintainer-led use; effectiveness observations remain bounde
 | --- | --- | --- |
 | Documentation-first conversational requirements | Local and seeded routes/workflow, acceptance boundary, and actual RegionalCurve documentation outcome. Question count is now explicitly a ceiling; a linked readiness readback ends the increment. | Ordinary project feedback will test comprehension and behavior; no universal adoption or efficiency claim. |
 | Consolidation after decisions | Shared consistency procedure, local/seeded development and governance routes, and applied RegionalCurve consolidation. Stale pilot status and completed approvals are reconciled. | Genuine scientific choices and implementation drift remain open; structural tests cannot judge prose semantics. |
-| Scaffold/migration tooling | Existing create-only, strict validation, repeatability, and non-overwrite protections pass package checks. | Existing repositories own their instructions. Installing a newer package does not update them; review targeted edits rather than rerunning setup to overwrite them. |
+| Scaffold/migration tooling | Create-only setup, legacy migration, reviewed file-level generation updates, and opt-in region planning/application pass package checks. | Every repository owns its instructions. Installing a package does not update or enroll it. Per-repository reviewed candidates are required; region defaults remain untagged. |
 | Separate human/agent scoring | Versioned ten-criterion offline scorer and negative regressions are implemented; unassessed and critical-failure states remain distinct. | Synthetic trials are deferred. Planned records are not actual performance evidence. |
 | Claim/source and domain-module pilot | Opt-in link/checksum/citation diagnostic and scoped manual module/parent conventions are usable. | Zotero integration, automated ontology alignment, and additional evidence expansion remain paused; they are not setup prerequisites. |
 | Drift detection/resolution | Accepted authority, manual impact/consolidation procedure, and selected structural/evidence change signals are implemented. | General semantic spec/code reconciliation tooling remains an active unmet goal with draft design; no current checker certifies conformance. Telemetry/ablation experiments are separate deferred proposals. |

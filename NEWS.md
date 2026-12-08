@@ -1,5 +1,11 @@
 # reproducibleai (development version)
 
+* Extended the offline scaffold updater with opt-in named Markdown regions,
+  verified body baselines, protected project/untagged text, schema-3 enrollment
+  provenance, and conservative boundary validation. Existing untagged setup and
+  its default generation are unchanged; enrollment requires an exact reviewed
+  plan. Region updates retain whole-file Git eligibility and recovery checks.
+
 * Added offline `plan_agentic_context_update()` and
   `apply_agentic_context_update()` with immutable seed generations, reviewed
   text resolutions, scoped Git/file preconditions, explicit deferrals, and

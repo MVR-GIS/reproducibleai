@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -147,6 +182,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Markdown regions for scaffold updates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -591,7 +631,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/AGENTS.md">AGENTS.md</a></p>
-<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 75162272104dbdef25ebb1e33778c19282aa64991c57f6efef8caa7f7d5b7604. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: b4839a27bf030d8a7786c9f9c06a247b8c51d88e. Working-tree change: yes. SHA-256: 1bbcec6a49a7484155bdd0fc5f79738e459bb991619012c5a2c4e52b457e1b8e. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -602,6 +642,7 @@ ul.task-list li input[type="checkbox"] {
 <p><code>reproducibleai</code> is the current repository. Treat its code, tests, configuration, and maintained documentation as the authoritative evidence for repository-local behavior.</p>
 <p><strong>Help experts write the spec. Let the spec govern the work.</strong></p>
 <p>This package helps experts author authoritative written specifications for scientific-grade agentic development. Expert-reviewed specifications govern design, implementation, tests, verification, and derived documentation. When intent changes, update and review the specification before implementing the change. An accepted spec change requires affected code and verification to catch up; keep any remaining mismatch explicit. Before choosing a workflow or changing behavior, read <strong>Purpose</strong> and <strong>Governing requirements and design boundaries</strong> in <code>dev/goals/project-purpose.md</code>, then the owning feature/contract. A feature workflow must not weaken those goals.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:start id="base.agent.rules" kind="framework" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="always-applicable-rules" class="level3">
 <h3 class="anchored" data-anchor-id="always-applicable-rules">Always-applicable rules</h3>
@@ -616,6 +657,8 @@ ul.task-list li input[type="checkbox"] {
 <li>After accepted decisions or discovered inconsistencies, and before handoff/completion, use <code>dev/workflows/maintain-specification-consistency.md</code> to update owners, retire resolved questions, and reconcile affected references during the loop.</li>
 <li>Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:end id="base.agent.rules" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:start id="base.agent.routes" kind="framework" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="conditional-context-routes" class="level3">
 <h3 class="anchored" data-anchor-id="conditional-context-routes">Conditional context routes</h3>
@@ -637,14 +680,18 @@ ul.task-list li input[type="checkbox"] {
 <li>Agentic-routing questions, experiments, scoring, or reports: <code>dev/features/agentic-routing-evaluation.md</code>, <code>dev/schemas/project-schemas.md</code>, and <code>dev/workflows/agentic-routing-evaluation.md</code></li>
 </ul>
 <p>Full session transcripts are not normal context sources. Use maintained durable artifacts and concise checkpoints.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:end id="base.agent.routes" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:start id="base.agent.completion" kind="framework" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="completion-governance" class="level3">
 <h3 class="anchored" data-anchor-id="completion-governance">Completion governance</h3>
 <p>Establish the accepted governing specification before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:end id="base.agent.completion" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- reproducibleai:region:start id="base.agent.verification" kind="framework" --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="verification-and-information-governance" class="level3">
 <h3 class="anchored" data-anchor-id="verification-and-information-governance">Verification and information governance</h3>
-<p>Run checks proportionate to the change, inspect Git status and diff, and confirm the change boundary. Never record secrets, credentials, PII, restricted data, or unnecessarily large logs in agentic-context artifacts.</p>
+<p>Run checks proportionate to the change, inspect Git status and diff, and confirm the change boundary. Never record secrets, credentials, PII, restricted data, or unnecessarily large logs in agentic-context artifacts. <code>&lt;!-- reproducibleai:region:end id="base.agent.verification" --&gt;</code></p>
 </section>
 </section>
 

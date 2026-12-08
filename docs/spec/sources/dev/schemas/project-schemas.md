@@ -64,6 +64,82 @@ keeps source-archive paths portable without truncating the digest.
 selects the installed default. Template changes require a new immutable record;
 old catalog files are retained. No remote lookup or model execution occurs.
 
+## Markdown regions and enrolled manifests
+
+The accepted [region contract](../features/markdown-regions.md#authoring-contract-version-1)
+defines the paired-comment grammar, supported text contexts, and protected bytes.
+It is an opt-in extension: ordinary setup still writes schema 2 and uses the
+unchanged untagged generation. Schema 3 is written only by reviewed enrollment.
+Manifest schemas 1, 2, and 3 remain readable; unknown or non-integer versions
+are refused. A schema-1/2 document cannot contain region registration metadata.
+
+Schema 3 retains installation provenance, legacy MD5 hashes, upstream whole-file
+baselines, and the existing file dispositions. An enrolled `file_states[path]`
+additionally has:
+
+- `region_contract_version`: integer `1`;
+- `regions`: nonempty object keyed by IDs, in physical file order. IDs are unique
+  across all enrolled paths and match `[a-z][a-z0-9]*([.-][a-z0-9]+)*`.
+
+Every region record has `kind` (`framework` or `project`) and `path` (exactly its
+containing repository-relative file path). Project IDs use the `project.` prefix
+and have no upstream generation baseline. Project text and untagged spans remain
+protected regardless of labels.
+
+Every framework record additionally has:
+
+- `disposition`: `adopted`, `local_variation`, `deferred`, or `unassessed`;
+- `reason`: nonempty human-readable review rationale;
+- `considered_generation`: exact `sha256-` plus 64 lowercase hex digits;
+- for adopted/local-variation states, `baseline_generation` (same ID format),
+  `baseline_repository` (nonempty rendering name), `baseline_profiles` (the
+  ordered active profile array), and `baseline_text_sha256` (64 lowercase hex
+  digits for the upstream body after CRLF-to-LF normalization only);
+- `comparison_evidence`: records reviewed enrollment without historical region
+  comparison, an unavailable old body, or a verified old body. Initial enrollment
+  must not manufacture historical text. A later no-op retains the accepted record.
+
+Deferred/unassessed framework regions require a deferred/unassessed containing
+file and `update_status = "partial"`. They preserve known prior baseline data;
+new target consideration does not falsely establish a verified baseline. No
+customized body becomes the upstream seed. Application raw preconditions and
+protected-span hashes remain distinct from canonical upstream body hashes.
+
+Catalog schema 2 retains the schema-1 template/rendering payload and adds
+`region_contract_version = 1` plus `regions`, an object keyed by profile/template
+path and then region ID, with string kind values. Declarations exactly match
+parsed marked-template IDs, kinds, and order; IDs are unique across its files.
+The generation digest includes these records and the marked contents. Published
+catalogs remain immutable. The maintainer snapshot helper can supply explicit
+`region_templates` with `activate = FALSE`; this adds an opt-in installed asset
+without changing current setup templates or their default pointer.
+
+Update plan schema 2 adds `regions`, keyed by affected path. Each entry contains
+per-framework `comparisons` with ID, classification, baseline assessment,
+action, disposition, reason, old/local/target/candidate bodies, and body diff;
+`protected_sha256` fingerprints the exact protected spans; `review` identifies
+the need to assess full-file routes/assumptions. Blocked entries carry `problems`.
+The existing `comparisons` still owns the complete file candidate/diff and
+`preconditions` still covers complete raw files and manifest. Its digest covers
+all region records; editing a frozen plan invalidates application. Version-1
+plans remain supported; unknown versions are refused.
+
+Initial enrollment uses a path's existing `resolutions` entry with `action =
+"replace"`, exact character `content`, a nonempty `reason`, and logical
+`adopt_regions = TRUE`. Later `region_resolutions` is a named list by enrolled
+path then framework ID, each with retain/defer/replace, a nonempty reason, and
+character content for replacement. Project IDs and overlapping whole-file/body
+resolutions are refused. Empty replacement bodies are valid; nonempty bodies
+receive a final newline before their closing marker. The full resulting candidate
+is frozen for review, including its local uniform LF/CRLF convention.
+
+Full-file raw/Git eligibility and rollback remain unchanged. Structural failures
+must not fall back to whole-file replacement. The validator reports enrolled
+pairing/kind/order faults as `invalid_region_boundaries` errors; malformed or
+duplicate registration is an `invalid_manifest` error. Local whole-file seed
+variation remains a warning and never authorizes replacement. These findings
+assess structure, not semantic agreement or scientific acceptance.
+
 ## Profiles
 
 Supported standard 0.1 profile identifiers:

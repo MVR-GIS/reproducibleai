@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "standard_version": "0.1",
   "installed_by": "reproducibleai",
   "package_version": "2026.7.24.9000",
@@ -9,7 +9,7 @@
     "r-package"
   ],
   "seeded_files": {
-    "AGENTS.md": "a608b0e6bb89f833050fafc18a69a6df",
+    "AGENTS.md": "5d910763df280efa5214b4d2c3201b37",
     "dev/README.md": "89dd0c1c9cc6174ba5a1cffb181c787c",
     "dev/architecture/README.md": "d22b689aceaf336f91ddcaf40404a49b",
     "dev/checkpoints/README.md": "d3a5294e7fedba883495bb4b67943649",
@@ -32,211 +32,274 @@
     "dev/workflows/r-package-development.md": "a1875105833d7a21a802efab5e1f9d67",
     "dev/workflows/update-agentic-context.md": "4ebb084a5e857b3c4bcf1d9d53861782"
   },
-  "target_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+  "target_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
   "file_states": {
     "AGENTS.md": {
-      "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
-      "baseline_text_sha256": "ec876aad393b26fb4a3fec5899ee1845decda6b05f40c1ad46b1c9dd69669f71",
+      "baseline_text_sha256": "fe7e673e960b836d66a8e5104f4722b5d5c7d579007f62838d9c7b628a07ccfa",
       "disposition": "local_variation",
-      "reason": "Retain the package-specific documentation-first mission, functional-instruction rules, exact purpose/requirements routes, feature routes, and completion governance. The generic seed's obligations are covered directly or through the mandatory governing-purpose and onboarding owners; replacing this file would remove useful local requirements.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "reason": "Enroll the four existing agent-instruction sections. Preserve all wording, order, purpose, local rules, and routes; keep local variations against the verified upstream bodies.",
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+      "regions": {
+        "base.agent.rules": {
+          "kind": "framework",
+          "path": "AGENTS.md",
+          "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "baseline_repository": "reproducibleai",
+          "baseline_profiles": [
+            "base",
+            "r-package"
+          ],
+          "baseline_text_sha256": "e093caebf921efbbcd7fd528fb0bf44e2daa188fe63ce639742da760ea6770fa",
+          "disposition": "local_variation",
+          "reason": "Enroll the four existing agent-instruction sections. Preserve all wording, order, purpose, local rules, and routes; keep local variations against the verified upstream bodies.",
+          "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "comparison_evidence": "reviewed_enrollment_no_historical_region_comparison"
+        },
+        "base.agent.routes": {
+          "kind": "framework",
+          "path": "AGENTS.md",
+          "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "baseline_repository": "reproducibleai",
+          "baseline_profiles": [
+            "base",
+            "r-package"
+          ],
+          "baseline_text_sha256": "a4822f73069b65f7411b934bb06135e000e2274e4f7de302755f4e71451937fe",
+          "disposition": "local_variation",
+          "reason": "Enroll the four existing agent-instruction sections. Preserve all wording, order, purpose, local rules, and routes; keep local variations against the verified upstream bodies.",
+          "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "comparison_evidence": "reviewed_enrollment_no_historical_region_comparison"
+        },
+        "base.agent.completion": {
+          "kind": "framework",
+          "path": "AGENTS.md",
+          "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "baseline_repository": "reproducibleai",
+          "baseline_profiles": [
+            "base",
+            "r-package"
+          ],
+          "baseline_text_sha256": "842c8d62b8cf7bab51a741ab28d5f4856895e204db19d22f167829bee583aa1e",
+          "disposition": "adopted",
+          "reason": "Enroll the four existing agent-instruction sections. Preserve all wording, order, purpose, local rules, and routes; keep local variations against the verified upstream bodies.",
+          "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "comparison_evidence": "reviewed_enrollment_no_historical_region_comparison"
+        },
+        "base.agent.verification": {
+          "kind": "framework",
+          "path": "AGENTS.md",
+          "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "baseline_repository": "reproducibleai",
+          "baseline_profiles": [
+            "base",
+            "r-package"
+          ],
+          "baseline_text_sha256": "0077f611d6911d34271b833bf9da52dc6d1ded598bcd4e03e1c686cfcd46d884",
+          "disposition": "adopted",
+          "reason": "Enroll the four existing agent-instruction sections. Preserve all wording, order, purpose, local rules, and routes; keep local variations against the verified upstream bodies.",
+          "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
+          "comparison_evidence": "reviewed_enrollment_no_historical_region_comparison"
+        }
+      },
+      "region_contract_version": 1
     },
     "dev/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "04bc6ab07dff59818106f8fbc62ba9815bf5dc7b9d44fc02ba31a3ebc44667c5",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/architecture/README.md": {
       "origin": "framework_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "6f1faf8cd7097ad90d27c571b7e6595e35e495928d921671719e35ec4ae36d48",
       "disposition": "local_variation",
       "reason": "Add the shared requirement to review material architectural choices and retain decision rationale. Preserve the direct purpose route and the explicit local boundary against historical runtime/integration proposals turning the package into an execution platform.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/checkpoints/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "fbd090545a830179b65920fbadcca7089fba76c83e2e2b11e281dedb21aeb8f8",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/checkpoints/archive/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "ca27e864fe51287b633a1904c565f9478418ef6b12f7769cb64b47f2f971934d",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/checkpoints/current/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "634933d09af77df68fe09a07bb40dec1c4e8b2e7478da67c79edeb2185ab53c2",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/checkpoints/template.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "4cd5611f1b9d9c79e2b2adf31b4a598a494ba8dc50eaa0710d8874c063d7f993",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/decisions/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "5af5522f66e95a2e1b083626523ff1c576e54608e011cd08c78f99d84be0ebaa",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/decisions/template.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "1b0b56a6ac7857483e51eb8042b8dd6561c18fb8d585cc7a27cb436f3599e721",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/features/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "8c7923392c5e0d9476013fb18325bf8829b52b011bf4207c3051f0dddbacf056",
       "disposition": "local_variation",
       "reason": "The full generic feature-authoring guidance is already present. Retain the additional local updater and specification-book routes and their status; no source-text replacement is needed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/goals/README.md": {
       "origin": "framework_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "4a09797bdbc14cd5153ae5a9c244e783df47103a31b46bf30413347bea5c8a57",
       "disposition": "local_variation",
       "reason": "Make expert specification authorship, pre-implementation acceptance, uncertainty distinctions, and scaffold-versus-readiness explicit. Preserve the local purpose/plan ownership split and direct discoverability rule; explicitly permit reuse of already accepted requirements for routine work.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/governance/README.md": {
       "origin": "framework_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "a46deb0e83642563576de53b90b170d7f0ab26db7014d4d28b23a45706bef564",
       "disposition": "local_variation",
       "reason": "Add the shared non-waiver rule: procedural shortcuts cannot replace requirements acceptance or make generated code authoritative. Preserve the local lean-governance policy, governing-purpose route, lifecycle/collaboration references, and bounded evidence-check ownership.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/governance/artifact-lifecycle.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "67f449cdc70bdd6b43f3eee92307542f5136efadb4311ce96dc223a364274c4b",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/schemas/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "33326fd7019c645dd55c1ae57a1925b5463a8350267f3e1c1f8ddb4e56657962",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/schemas/checkpoint.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "629422b8a9bd8d8fb2dbd17317e31fcb93292bb1c3fa629a9fb9d71dec14c704",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/scripts/README.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "29f7a7c304bf6373abdbadca1cc2994ce99d9a0236b4d565158504bd08db3799",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/README.md": {
       "origin": "framework_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "3c0a1dcf3276d985a034511f35f3c1121c3aa762fbe0d5623838deed5f8c6ea8",
       "disposition": "local_variation",
       "reason": "Clarify that completion follows accepted documented requirements. Preserve the richer local workflow catalog and add routes to the existing updater, standalone book, and offline evidence-check procedures; no procedure is removed or new implementation scope authorized.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/complete-development-task.md": {
       "origin": "framework_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "e38e9b4153786881c3302590637731b89db58ebe40024fe60d76c7403cceab27",
       "disposition": "local_variation",
       "reason": "Adopt the shared focused-question/preserve-progress wording for material missing intent. Retain the stronger local delegated-authority and consult/investigate step, ordinary-language interaction, all completion steps, consolidation, and explicit specification/code reconciliation obligations.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/conversational-onboarding.md": {
       "origin": "local_with_framework_baseline",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "90de9469586a688a43ca52e7f7853f5ecd9db551a867e6ea5b2061e4dcf7363f",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/maintain-specification-consistency.md": {
       "origin": "local_with_framework_baseline",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "13f0b8fe4e4306adc29f2fea9cfb87b4822275589c1c40e4387862ce8efda3db",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/r-package-development.md": {
       "origin": "recorded_seed",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "3c1cdabcd188d650ee1b8ccc2dca23236ad9f01406789b0db520a16bd103efd5",
       "disposition": "adopted",
       "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     },
     "dev/workflows/update-agentic-context.md": {
       "origin": "local_with_framework_baseline",
-      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
       "baseline_repository": "reproducibleai",
       "baseline_text_sha256": "327c8d687af8f5fe3d5ba3e0d18cd007e392088607a73e07f4e99153fb448d17",
-      "disposition": "adopted",
-      "reason": "The local owner already matches the target seed.",
-      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+      "disposition": "local_variation",
+      "reason": "Local variation is preserved; upstream is unchanged.",
+      "considered_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
     }
   },
   "update_status": "current",
-  "generation_id": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+  "generation_id": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195",
   "last_updated_by": {
     "package": "reproducibleai",
-    "package_version": "2026.12.8.9000"
+    "package_version": "2026.12.8.9001"
   }
 }

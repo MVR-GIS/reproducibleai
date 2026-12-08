@@ -16,6 +16,7 @@ behavior, read **Purpose** and **Governing
 requirements and design boundaries** in `dev/goals/project-purpose.md`, then the
 owning feature/contract. A feature workflow must not weaken those goals.
 
+<!-- reproducibleai:region:start id="base.agent.rules" kind="framework" -->
 ## Always-applicable rules
 
 - Inspect repository and Git evidence before making consequential changes.
@@ -28,6 +29,8 @@ owning feature/contract. A feature workflow must not weaken those goals.
 - After accepted decisions or discovered inconsistencies, and before handoff/completion, use `dev/workflows/maintain-specification-consistency.md` to update owners, retire resolved questions, and reconcile affected references during the loop.
 - Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.
 
+<!-- reproducibleai:region:end id="base.agent.rules" -->
+<!-- reproducibleai:region:start id="base.agent.routes" kind="framework" -->
 ## Conditional context routes
 
 - Requirements elicitation, onboarding/pilots (even with a clear example task), joining existing work, or missing intent: `dev/workflows/conversational-onboarding.md`.
@@ -48,10 +51,15 @@ owning feature/contract. A feature workflow must not weaken those goals.
 
 Full session transcripts are not normal context sources. Use maintained durable artifacts and concise checkpoints.
 
+<!-- reproducibleai:region:end id="base.agent.routes" -->
+<!-- reproducibleai:region:start id="base.agent.completion" kind="framework" -->
 ## Completion governance
 
 Establish the accepted governing specification before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.
 
+<!-- reproducibleai:region:end id="base.agent.completion" -->
+<!-- reproducibleai:region:start id="base.agent.verification" kind="framework" -->
 ## Verification and information governance
 
 Run checks proportionate to the change, inspect Git status and diff, and confirm the change boundary. Never record secrets, credentials, PII, restricted data, or unnecessarily large logs in agentic-context artifacts.
+<!-- reproducibleai:region:end id="base.agent.verification" -->
