@@ -54,6 +54,21 @@ fail validation; repository-owned edits relative to seed hashes remain warnings.
 - Package templates stop being authoritative after they are seeded.
 - No model or Codex session is invoked by standard 0.1.
 
+## Repository generations and future upgrades
+
+The R package version, scaffold standard, and repository-owned instructions are
+distinct. Installing a newer package does not update an existing repository's
+AGENTS/workflows. Standard 0.1 repositories may contain different generations
+of seeded guidance and deliberate local customization.
+
+The existing planner handles legacy-layout migration, not a general version-aware
+three-way instruction upgrade. That capability remains separate follow-up work:
+inventory versions and ownership, compare old seed/current owner/new seed,
+preserve local intent, expose conflicts, and apply only a reviewed update.
+Specification-book adoption works with a valid older scaffold and must not
+pretend to upgrade its instructions. Prioritize reproducibleai-native projects
+for current book evaluation; legacy requirements population is a different test.
+
 ## Migration safety: claims and verification
 
 These local pilot links make the authority and verification of selected claims

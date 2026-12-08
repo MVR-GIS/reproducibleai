@@ -1,0 +1,2 @@
+# Preserve specification-book output and snapshot hashes across Git checkouts.
+docs/spec/** -text

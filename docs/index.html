@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.09.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/agentic-context.html">Start here: write and review the spec</a></li>
     <li><a class="dropdown-item" href="articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
+    <li><a class="dropdown-item" href="articles/specification-book.html">Build and maintain a specification book</a></li>
     <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
     <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
     <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
@@ -45,6 +46,7 @@
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
+<li class="nav-item"><a class="nav-link" href="spec/index.html">Specification book</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -166,11 +168,21 @@
 <p>Helping detect and resolve drift is a core requirement: changes in the accepted spec must identify affected implementation and verification, and remaining mismatches must stay explicit until resolved. Current tooling supplies partial signals: structural findings, changes from seeded files, and checks of declared evidence links. It does not provide general semantic spec/code conformance or automatic scientific adjudication. Routing scores, matching checksums, and passing tests are distinct evidence; none alone accepts a spec or clears drift.</p>
 </div>
 <div class="section level2">
+<h2 id="specification-books-for-expert-review">Specification books for expert review<a class="anchor" aria-label="anchor" href="#specification-books-for-expert-review"></a>
+</h2>
+<p>Use an optional specification book to expose the full development record to SME colleagues from early intent formation onward. Requirements, contracts, decisions, drafts, and evidence remain in their existing owners; the book provides detailed reading routes and an artifact finder.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/use_spec_book.html">use_spec_book</a></span><span class="op">(</span><span class="st">"path/to/project"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/build_spec_book.html">build_spec_book</a></span><span class="op">(</span><span class="st">"path/to/project"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/check_spec_book.html">check_spec_book</a></span><span class="op">(</span><span class="st">"path/to/project"</span>, strict <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Setup preserves repository-owned configuration. Builds stage and validate output, replace only an owned subtree, and report freshness separately from acceptance or scientific conformance. Each book functions independently of sibling repos. See the <a href="https://mvr-gis.github.io/reproducibleai/articles/specification-book.html">book workflow</a>.</p>
+</div>
+<div class="section level2">
 <h2 id="offline-evidence-link-checks">Offline evidence-link checks<a class="anchor" aria-label="anchor" href="#offline-evidence-link-checks"></a>
 </h2>
 <p>For the three accepted instruction-consolidation cases, use <code><a href="reference/instruction_test_criteria.html">instruction_test_criteria()</a></code> and <code><a href="reference/score_instruction_trials.html">score_instruction_trials()</a></code> to record and summarize reviewed observations. Human comprehension and agent behavior have separate case, trial, and lane results. Missing judgments stay unassessed; agent behavior needs artifact/action evidence, not just an answer promising compliance. These offline tools do not recruit participants, execute agents, or verify the truth of declared assessments. See the instruction-trial section in the <a href="https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.html">interpretation guide</a>.</p>
 <p><code><a href="reference/check_context_evidence.html">check_context_evidence()</a></code> checks caller-selected claim/source records separately from scaffold validation. It reports missing local files, changed recorded MD5 checksums, missing citation metadata, and pending or disputed human review. External sources remain explicitly unchecked; the function makes no network calls.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">evidence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  claim_id <span class="op">=</span> <span class="st">"migration-source-safety"</span>,</span>
 <span>  claim_path <span class="op">=</span> <span class="st">"dev/features/agentic-context-standard.md"</span>,</span>
@@ -208,9 +220,9 @@
 <li>permission under the computer’s application, endpoint, identity, and network policies.</li>
 </ul>
 <p>On Windows, OpenAI’s standalone installer installs into the user profile and does not require npm:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy ByPass <span class="op">-</span>c <span class="st">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy ByPass <span class="op">-</span>c <span class="st">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></span></code></pre></div>
 <p>Restart the R IDE after installation, then run:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_agentic_routing_prerequisites.html">check_agentic_routing_prerequisites</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span></code></pre></div>
 <p>The diagnostic also discovers the standard user-local Windows installation when an IDE has a stale <code>PATH</code>. It does not install software, authenticate, contact a model, or consume model usage. On managed or disconnected equipment, live execution may remain prohibited even when package installation succeeds. <a href="https://mvr-gis.github.io/reproducibleai/">reproducibleai</a> reports that limitation and retains its offline functionality; it never attempts to bypass organizational controls.</p>
 <p>The agentic-routing evaluation API defines private competency questions, runs fresh read-only <code>codex exec</code> sessions, scores evidence routing and expected answer content, and writes aggregate health reports.</p>
@@ -220,7 +232,7 @@
 <li><a href="https://mvr-gis.github.io/reproducibleai/articles/agentic-routing-evaluation.html">Run the evaluation</a></li>
 <li><a href="https://mvr-gis.github.io/reproducibleai/articles/interpret-agentic-routing-health.html">Interpret routing health</a></li>
 </ol>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_agentic_routing_prerequisites.html">check_agentic_routing_prerequisites</a></span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">benchmark</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/derive_agentic_routing_questions.html">derive_agentic_routing_questions</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span>

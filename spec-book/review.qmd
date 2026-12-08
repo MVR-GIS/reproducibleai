@@ -1,0 +1,64 @@
+---
+title: "Reviewing intent, contracts, and evidence"
+---
+
+## Begin before the implementation is mature
+
+A useful first review can concern only the problem statement, intended users,
+scientific meanings, constraints, and a few acceptance examples. The book should
+make those emerging requirements available for criticism while they are still
+easy to change. It should not wait for polished code or conceal uncertainty to
+look finished.
+
+For this package, start with the [purpose](dev/goals/project-purpose.md) and the
+[current plan](dev/goals/project-plan.md), then choose a feature whose meaning you
+can assess. The [requirements and domain-context specification](dev/features/requirements-and-domain-context.md)
+deliberately contains both implemented guidance and draft drift requirements.
+Those distinctions are part of the review material.
+
+## Follow the engineering relationships
+
+| Review concern | Read together | Useful feedback |
+| --- | --- | --- |
+| Intent and scope | Purpose, feature requirements, and acceptance examples | Is the problem worth solving? Are users, boundaries, and desired outcomes faithful to expert intent? |
+| Domain meaning | Requirements, schemas, units, authority references | Which terms are ambiguous? Are assumptions being mistaken for scientific facts or organizational mandates? |
+| Design | Architecture, contracts, and relevant ADRs | Are responsibilities and dependencies justified? What alternatives or consequences are missing? |
+| Governed action | Acceptance boundaries, lifecycle, and workflows | Can a reader distinguish what may proceed from what still needs a decision? |
+| Verification | Requirement, implementation reference, test, and supporting source | Does the evidence establish the claim actually made? What remains untested, disputed, or out of scope? |
+| Evolution | Current owner, decision record, and known gaps | Did an accepted change propagate into affected artifacts? Is implementation drift still explicit? |
+
+These are complementary views, not interchangeable document labels. A detailed
+schema can be structurally precise yet scientifically wrong. An accepted ADR
+can explain a design that has not been built. A green test can preserve legacy
+behavior that conflicts with an accepted unit requirement.
+
+## Two concrete paths through this specification
+
+For **documentation-first development**, read the
+[conversational specification](dev/features/invisible-onboarding.md), the
+[onboarding workflow](dev/workflows/conversational-onboarding.md), and the
+[consistency procedure](dev/workflows/maintain-specification-consistency.md).
+Ask whether expert input becomes accepted, durable requirements before feature
+implementation and whether later decisions retire stale questions.
+
+For **claim-to-source traceability**, start with the
+[RegionalCurve evidence example](dev/features/regional-curve-source-traceability.md),
+then inspect the [evidence convention](dev/schemas/context-evidence.md) and
+[declared evidence records](dev/governance/context-evidence.csv). The unresolved
+drainage-range discrepancy is useful review content; rendering it does not
+resolve it. Separately, the [scaffold feature](dev/features/agentic-context-standard.md)
+shows migration-safety claims connected to contracts, code, and named tests.
+
+## Give feedback where it can govern work
+
+Point to the relevant chapter, heading, requirement, or source locator. Describe
+the missing distinction or proposed correction and why it matters. A concrete
+counterexample or acceptance scenario is often more actionable than a general
+request for clarity. Feedback about scientific meaning belongs in its owning
+requirement or contract; feedback about reading order belongs in the book's
+presentation layer.
+
+Do not treat this as a mandatory review checklist or a demand to complete every
+future requirement before useful work. Review the scope that matters now, retain
+the open choices, and make the next bounded change explicit. The full detail is
+available so expert colleagues can inspect it, not so they must read every page.

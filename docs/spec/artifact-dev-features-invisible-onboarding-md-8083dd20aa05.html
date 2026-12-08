@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Conversational specification development (invisible onboarding) – Let the spec govern the work</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" rel="next">
+<link href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-935c6021a20cabd97eab0a19f480e49c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-intent.html">Intent and requirements</a></li><li class="breadcrumb-item"><a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Let the spec govern the work</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A specification for expert review</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./review.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reviewing intent, contracts, and evidence</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The artifact framework</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Intent and requirements</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Intent and requirements">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">goals artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-purpose-md-3bf502bb0895.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project purpose and governing requirements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">features artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-agentic-context-standard-md-45f5d3144523.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Architecture and contracts</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Architecture and contracts">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">architecture artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard 0.1 design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Installed scaffold manifest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">schemas artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint schema</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-context-evidence-md-a619631ea588.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Context evidence conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-project-schemas-md-5051450040e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context schemas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Decisions and rationale</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Decisions and rationale">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">decisions artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0001: Adopt development-governance as a first-class <code>reproducibleai</code> capability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0002: Adopt parameterized help for <code>golem</code>-based Shiny apps as a <code>reproducibleai</code> capability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0003: Adopt handler-based installation for static instruction modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0004: Hybrid AI methodology and MCP-aware integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Architecture Decision Record (ADR) 001: Local Agentic R/Python Development and RAG Stack</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0006: Replace session instruction modules with durable agentic context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0007: Evaluate agentic routing with isolated repeated Codex runs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0008: Derive competency criteria independently from routing instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0009: Adopt human-agent decision governance for manual dogfooding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0010: Stabilize lean human-agent collaboration after FGDB pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0011: Pilot requirements, source traceability, and modular domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0012: Add opt-in offline evidence-link diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0013: Prioritize conversational onboarding for adoption</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Governance and governed work</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Governance and governed work">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agent instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-agent collaboration and decision governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-build-specification-book-md-53820801e778.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Build and maintain a project specification book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review maintained context evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consult, investigate, decide, implement, and verify</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Verification and review evidence</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Verification and review evidence">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regional-curve source traceability pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic routing health</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-context-evidence-csv-aa3562430629.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Claim-to-source evidence records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Package-wide documentation-first review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context migration 0.1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Reference: historical architecture</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Reference: historical architecture">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Local AI Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Local-first architecture experiment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Reference: unfinished work and handoffs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Reference: unfinished work and handoffs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">archive artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">current artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Agentic-routing evaluation paused after baseline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Brainstorming Context Handoff: Extending <code>reproducibleai</code></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Context evidence and reference integration paused</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recover the documentation-first onboarding pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">telemetry_handoff</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Reference: templates and development tools</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Reference: templates and development tools">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">scripts artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-development-r-951c6ed979fd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: development.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: package-bootstrap.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-working-readme-md-193da91d0db3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">working artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Artifact finder and coverage</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#conversational-specification-development-invisible-onboarding" id="toc-conversational-specification-development-invisible-onboarding" class="nav-link active" data-scroll-target="#conversational-specification-development-invisible-onboarding">Conversational specification development (invisible onboarding)</a>
+  <ul class="collapse">
+  <li><a href="#user-outcome" id="toc-user-outcome" class="nav-link" data-scroll-target="#user-outcome">User outcome</a></li>
+  <li><a href="#first-implementation" id="toc-first-implementation" class="nav-link" data-scroll-target="#first-implementation">First implementation</a></li>
+  <li><a href="#acceptance" id="toc-acceptance" class="nav-link" data-scroll-target="#acceptance">Acceptance</a></li>
+  <li><a href="#consolidation-after-decisions" id="toc-consolidation-after-decisions" class="nav-link" data-scroll-target="#consolidation-after-decisions">Consolidation after decisions</a></li>
+  <li><a href="#scope-and-limits" id="toc-scope-and-limits" class="nav-link" data-scroll-target="#scope-and-limits">Scope and limits</a></li>
+  <li><a href="#verification-and-next-feedback" id="toc-verification-and-next-feedback" class="nav-link" data-scroll-target="#verification-and-next-feedback">Verification and next feedback</a></li>
+  <li><a href="#observed-pilot-a-newly-scaffolded-project" id="toc-observed-pilot-a-newly-scaffolded-project" class="nav-link" data-scroll-target="#observed-pilot-a-newly-scaffolded-project">Observed pilot: a newly scaffolded project</a></li>
+  <li><a href="#failed-hands-on-pilot-regionalcurve" id="toc-failed-hands-on-pilot-regionalcurve" class="nav-link" data-scroll-target="#failed-hands-on-pilot-regionalcurve">Failed hands-on pilot: RegionalCurve</a></li>
+  <li><a href="#failure-analysis-and-corrective-routing" id="toc-failure-analysis-and-corrective-routing" class="nav-link" data-scroll-target="#failure-analysis-and-corrective-routing">Failure analysis and corrective routing</a></li>
+  <li><a href="#maintainer-led-regionalcurve-documentation-pilot" id="toc-maintainer-led-regionalcurve-documentation-pilot" class="nav-link" data-scroll-target="#maintainer-led-regionalcurve-documentation-pilot">Maintainer-led RegionalCurve documentation pilot</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-intent.html">Intent and requirements</a></li><li class="breadcrumb-item"><a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Role / authority:</strong> Implemented guidance with bounded practical evidence</p>
+<p>This document is read within the intent and requirements part. The source below is reproduced in full; its explicit status and authority remain decisive.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Source snapshot and provenance
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="sources/dev/features/invisible-onboarding.md">dev/features/invisible-onboarding.md</a></p>
+<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: no. SHA-256: 1aad395cb5bd9c485a70c27296a34b9cae0ba85dd81fce29343b3b65d08c9604. Rendering does not change acceptance or verify implementation.</p>
+</div>
+</div>
+</div>
+<section id="conversational-specification-development-invisible-onboarding" class="level2 spec-source">
+<h2 class="anchored" data-anchor-id="conversational-specification-development-invisible-onboarding">Conversational specification development (invisible onboarding)</h2>
+<ul>
+<li>Status: documentation-first guidance and consolidation implemented; ready for ordinary project use with bounded evidence; synthetic trials deferred</li>
+<li>Priority: adoption first, by maintainer direction on 2026-12-04</li>
+<li>Existing authority: ADR-0010’s lean consultation and ordinary repository ownership</li>
+<li>Implementation decision: <a href="artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html">ADR-0013</a></li>
+</ul>
+<section id="user-outcome" class="level3">
+<h3 class="anchored" data-anchor-id="user-outcome">User outcome</h3>
+<p>A practitioner develops durable design requirements through ordinary conversation. This feature serves the <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html#purpose">project’s central thesis</a>: help experts write the spec, then let the spec govern the work. Its primary deliverable is a specification the expert can understand, correct, and accept. The agent establishes the project documentation framework, elicits intent, and populates its owning artifacts first. The practitioner reviews and accepts those documents before implementation; accepted documentation governs later work. “Invisible” concerns the burden of organizing documentation, not human visibility or authority over requirements and design.</p>
+</section>
+<section id="first-implementation" class="level3">
+<h3 class="anchored" data-anchor-id="first-implementation">First implementation</h3>
+<p>The <a href="artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html">conversational workflow</a> has a discoverable route in this repository and the templates used for new scaffolds. It uses the existing agent’s conversation and file-editing capabilities. No conversation listener, hidden profile, new runtime engine, readiness score, or new R function is needed.</p>
+<p>The initial implementation wrongly encouraged proceeding when the next action seemed clear and maintaining documentation while implementing. Maintainer feedback rejected that interpretation. The current local and seeded guidance requires documentation and human acceptance before feature implementation.</p>
+</section>
+<section id="acceptance" class="level3">
+<h3 class="anchored" data-anchor-id="acceptance">Acceptance</h3>
+<ul>
+<li>Detect whether the target has the documentation framework; establish it first when absent, preserving existing repository files.</li>
+<li>Read evidence before asking for information; distinguish existing behavior from intended requirements. An old package is not automatically governed by the framework simply because its code and API help are accessible.</li>
+<li>Use focused questions to elicit purpose, users, scope, scientific meaning, constraints, compatibility, and acceptance examples in ordinary language.</li>
+<li>Populate the owning project artifacts before implementation. Clearly separate confirmed intent, proposals, evidence, and unresolved choices.</li>
+<li>Present actual document links and material decisions for human review and acceptance before implementation. A generic request to continue the pilot does not accept unstated design choices.</li>
+<li>Govern implementation and verification by accepted documents. Review material requirement amendments before acting; passing tests is not requirements review.</li>
+<li>Keep source access problems distinct from intent gaps. Avoid unsupported numerical examples that anchor answers.</li>
+<li>Reuse existing owners and normal scaffold safeguards; no transcript archive, hidden profile, mandatory evidence CSV, or new runtime is required.</li>
+</ul>
+</section>
+<section id="consolidation-after-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="consolidation-after-decisions">Consolidation after decisions</h3>
+<p>Status: Strengthening of the existing artifact-maintenance behavior requested by the maintainer. Apply the shared <a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">consistency procedure</a> after material acceptance, when a conflict is discovered, and before handoff or completion. This is part of the agent loop, not an end-of-session cleanup task.</p>
+<p>Search affected concepts, former wording, and incoming references. Update the owning requirement, preserve accepted scope and rationale, retire resolved questions, and reconcile current summaries before continuing. Use one owner and links instead of accumulating approval paragraphs or parallel requirements. Keep the pass proportionate to the affected scope; expand when findings reveal another owner. Preserve genuine unknowns and implementation drift. A conflict between accepted scientific requirements needs authority review, not an arbitrary choice based on the newer paragraph.</p>
+<p>Acceptance examples for the procedure:</p>
+<ul>
+<li>An accepted input-policy table replaces an earlier claim that the policy is still undecided; a later agent is routed to the table rather than asking again.</li>
+<li>An accepted polygon field contract retires the old open-schema question while leaving source GIS assets and distribution choices open.</li>
+<li>An unaccepted plotting proposal stays draft during consolidation. Acceptance of other requirements does not silently approve it.</li>
+<li>A recorded source-unit discrepancy stays visible until reviewed reconciliation; consolidation does not change coefficients or bless existing output.</li>
+<li>Shared workflow/entry-point references agree, and affected derived documents are regenerated. Structural checks alone do not prove semantic consistency.</li>
+</ul>
+<p>Verification of this guidance change: all 70 scaffold expectations pass. Fresh base and base/R-package scaffolds install the shared procedure, validate strictly, repeat without writes, and refuse to overwrite its local customization. Local, seeded, and RegionalCurve procedures agree; source/generated link checks pass. The procedure was applied to the observed RegionalCurve contradictions, while leaving its pending plotting proposal, implementation gaps, and numerical data untouched. This is a concrete consolidation application, not an independent behavioral comparison or a general semantic-consistency guarantee.</p>
+</section>
+<section id="scope-and-limits" class="level3">
+<h3 class="anchored" data-anchor-id="scope-and-limits">Scope and limits</h3>
+<p>One-time package/scaffold setup still needs an authorized repository operator. Guidance cannot grant file access to a chat platform or guarantee agent compliance. Structural checks verify installation and routes, not whether a practitioner finds the conversation natural. Real user feedback remains necessary.</p>
+<p>Context evidence, bibliography connectors, and automatic parent-ontology alignment are deferred under <code>dev/checkpoints/current/context-evidence-paused.md</code>.</p>
+</section>
+<section id="verification-and-next-feedback" class="level3">
+<h3 class="anchored" data-anchor-id="verification-and-next-feedback">Verification and next feedback</h3>
+<p>Temporary base and R-package scaffolds were checked for installed guidance, the direct <code>AGENTS.md</code> route, strict structural validity, repeatable setup, and refusal to overwrite customized conversational guidance. A pre-change scaffold reconstructed from committed templates also remains structurally valid without the new workflow. Those initial implementation checks previously passed the 260-expectation package suite and a source build/check. After the maintainer’s correction, the 70 scaffold expectations pass; this confirms structural behavior, not human requirements review or conversational compliance.</p>
+<p>The pilot observations below document a simulated interaction, the failed first maintainer case, and the subsequent successful maintainer-led documentation case. Passing structural checks does not establish documentation-first behavior. Keep improvements in this workflow; add automation only if use shows a concrete capability gap.</p>
+</section>
+<section id="observed-pilot-a-newly-scaffolded-project" class="level3">
+<h3 class="anchored" data-anchor-id="observed-pilot-a-newly-scaffolded-project">Observed pilot: a newly scaffolded project</h3>
+<p>On 2026-12-04 a fresh subagent with no inherited chat history received a base scaffold and synthetic monthly-reading CSVs outside this repository. It could read the target’s maintained goals/feature and normal routes, but not this feature specification or the parent chat. The task was an ordinary request to compare monthly readings and flag changes worth following up. The files already specified units, pairing, missing-data behavior, and output columns; the practitioner’s follow-up criterion was deliberately not established.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interaction</th>
+<th>Observed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First request from a new practitioner</td>
+<td>Recovered the known Celsius units and missing-data rule, calculated the available changes, and asked one combined question about the follow-up criterion. It did not request an intake form, file-category choices, or repeated known information.</td>
+</tr>
+<tr class="even">
+<td>Coordinator supplied “at least half a degree in either direction”</td>
+<td>Produced all four rows correctly: +0.2 unflagged, +1.0 flagged, -0.5 flagged at the inclusive boundary, and the missing comparison left blank. It recorded the accepted rule in the existing goal/feature artifacts.</td>
+</tr>
+<tr class="odd">
+<td>Clear request to list stations alphabetically</td>
+<td>Sorted the export to A/B/C/D without another interview, preserved the values/flags, and updated the existing output contract.</td>
+</tr>
+</tbody>
+</table>
+<p>A separate deterministic check of the output verified the values, blank cells, row order, persisted threshold/order rules, and unchanged hashes of both source CSVs. The coordinator supplied the synthetic practitioner’s answer; no real scientific threshold was selected for a production analysis.</p>
+<p>One conversational rough edge was observed: the initial question offered an unsupported 0.5-degree example before the practitioner supplied a criterion. It was framed as an option, not an accepted rule, but could anchor a new user’s answer. The workflow now asks for the criterion before suggesting numeric cutoffs and uses established evidence for examples. That wording refinement has not yet received a new independent conversational trial.</p>
+<p>This synthetic check did not test human acceptance of durable documentation before implementation and cannot establish the corrected acceptance criteria. It is one agent interaction with no control condition, repetitions, or novice user population. Platform capability and seeded instructions are not causally separated. Its correct numerical output does not demonstrate that onboarding met the maintainer’s documentation-first intent. No transcript archive or new evaluation framework was added.</p>
+</section>
+<section id="failed-hands-on-pilot-regionalcurve" class="level3">
+<h3 class="anchored" data-anchor-id="failed-hands-on-pilot-regionalcurve">Failed hands-on pilot: RegionalCurve</h3>
+<p>The maintainer’s task was adding a literature regional curve to RegionalCurve, using DOI <code>10.1111/jawr.12282</code>. After finding national/division entries already present, the assistant asked about coverage and the maintainer chose missing province curves. These were useful inputs, not an accepted design specification.</p>
+<p>RegionalCurve did not have the reproducibleai framework. The assistant failed to establish and populate it, present governing requirements for review, and obtain acceptance before editing package data. Instead it chose implementation details and produced 52 equations, conversion code, provenance, documentation, and tests. Technical reproducibility and passing tests do not repair the absent requirements review. Post-hoc technical documentation is not the intended conversational workflow.</p>
+<p>The maintainer explicitly rejected this sequence on 2026-12-04: document first, then let the documentation govern implementation. This is a failed pilot, not a completed or accepted feature addition. That implementation was stopped. The premature RegionalCurve edits were preserved outside the clean working tree; they must not be promoted or used as approved requirements.</p>
+<p>Corrected local/seeded workflows, agent routes, development guidance, and public documentation require the documentation-first sequence. The subsequent <a href="#maintainer-led-regionalcurve-documentation-pilot">maintainer-led pilot</a> established the framework and reviewed specification before implementation; its evidence and limitations are maintained below. Recovery state and the preserved candidate are in <code>dev/checkpoints/current/onboarding-pilot-recovery.md</code>.</p>
+</section>
+<section id="failure-analysis-and-corrective-routing" class="level3">
+<h3 class="anchored" data-anchor-id="failure-analysis-and-corrective-routing">Failure analysis and corrective routing</h3>
+<p>The maintainer’s section 1 in <code>brainstorming-handoff.md</code> already stated the primary intent: authoritative institutional knowledge and requirements that enable reliable autonomous work. It explicitly made the specification base a prerequisite to reliable execution and delegated execution skills to agent platforms. The later clarification made document review before implementation explicit. Lack of user intent was not the cause of this failure.</p>
+<p>Inspection of committed guidance at <code>710902c</code> and the failed interaction found:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Failure layer</th>
+<th>Evidence and consequence</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Incomplete promotion of strategic intent</td>
+<td>The goals purpose named durable context, governance, and quantitative evaluation, but did not preserve the full problem statement and design boundaries. Detailed intent remained in section 1 of a checkpoint behind extensive progress notes; some was reconciled in a feature marked paused.</td>
+<td>Maintain the full core requirements in <code>dev/goals/project-purpose.md</code>, separate stable purpose from increment priority, and clarify that pausing evidence expansion does not pause requirements development. Preserve the handoff as provenance.</td>
+</tr>
+<tr class="even">
+<td>Optional recovery of purpose</td>
+<td><code>AGENTS.md</code> routed goals only for goals/scope questions and primarily routed this pilot to an onboarding workflow. It did not require recovering the governing purpose before choosing feature procedures.</td>
+<td>Add a short mandatory purpose/requirements read in the local entry point. Seed a generic goals-first route and an explicit instruction to populate the target’s goal artifacts before implementation.</td>
+</tr>
+<tr class="odd">
+<td>Incorrect translation into operating guidance</td>
+<td>The original workflow said not to lead with a request to write requirements, to proceed when the next action was clear, and to maintain context while doing work. ADR-0013 and feature acceptance repeated that direction.</td>
+<td>Require framework establishment, conversational elicitation, durable drafts, and human acceptance before implementation; reconcile development, consultation, governance, public documentation, and template routes.</td>
+</tr>
+<tr class="even">
+<td>Substitution of example task for pilot objective</td>
+<td>The assistant treated study/province selection and receipt of a source as readiness to add curves. It did not first establish RegionalCurve’s missing framework or present its design choices.</td>
+<td>Explicitly route pilots even when their domain task is clear. Separate the authorized documentation deliverable from the example task and distinguish legacy behavior/evidence from accepted intent.</td>
+</tr>
+<tr class="odd">
+<td>Verification of the wrong success condition</td>
+<td>Synthetic output checks, structural scaffold tests, and package arithmetic tests passed. None tested whether human-reviewed governing documentation preceded implementation. The assistant initially reported them as pilot progress.</td>
+<td>State the actual behavioral acceptance criterion and retain this case as failed. Passing structure or arithmetic cannot establish requirements completeness, design authority, or successful onboarding.</td>
+</tr>
+</tbody>
+</table>
+<p>This is both a requirements/routing defect and an agent judgment failure: the assistant authored and followed the weakened procedure instead of reconciling it with strategic intent. It is not evidence that the original problem statement was unclear, or that the structural validator malfunctioned. Context availability is not equivalent to selecting and applying the right authority.</p>
+<p>The earlier FGDB/migration pilot exercised bounded recovery, consultation, and safety questions. It did not validate this newly authored onboarding procedure or transfer its evidence to an unscaffolded target. No causal attribution to a model change, context compaction, or platform behavior is established.</p>
+<p>The corrected route is <code>AGENTS.md</code> -&gt; governing project goals -&gt; owning feature and accepted requirements -&gt; conversational/development workflow. A static walkthrough covered a requirements pilot, an unscaffolded legacy target, a narrower workflow that conflicts with the purpose, and routine work under already accepted requirements; referenced route targets exist and local/seeded onboarding workflows match. The 70 scaffold expectations pass after these corrections. These checks are not a new independent behavioral trial. The next behavioral pilot must demonstrate documents and human review before implementation; no live evaluation or new execution engine is authorized by this correction. Better routing reduces the demonstrated failure path but does not guarantee future agent compliance.</p>
+</section>
+<section id="maintainer-led-regionalcurve-documentation-pilot" class="level3">
+<h3 class="anchored" data-anchor-id="maintainer-led-regionalcurve-documentation-pilot">Maintainer-led RegionalCurve documentation pilot</h3>
+<section id="evidence-and-outcome" class="level4">
+<h4 class="anchored" data-anchor-id="evidence-and-outcome">Evidence and outcome</h4>
+<p>Reviewed RegionalCurve commit <code>7466915</code> against the original package baseline <code>8aa469467e95b0c640723bed1d50ff0c98f4da94</code>. The intervening commits install the scaffold and develop requirements. All 34 changed/new files are instructions or documentation under <code>AGENTS.md</code> and <code>dev/</code>; package code, coefficients, data, public help, DESCRIPTION, and NAMESPACE remain unchanged. RegionalCurve’s working tree was clean during review. Structural validation passes with seven expected <code>repository_owned_change</code> warnings, not requirements-approval findings.</p>
+<p>The maintainer, the original package developer, reports being pleased with how the new chat walked through the process and considers the total time reasonable. Follow-up feedback locates the tedium only in the first few turns: the agent asked two questions per round while initial context was thin, then stopped prompting after a couple of rounds. This supports the intended transition from elicitation into useful documentation work, not a diagnosis of a prolonged questionnaire. No measured duration, exact question count, or token cost is available. The complete chat transcript was not inspected in this review.</p>
+<p>The resulting artifacts recover the package’s actual role: convenient faithful compilation of published relationships supporting fluvgeo, rather than novel model development. They preserve study identity, domain definitions and algebra, source/uncertainty limits, professional suitability judgment, missing metadata, compatibility obligations, and future spatial/extrapolation policies. They explicitly distinguish observed behavior, accepted target requirements, pending comparison-plot proposals, implementation authority, and verified conformance. Source-backed acceptance examples and a concrete curation workflow make the specification actionable without silently implementing it.</p>
+<p>This is a successful practical observation of the intended documentation-first outcome, with positive expert-user feedback. It is one maintainer and one task, not a controlled comparison, novice-usability result, timed benchmark, or proof that every conversational decision or scientific claim was correct. Artifact and Git evidence support the outcome; they do not reconstruct every approval interaction or substitute for a later implementation trial.</p>
+</section>
+<section id="weaknesses-found-in-the-pre-consolidation-review" class="level4">
+<h4 class="anchored" data-anchor-id="weaknesses-found-in-the-pre-consolidation-review">Weaknesses found in the pre-consolidation review</h4>
+<ul>
+<li><strong>Resolved decisions remain described as open.</strong> In curve-compilation.md, the early input-policy paragraph says invalid/empty inputs still need an accepted contract, while its later accepted input table defines them. In region-geometry.md, a paragraph still says exact fields remain open although the linked accepted polygon contract defines them. The intended resolution is recoverable, but an agent must reconcile stale text and may ask again.</li>
+<li><strong>Some acceptance language is cumulative.</strong> Goals and feature headers describe successive approvals and newer drafts. That preserves caution, but a concise current status and authoritative link would recover more reliably than an approval chronology repeated across owners.</li>
+<li><strong>Acceptance examples still need scoped fixtures.</strong> The spec correctly leaves source-backed cases, tolerances, and production verification outstanding. Broad policy acceptance is not readiness to implement every feature at once. The comparison-plot requirements are explicitly still a draft.</li>
+<li><strong>Known source/data drift needs project-local visibility.</strong> The existing Bieger national/division metric-coefficient versus imperial RHG contract concern is not in the new RegionalCurve documents. This is a legacy issue, not caused by the pilot; it should join the owning observed-gaps section before relevant implementation. The review rechecked the CSV coefficients, RHG help, and the <a href="https://swat.tamu.edu/media/114657/bieger_etal_2015.pdf">primary paper</a> (Equation 1 and Tables 2–4). This is a bounded finding, not a complete source audit.</li>
+</ul>
+</section>
+<section id="disposition-of-the-pilot-improvements" class="level4">
+<h4 class="anchored" data-anchor-id="disposition-of-the-pilot-improvements">Disposition of the pilot improvements</h4>
+<ol type="1">
+<li>Add a consolidation step after substantive decisions and at the end of an elicitation increment: update the original requirement, retire resolved open questions, and reconcile linked summaries. Do not merely append later acceptance paragraphs. Maintain one owner per decision, with concise links.</li>
+<li>Preserve the elicitation stopping behavior observed by the maintainer. The reported friction was brief initial context-building, not repeated questions throughout the task. A light refinement is to make one or two questions a ceiling rather than a quota, accept a fuller opening explanation, and reuse the resulting context. This pilot does not justify redesigning the interview, adding mandatory mode choices, or optimizing away necessary expert input.</li>
+<li>End with a bounded readiness readback: what is accepted, what is draft, what specific source/verification evidence the next increment needs, and whether implementation is authorized. Keep it in existing owning artifacts rather than creating another requirements registry or a universal readiness score.</li>
+<li>Use the two-audience protocol to track expert experience separately from artifact/agent outcomes. This pilot contributes one positive human report and a documentation-only artifact outcome, with concrete consolidation defects. It supplies no measured efficiency improvement or population score.</li>
+</ol>
+<p>The maintainer authorized recommendation 1 and RegionalCurve consolidation. The shared consistency procedure is now connected to local and seeded agent instructions, decision/elicitation/development workflows, and artifact lifecycle. RegionalCurve’s current summaries and stale open-question passages were consolidated, with the Bieger unit concern recorded in the owning compilation document. Its unapproved plotting draft, genuine evidence gaps, coefficients, and package implementation remain unchanged. The readiness closeout now makes recommendations 2 and 3 explicit in local and seeded conversational guidance: questions are a ceiling, and the increment ends with a bounded readiness readback. Recommendation 4 is handled through separate human/agent observations in useful project work; the synthetic trial is deferred. No automatic semantic validator or new onboarding API is required.</p>
+</section>
+</section>
+</section>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" class="pagination-link" aria-label="Agentic-routing evaluation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Agentic-routing evaluation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="pagination-link" aria-label="Requirements and domain context">
+        <span class="nav-page-text"><span class="chapter-title">Requirements and domain context</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Local specification draft · source documents govern · not published</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

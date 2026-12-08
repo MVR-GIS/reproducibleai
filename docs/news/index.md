@@ -2,6 +2,16 @@
 
 ## reproducibleai (development version)
 
+- Added opt-in
+  [`use_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/use_spec_book.md),
+  [`build_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/build_spec_book.md),
+  and
+  [`check_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/check_spec_book.md)
+  for project-owned specification books. Builds stage and verify
+  detailed source snapshots, replace only managed output, retain local
+  reference evidence, and report freshness separately from semantic
+  conformance.
+
 - Added
   [`instruction_test_criteria()`](https://mvr-gis.github.io/reproducibleai/reference/instruction_test_criteria.md)
   and offline

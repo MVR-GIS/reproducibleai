@@ -4,9 +4,12 @@ template:
 
 navbar:
   structure:
-    left: [intro, reference, articles, news]
+    left: [intro, reference, articles, news, spec]
     right: [search, github]
   components:
+    spec:
+      text: Specification book
+      href: spec/index.html
     intro:
       text: Documentation first
       href: articles/agentic-context.html
@@ -17,6 +20,8 @@ navbar:
         href: articles/agentic-context.html
       - text: "Why documentation drives scientific development"
         href: articles/rep-research-ai.html
+      - text: "Build and maintain a specification book"
+        href: articles/specification-book.html
       - text: "Optional evaluation: review the benchmark"
         href: articles/review-agentic-routing-benchmarks.html
       - text: "Optional evaluation: run the evaluation"
@@ -31,6 +36,7 @@ articles:
   contents:
   - agentic-context
   - rep-research-ai
+  - specification-book
 - title: Optional routing evaluation
   contents:
   - review-agentic-routing-benchmarks

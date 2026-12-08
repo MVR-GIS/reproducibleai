@@ -74,14 +74,27 @@ of the proposed implementation architecture.
    rather than promised outcomes. Article rendering and local link checks pass;
    no human/agent effectiveness trial is claimed. The completed request checkpoint
    is retired; Git retains the original request and its review history.
-2. **Specification book requirements/design (current review).** The
-   [owning draft](../features/specification-book.md) reconciles the request with
+2. **Specification book tooling and initial adoption (implemented; project feedback next).** The accepted
+   [owning specification](../features/specification-book.md) reconciles the request with
    existing profiles, source ownership, rendering/link constraints, and pkgdown.
-   The maintainer selected inclusion of drafts with clear status labels. Proposed
-   next scope is a temporary local preview using actual package owners, then full
-   inventory and site integration; reusable helpers/scaffolding and CI follow only
-   if justified. No book implementation or tests have started. Review the proposed
-   requirements and design before implementation.
+   The maintainer selected inclusion of drafts with clear status labels and
+   accepted the detailed first draft. Setup/build/check tooling now supports
+   project-owned configuration, managed local output, freshness and integrity,
+   bundled local source evidence, and independent books. Sibling relationships
+   are unbundled/unassessed reference records; no other checkout or book is a
+   build/check dependency. Initial local adoption covers RegionalCurve and
+   `fgstudio` as the pressing active native-project evaluation, preserving its
+   existing work. The feature owner records the software/adoption evidence.
+   `fluvgeo` stays deferred for the separate legacy requirements
+   population test. Evaluate real-project use before further presentation or
+   condensation work; remote publishing and CI are not automatically enabled.
+
+3. **Version-aware repository upgrades (follow-up design).** Package versions,
+   scaffold standards, and repository-owned guidance are distinct. Book adoption
+   does not upgrade AGENTS/workflows. The current migration planner covers legacy
+   layouts, not a three-way old-seed/local-owner/new-seed update. Inventory and
+   reviewed reconciliation across the workspace remain separate next work;
+   preserve customization and expose conflicts rather than overwrite instructions.
 
 ## Readiness for ordinary project use
 

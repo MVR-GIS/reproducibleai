@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Local AI Architecture – Let the spec govern the work</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" rel="next">
+<link href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-935c6021a20cabd97eab0a19f480e49c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-experiments.html">Reference: historical architecture</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html"><span class="chapter-title">Local AI Architecture</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Let the spec govern the work</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A specification for expert review</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./review.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reviewing intent, contracts, and evidence</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The artifact framework</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Intent and requirements</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Intent and requirements">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">goals artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-purpose-md-3bf502bb0895.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project purpose and governing requirements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">features artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-agentic-context-standard-md-45f5d3144523.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Architecture and contracts</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Architecture and contracts">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">architecture artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard 0.1 design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Installed scaffold manifest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">schemas artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint schema</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-context-evidence-md-a619631ea588.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Context evidence conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-project-schemas-md-5051450040e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context schemas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Decisions and rationale</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Decisions and rationale">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">decisions artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0001: Adopt development-governance as a first-class <code>reproducibleai</code> capability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0002: Adopt parameterized help for <code>golem</code>-based Shiny apps as a <code>reproducibleai</code> capability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0003: Adopt handler-based installation for static instruction modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0004: Hybrid AI methodology and MCP-aware integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Architecture Decision Record (ADR) 001: Local Agentic R/Python Development and RAG Stack</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0006: Replace session instruction modules with durable agentic context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0007: Evaluate agentic routing with isolated repeated Codex runs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0008: Derive competency criteria independently from routing instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0009: Adopt human-agent decision governance for manual dogfooding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0010: Stabilize lean human-agent collaboration after FGDB pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0011: Pilot requirements, source traceability, and modular domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0012: Add opt-in offline evidence-link diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0013: Prioritize conversational onboarding for adoption</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Governance and governed work</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Governance and governed work">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agent instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-agent collaboration and decision governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-build-specification-book-md-53820801e778.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Build and maintain a project specification book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review maintained context evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consult, investigate, decide, implement, and verify</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Verification and review evidence</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Verification and review evidence">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regional-curve source traceability pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic routing health</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-context-evidence-csv-aa3562430629.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Claim-to-source evidence records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Package-wide documentation-first review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context migration 0.1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Reference: historical architecture</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Reference: historical architecture">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Local AI Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Local-first architecture experiment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Reference: unfinished work and handoffs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Reference: unfinished work and handoffs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">archive artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">current artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Agentic-routing evaluation paused after baseline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Brainstorming Context Handoff: Extending <code>reproducibleai</code></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Context evidence and reference integration paused</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recover the documentation-first onboarding pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">telemetry_handoff</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Reference: templates and development tools</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Reference: templates and development tools">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">scripts artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-development-r-951c6ed979fd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: development.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: package-bootstrap.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-working-readme-md-193da91d0db3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">working artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Artifact finder and coverage</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#local-ai-architecture" id="toc-local-ai-architecture" class="nav-link active" data-scroll-target="#local-ai-architecture">Local AI Architecture</a>
+  <ul class="collapse">
+  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
+  <li><a href="#quick-orientation" id="toc-quick-orientation" class="nav-link" data-scroll-target="#quick-orientation">Quick orientation</a></li>
+  <li><a href="#relationship-to-governance-artifacts" id="toc-relationship-to-governance-artifacts" class="nav-link" data-scroll-target="#relationship-to-governance-artifacts">Relationship to governance artifacts</a></li>
+  <li><a href="#problem-statement" id="toc-problem-statement" class="nav-link" data-scroll-target="#problem-statement">Problem statement</a></li>
+  <li><a href="#architecture-position" id="toc-architecture-position" class="nav-link" data-scroll-target="#architecture-position">Architecture position</a></li>
+  <li><a href="#why-this-direction" id="toc-why-this-direction" class="nav-link" data-scroll-target="#why-this-direction">Why this direction</a></li>
+  <li><a href="#proposed-architecture-layers" id="toc-proposed-architecture-layers" class="nav-link" data-scroll-target="#proposed-architecture-layers">Proposed architecture layers</a></li>
+  <li><a href="#mcp-aware-package-architecture" id="toc-mcp-aware-package-architecture" class="nav-link" data-scroll-target="#mcp-aware-package-architecture">MCP-aware package architecture</a></li>
+  <li><a href="#first-implementation-slice" id="toc-first-implementation-slice" class="nav-link" data-scroll-target="#first-implementation-slice">First implementation slice</a></li>
+  <li><a href="#remaining-implementation-questions" id="toc-remaining-implementation-questions" class="nav-link" data-scroll-target="#remaining-implementation-questions">Remaining implementation questions</a></li>
+  <li><a href="#risks-and-constraints" id="toc-risks-and-constraints" class="nav-link" data-scroll-target="#risks-and-constraints">Risks and constraints</a></li>
+  <li><a href="#current-status-and-promotion-path" id="toc-current-status-and-promotion-path" class="nav-link" data-scroll-target="#current-status-and-promotion-path">Current status and promotion path</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-experiments.html">Reference: historical architecture</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html"><span class="chapter-title">Local AI Architecture</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Local AI Architecture</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Role / authority:</strong> Historical/experimental context; not standing authority</p>
+<p>This document is read within the reference: historical architecture part. The source below is reproduced in full; its explicit status and authority remain decisive.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Source snapshot and provenance
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="sources/dev/architecture/local-ai-architecture.md">dev/architecture/local-ai-architecture.md</a></p>
+<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: no. SHA-256: 29e2795d10d79171c2ee36471f09567312bdaa1711b1473403da66a54d046252. Rendering does not change acceptance or verify implementation.</p>
+</div>
+</div>
+</div>
+<section id="local-ai-architecture" class="level2 spec-source">
+<h2 class="anchored" data-anchor-id="local-ai-architecture">Local AI Architecture</h2>
+<p>Last updated: 2026-06-15</p>
+<p>Status: historical design-stage exploration. References to instruction modules and transcript-based workflows predate ADR-0006 and are not current package architecture. Current agentic-context architecture is defined in <code>design.md</code>, under <code>../goals/project-purpose.md</code>. References below to former <code>dev/10_design.md</code>, <code>dev/05_plan.md</code>, and instruction modules are historical, not current routes.</p>
+<section id="purpose" class="level3">
+<h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
+<p>This document records the working architecture proposal for how <code>reproducibleai</code> should support governed AI-assisted development workflows across frontier-model and local-model environments.</p>
+<p>It is the primary design-stage architecture document for Milestone G work on local and hybrid AI methodology.</p>
+<p>This document is not the stable statement of current implemented package architecture. That role remains with <code>dev/10_design.md</code>.</p>
+<p>Instead, this document captures the proposed direction, rationale, architecture layers, MCP-aware integration concepts, and implementation questions that may later be promoted into: - <code>dev/10_design.md</code> - <code>dev/decisions/</code> - <code>dev/instructions/</code> - package helpers and handlers in <code>R/</code></p>
+</section>
+<section id="quick-orientation" class="level3">
+<h3 class="anchored" data-anchor-id="quick-orientation">Quick orientation</h3>
+<p>The current working direction is:</p>
+<ul>
+<li><code>reproducibleai</code> should support both frontier-model and local-model workflows</li>
+<li>the package should standardize a hybrid methodology rather than assume one universal runtime</li>
+<li>local workflows should be treated as governed workbenches rather than one-model replacements for hosted assistants</li>
+<li>canonical human-readable instructions should remain the semantic source of truth</li>
+<li>client-facing runtime artifacts should be derived from canonical instruction sources</li>
+<li>MCP should be treated as a preferred integration direction for governed resources, tools, and prompts</li>
+</ul>
+<p>The current design work does not yet settle:</p>
+<ul>
+<li>exact rule derivation mechanics</li>
+<li>exact client adapter structure</li>
+<li>exact MCP deployment mechanics</li>
+<li>exact competency-question harness structure</li>
+</ul>
+<p>For implementation work, the immediate priorities are:</p>
+<ul>
+<li>governed resource classification</li>
+<li>Continue runtime rule deployment</li>
+<li>first MCP-oriented capability design</li>
+<li>first competency-question evaluation path</li>
+</ul>
+</section>
+<section id="relationship-to-governance-artifacts" class="level3">
+<h3 class="anchored" data-anchor-id="relationship-to-governance-artifacts">Relationship to governance artifacts</h3>
+<section id="dev10_design.md" class="level4">
+<h4 class="anchored" data-anchor-id="dev10_design.md"><code>dev/10_design.md</code></h4>
+<p>Use <code>dev/10_design.md</code> for the stable current-state architecture of the implemented package.</p>
+<p>Use this document for the active architecture extension that is still being refined and validated.</p>
+</section>
+<section id="dev05_plan.md" class="level4">
+<h4 class="anchored" data-anchor-id="dev05_plan.md"><code>dev/05_plan.md</code></h4>
+<p>Use <code>dev/05_plan.md</code> for concrete follow-up work created by this architecture proposal, especially Milestone G.</p>
+</section>
+<section id="devdecisions" class="level4">
+<h4 class="anchored" data-anchor-id="devdecisions"><code>dev/decisions/</code></h4>
+<p>Use <code>dev/decisions/</code> for durable accepted choices about package scope, boundaries, and architecture direction.</p>
+<p>ADR-0004 records the current proposed decision direction for this work: - <code>dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md</code></p>
+</section>
+<section id="devinstructions" class="level4">
+<h4 class="anchored" data-anchor-id="devinstructions"><code>dev/instructions/</code></h4>
+<p>Use <code>dev/instructions/</code> for reusable instruction modules after this architecture has clarified how canonical source instructions, local runtime rules, and MCP-aware capabilities should relate to one another.</p>
+</section>
+</section>
+<section id="problem-statement" class="level3">
+<h3 class="anchored" data-anchor-id="problem-statement">Problem statement</h3>
+<p><code>reproducibleai</code> was initially developed around governed, instruction-first workflows that performed well with hosted frontier-model platforms such as GitHub Copilot.</p>
+<p>Subsequent experimentation with local tooling showed that the design problem is not merely how to run a local model.</p>
+<p>The real design problem is how to help teams build a governed hybrid AI workbench that: - supports both frontier and local workflows - preserves repository-specific instructions and governed development artifacts - improves local context awareness in a multi-repository R package ecosystem - supports reusable workflow patterns across different clients and runtimes - remains reviewable, reproducible, and governable</p>
+</section>
+<section id="architecture-position" class="level3">
+<h3 class="anchored" data-anchor-id="architecture-position">Architecture position</h3>
+<section id="hybrid-methodology" class="level4">
+<h4 class="anchored" data-anchor-id="hybrid-methodology">Hybrid methodology</h4>
+<p><code>reproducibleai</code> should explicitly support both frontier-model and local-model workflows as first-class methodology targets.</p>
+<p>The package should not define success as replacing hosted assistants with one local model.</p>
+<p>Instead, it should define success as helping teams build governed hybrid workflows in which: - frontier systems are used where they are the best fit - local systems are used where they are the best fit - repository-specific instructions and governed artifacts remain central - evaluation is explicit rather than anecdotal - workflow choices are reviewable and reproducible</p>
+</section>
+<section id="local-workflows-as-governed-workbenches" class="level4">
+<h4 class="anchored" data-anchor-id="local-workflows-as-governed-workbenches">Local workflows as governed workbenches</h4>
+<p>The package should treat local workflows as governed workbenches rather than as one-model replacements for hosted assistants.</p>
+<p>This means the architecture should explicitly account for: - model roles - context selection - runtime rule design - workflow modes - evaluation - integration</p>
+<p>Hosted frontier platforms should be understood as integrated systems whose quality depends not only on model quality, but also on: - retrieval and ranking - tool access - context management - workflow shaping - editor integration - hidden platform behavior</p>
+<p>For that reason, one-model parity is the wrong design target for local workflow architecture.</p>
+</section>
+<section id="non-goals" class="level4">
+<h4 class="anchored" data-anchor-id="non-goals">Non-goals</h4>
+<p><code>reproducibleai</code> should not attempt to become: - a general-purpose AI runtime - a code editor or IDE client - a generic model serving framework - a generic retrieval platform - a generic agent runtime - a generic MCP platform</p>
+<p>Instead, it should focus on: - governed instruction architecture - hybrid workflow methodology - client-facing runtime rule derivation and deployment - repository-governed AI context conventions - evaluation and competency-question design - integration patterns for external tools and protocols</p>
+</section>
+</section>
+<section id="why-this-direction" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-direction">Why this direction</h3>
+<section id="industry-alignment" class="level4">
+<h4 class="anchored" data-anchor-id="industry-alignment">Industry alignment</h4>
+<p>The current architecture direction is aligned with emerging industry practice in several important ways.</p>
+<p>Modern AI development workflows increasingly behave as multi-layer systems rather than as single-model experiences. Workflow quality depends not only on model quality, but also on retrieval, tool access, context selection, workflow shaping, evaluation, and client integration.</p>
+<p>Workspace-local runtime rules are now a standard pattern in at least some major AI coding clients. This supports separating canonical human-readable instruction sources from client-facing runtime rule artifacts.</p>
+<p>Explicit integration standards such as MCP provide a better solution to structured context and tool access than trying to encode all project knowledge directly into prompt text alone.</p>
+<p>Evaluation is also becoming a first-class concern. Teams increasingly need repeatable workflow checks rather than relying only on anecdotal impressions of whether one AI setup “feels better” than another.</p>
+<p>These signals support the current direction of <code>reproducibleai</code> as a methodology, governance, derivation, deployment, and evaluation layer rather than as a new AI runtime.</p>
+</section>
+<section id="shortcomings-matrix" class="level4">
+<h4 class="anchored" data-anchor-id="shortcomings-matrix">Shortcomings matrix</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Frontier workflow strength or shortcoming</th>
+<th>Why it matters</th>
+<th>Can a local or hybrid system address it?</th>
+<th>Required response from <code>reproducibleai</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frontier systems often feel like one assistant that can handle many tasks</td>
+<td>This creates the false expectation that one local model should perform equally well across planning, explanation, editing, and repository analysis</td>
+<td>Only partially</td>
+<td>Explicitly teach that AI workflows are multi-layer systems, not single-model substitutes</td>
+</tr>
+<tr class="even">
+<td>Frontier systems often provide stronger default reasoning and better ambiguity handling</td>
+<td>Teams may misdiagnose local-system weaknesses as “bad prompting” when the issue is actually capability mismatch or poor system design</td>
+<td>Only partially</td>
+<td>Define realistic success criteria for local workflows and separate architecture quality from raw model quality</td>
+</tr>
+<tr class="odd">
+<td>Hosted tools can be weak at durable repository-specific workflow compliance</td>
+<td>Important team instructions and governed repo artifacts may not be followed consistently</td>
+<td>Yes</td>
+<td>Standardize repository-governed instruction systems and workspace runtime rules</td>
+</tr>
+<tr class="even">
+<td>Hosted tools may be less transparent about why behavior changed</td>
+<td>This weakens reproducibility, auditability, and reviewer confidence</td>
+<td>Yes</td>
+<td>Favor explicit architecture layers, explicit rules, and explicit evaluation</td>
+</tr>
+<tr class="odd">
+<td>Cloud dependence can conflict with governance, security, or infrastructure constraints</td>
+<td>Teams may need local/private workflows even when hosted tools are stronger in general reasoning</td>
+<td>Yes</td>
+<td>Support local and hybrid workflows as first-class package targets</td>
+</tr>
+<tr class="even">
+<td>Hosted workflows may not exploit local repository design artifacts as effectively as a tuned local system could</td>
+<td>Teams want better use of local files, rules, schemas, plans, and design docs</td>
+<td>Yes</td>
+<td>Treat local context awareness as a core design target and evaluation objective</td>
+</tr>
+<tr class="odd">
+<td>Long modular instructions written for frontier systems may overload smaller local models</td>
+<td>Local performance can degrade when instruction mass competes with task context</td>
+<td>Yes</td>
+<td>Introduce rule-tier architecture and local-adapted runtime rule variants</td>
+</tr>
+<tr class="even">
+<td>Large always-on instruction sets can reduce local-model usefulness</td>
+<td>Local systems often need smaller active prompts and more deliberate task scoping</td>
+<td>Yes</td>
+<td>Standardize a small core rule layer plus conditional overlays</td>
+</tr>
+<tr class="odd">
+<td>Broad workspace context can reduce answer quality when irrelevant files dominate the prompt</td>
+<td>Context awareness is useful only when relevant context is selected well</td>
+<td>Yes</td>
+<td>Standardize task-specific context strategies and competency-based evaluation</td>
+</tr>
+<tr class="even">
+<td>Explanation, editing, planning, and refactoring are not the same task</td>
+<td>One interface should not imply one optimal model, rule set, or workflow mode</td>
+<td>Yes</td>
+<td>Define workflow modes and best-bet task routing rather than pretending one workflow fits all cases</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-architecture-conclusions" class="level4">
+<h4 class="anchored" data-anchor-id="key-architecture-conclusions">Key architecture conclusions</h4>
+<p>The current design work supports the following conclusions:</p>
+<ol type="1">
+<li><code>reproducibleai</code> should standardize a hybrid AI methodology rather than assume hosted-only, local-only, or one-model-parity workflows.</li>
+<li>Local workflows should be treated as governed workbenches with explicit design for model roles, context strategy, rule tiers, workflow modes, evaluation, and integration.</li>
+<li>Local context awareness is a major package opportunity and should be treated as a primary optimization target.</li>
+<li>The package should distinguish raw model capability from workflow architecture quality.</li>
+<li>The package should optimize for selective superiority in governance, privacy, reviewability, and repository grounding rather than universal parity with hosted frontier systems.</li>
+</ol>
+</section>
+</section>
+<section id="proposed-architecture-layers" class="level3">
+<h3 class="anchored" data-anchor-id="proposed-architecture-layers">Proposed architecture layers</h3>
+<p><code>reproducibleai</code> should standardize local and hybrid AI methodology across six architecture layers.</p>
+<section id="model-layer" class="level4">
+<h4 class="anchored" data-anchor-id="model-layer">1. Model layer</h4>
+<p>The architecture should distinguish between different model roles rather than assuming one model should do everything.</p>
+<p>The package methodology should assume that tasks such as: - explanation - planning - editing - autocomplete - summarization - repository analysis</p>
+<p>may be better served by different model roles, runtime settings, or clients.</p>
+<p>The package does not need to hard-code one universal model strategy, but it should explicitly teach model-role separation as a best practice.</p>
+</section>
+<section id="context-layer" class="level4">
+<h4 class="anchored" data-anchor-id="context-layer">2. Context layer</h4>
+<p>The architecture should standardize deliberate context selection.</p>
+<p>The package should teach that better context is often more important than more context, especially for local models.</p>
+<p>Recommended context patterns should include: - current file only - selected text plus current file - current file plus one or two directly related files - working file plus governed repository artifact such as: - <code>dev/10_design.md</code> - <code>dev/05_plan.md</code> - <code>dev/40_schemas.md</code> - relevant instruction or rule files</p>
+<p>The package should discourage indiscriminate broad workspace injection as a default workflow.</p>
+</section>
+<section id="first-pass-governed-ai-context-resource-classification" class="level4">
+<h4 class="anchored" data-anchor-id="first-pass-governed-ai-context-resource-classification">First-pass governed AI context resource classification</h4>
+<p>The architecture now needs a stable first-pass classification for repository artifacts that should be treated as governed AI context.</p>
+<p>This classification is intended to support: - context selection guidance for local and hybrid workflows - later runtime-artifact derivation work - future MCP resource exposure - competency-question-based evaluation of whether workflows are using the right repository context</p>
+<p>The first-pass governed resource set is:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Artifact</th>
+<th>Primary role</th>
+<th>Typical use in AI workflows</th>
+<th>Default context posture</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dev/05_plan.md</code></td>
+<td>active planning and next-step control</td>
+<td>identify current priorities, determine smallest useful next step, align work with active milestone scope</td>
+<td>task-conditional but frequently relevant</td>
+</tr>
+<tr class="even">
+<td><code>dev/10_design.md</code></td>
+<td>stable current architecture and package boundaries</td>
+<td>answer questions about implemented architecture, invariants, and current supported package behavior</td>
+<td>high-priority governance context for architecture and implementation tasks</td>
+</tr>
+<tr class="odd">
+<td><code>dev/40_schemas.md</code></td>
+<td>structural contracts and explicit data or object expectations</td>
+<td>validate assumptions about package structures, result objects, file conventions, and other maintained schemas</td>
+<td>high-priority when touching structured package behavior</td>
+</tr>
+<tr class="even">
+<td><code>dev/decisions/</code></td>
+<td>durable decision provenance and scope boundaries</td>
+<td>confirm accepted or proposed architectural direction, non-goals, and rationale before extending package behavior</td>
+<td>task-conditional but high-value for architectural changes</td>
+</tr>
+<tr class="odd">
+<td><code>dev/instructions/</code></td>
+<td>active repository-specific behavioral guidance</td>
+<td>govern chat behavior, development workflow expectations, and module-specific instruction constraints</td>
+<td>high-priority session-governance context</td>
+</tr>
+</tbody>
+</table>
+<p>This classification distinguishes several context roles that should remain conceptually separate:</p>
+<ul>
+<li><strong>behavioral governance context</strong>
+<ul>
+<li>instructions that shape how the AI assistant should behave in the repository</li>
+<li>currently centered on <code>dev/instructions/</code></li>
+</ul></li>
+<li><strong>stable architectural context</strong>
+<ul>
+<li>documents that describe implemented architecture and package boundaries</li>
+<li>currently centered on <code>dev/10_design.md</code></li>
+</ul></li>
+<li><strong>planning context</strong>
+<ul>
+<li>documents that define active priorities and work sequencing</li>
+<li>currently centered on <code>dev/05_plan.md</code></li>
+</ul></li>
+<li><strong>structural contract context</strong>
+<ul>
+<li>documents that define explicit schemas, result shapes, and maintained structural assumptions</li>
+<li>currently centered on <code>dev/40_schemas.md</code></li>
+</ul></li>
+<li><strong>decision provenance context</strong>
+<ul>
+<li>documents that explain why specific architectural directions were chosen or proposed</li>
+<li>currently centered on <code>dev/decisions/</code></li>
+</ul></li>
+</ul>
+<p>This classification also implies a basic selection rule for local and hybrid workflows:</p>
+<ul>
+<li>do not inject all governed artifacts into every task by default</li>
+<li>always prefer the smallest context set that preserves correctness and governance fidelity</li>
+<li>include <code>dev/instructions/</code> when behavioral constraints matter</li>
+<li>include <code>dev/10_design.md</code> when the task touches current implemented architecture</li>
+<li>include <code>dev/05_plan.md</code> when the task requires prioritization or milestone alignment</li>
+<li>include <code>dev/40_schemas.md</code> when the task depends on structural correctness or schema assumptions</li>
+<li>include <code>dev/decisions/</code> when the task depends on rationale, scope boundaries, or proposed architectural direction</li>
+</ul>
+<p>The distinction between governed repository resources and client-facing runtime artifacts should remain explicit.</p>
+<p>Governed repository resources are durable source context assets. Runtime artifacts are derived deployment outputs intended for direct use by AI clients. A repository document such as <code>dev/10_design.md</code> is not itself a runtime rule, even if it later informs one.</p>
+</section>
+<section id="rule-layer" class="level4">
+<h4 class="anchored" data-anchor-id="rule-layer">3. Rule layer</h4>
+<p>The architecture should standardize rule tiers.</p>
+<p>The package should distinguish between: - <strong>core rules</strong> - short, always-on, cross-cutting constraints - <strong>task overlays</strong> - domain- or workflow-specific runtime rules used only when relevant - <strong>source instructions</strong> - canonical human-readable reviewed instructions that serve as the source of truth - <strong>local-adapted runtime rules</strong> - compressed or operationalized variants derived from canonical source instructions for use in local client rule systems</p>
+<p>This distinction should become a formal part of package methodology rather than an ad hoc practice.</p>
+<section id="first-formal-rule-tier-taxonomy" class="level5">
+<h5 class="anchored" data-anchor-id="first-formal-rule-tier-taxonomy">First formal rule-tier taxonomy</h5>
+<p>The package should treat the rule layer as a small governed taxonomy rather than a single undifferentiated body of instructions.</p>
+<p>The first formal rule tiers are:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Primary purpose</th>
+<th>Typical content</th>
+<th>What should not go here</th>
+<th>Main audience</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>canonical instruction sources</td>
+<td>reviewed semantic source of truth for repository workflow expectations</td>
+<td>human-readable instruction modules, durable workflow guidance, reviewed behavioral expectations</td>
+<td>client-specific formatting, highly compressed runtime phrasing, hidden client assumptions</td>
+<td>humans first, with downstream derivation use</td>
+</tr>
+<tr class="even">
+<td>core runtime rules</td>
+<td>short always-on operational constraints for a runtime environment</td>
+<td>concise cross-cutting rules, stable safety constraints, universal repo workflow reminders</td>
+<td>long explanations, task-specific procedures, broad architecture summaries</td>
+<td>AI client/runtime</td>
+</tr>
+<tr class="odd">
+<td>task overlays</td>
+<td>activate only the rules needed for a specific task or workflow mode</td>
+<td>editing-specific guidance, review-specific guidance, architecture-analysis guidance, domain overlays</td>
+<td>always-on base constraints, unrelated domain instructions, large passive context dumps</td>
+<td>AI client/runtime for a specific task</td>
+</tr>
+<tr class="even">
+<td>local-adapted runtime artifacts</td>
+<td>deployment-ready runtime-facing outputs derived from governed sources</td>
+<td>workspace rule files, client-specific rule bundles, operationalized local rule text</td>
+<td>unreviewed semantic source material, unrelated repository documents, opaque transformations without traceability</td>
+<td>specific target client/runtime</td>
+</tr>
+</tbody>
+</table>
+<p>This taxonomy implies several package expectations:</p>
+<ul>
+<li>canonical instruction sources remain the semantic source of truth</li>
+<li>core runtime rules should stay short enough to be practical in always-on local contexts</li>
+<li>task overlays should be selectively activated rather than permanently attached to every workflow</li>
+<li>local-adapted runtime artifacts may compress or operationalize source material, but should not silently change its intent</li>
+<li>client-specific runtime artifacts should be derived from governed sources rather than authored as disconnected parallel instruction systems</li>
+</ul>
+<p>The boundaries between tiers should remain explicit.</p>
+<p>In particular:</p>
+<ul>
+<li>a canonical instruction source is not the same thing as a runtime artifact</li>
+<li>a task overlay is not the same thing as a governed repository resource</li>
+<li>a runtime artifact may incorporate rule content derived from canonical sources, but it should not replace those sources as the reviewed human-readable reference</li>
+<li>repository context artifacts such as plan, design, schema, and decision files may inform overlays or runtime artifacts without themselves becoming rules</li>
+</ul>
+<p>The first traceability expectation for this taxonomy is minimal but important:</p>
+<ul>
+<li>for any local-adapted runtime artifact, the package methodology should preserve a visible link back to the canonical instruction source or sources that informed it</li>
+<li>where task overlays are derived or standardized, their relationship to the relevant source instructions should also remain reviewable</li>
+<li>exact derivation mechanics remain an implementation-stage question and should not be prematurely fixed here</li>
+</ul>
+</section>
+</section>
+<section id="workflow-layer" class="level4">
+<h4 class="anchored" data-anchor-id="workflow-layer">4. Workflow layer</h4>
+<p>The architecture should standardize workflow modes instead of assuming one generic chat protocol is sufficient.</p>
+<p>Candidate workflow modes should include: - explain current file - compare options before editing - review before drafting - draft replacement text - analyze repository design - prepare governed documentation updates - evaluate task fit for hosted vs local execution</p>
+<p>The package should help teams define and reuse these modes consistently.</p>
+</section>
+<section id="evaluation-layer" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-layer">5. Evaluation layer</h4>
+<p>The architecture should make evaluation a first-class concern.</p>
+<p>AI workflow quality should be evaluated with repeatable competency questions rather than anecdotal impressions alone.</p>
+<p>Evaluation should focus on questions such as: - does the workflow use the intended repository context correctly? - does it follow the applicable rules reliably? - does it produce useful and reviewable outputs? - does it choose an appropriate workflow mode for the task? - where does local outperform hosted, and where does it not?</p>
+<p>This evaluation model should become part of the package’s methodology and testing approach.</p>
+</section>
+<section id="integration-layer" class="level4">
+<h4 class="anchored" data-anchor-id="integration-layer">6. Integration layer</h4>
+<p>The architecture should explicitly define how governed repository capabilities are exposed to AI clients and external workflow components.</p>
+<p>This layer should include: - client-specific runtime rule deployment - MCP-aware exposure of resources, tools, and prompts - integration boundaries between package-governed artifacts and external AI systems - trust and deployment assumptions for local and hybrid integrations</p>
+<p>The integration layer is where <code>reproducibleai</code> should connect its governed internal artifacts to external AI tooling without becoming a generic AI platform itself.</p>
+<section id="first-continue-deployment-boundary" class="level5">
+<h5 class="anchored" data-anchor-id="first-continue-deployment-boundary">First Continue deployment boundary</h5>
+<p>Continue should be treated as the first client integration target for local runtime-rule deployment, but Continue-specific deployment details should remain bounded within the integration layer.</p>
+<p>The first deployment boundary should distinguish three separate concerns:</p>
+<ol type="1">
+<li><strong>canonical instruction sources</strong>
+<ul>
+<li>reviewed human-readable source materials maintained by the repository</li>
+<li>these remain the semantic source of truth</li>
+<li>they should continue to live in package-governed source locations rather than being replaced by client-facing rule files</li>
+</ul></li>
+<li><strong>repository-tracked derived Continue runtime artifacts</strong>
+<ul>
+<li>workspace-level artifacts derived from canonical instruction sources for Continue use</li>
+<li>these may include compressed always-on rules, task overlays, or other runtime-facing artifacts appropriate for repository-local activation</li>
+<li>these artifacts should remain reviewable, traceable, and clearly marked as derived outputs rather than primary source materials</li>
+</ul></li>
+<li><strong>user-local Continue or client configuration</strong>
+<ul>
+<li>personal model-provider settings</li>
+<li>local machine or account-specific runtime preferences</li>
+<li>private credentials, provider endpoints, and other environment-specific details</li>
+<li>these should not be treated as package-governed repository artifacts</li>
+</ul></li>
+</ol>
+<p>This boundary implies several package expectations:</p>
+<ul>
+<li>the repository should own reviewed source instructions and any repo-governed derived runtime artifacts intended for shared team use</li>
+<li>the individual user should own personal Continue configuration, personal model/provider choices unless the team explicitly standardizes some portion of them, and local secrets or environment settings</li>
+<li><code>reproducibleai</code> should help standardize shared repository-governed runtime artifacts without trying to own the entire local client environment</li>
+<li>Continue-specific integration should be implemented through bounded adapters or deployment helpers rather than by spreading client-specific assumptions across the package core</li>
+</ul>
+<p>The first deployment boundary also implies a default repository posture:</p>
+<ul>
+<li>canonical instruction sources should be versioned and reviewed as durable repository artifacts</li>
+<li>shared derived Continue runtime artifacts may be versioned in the repository when they are part of the governed team workflow</li>
+<li>user-local configuration should remain outside the package’s repository-governed source-of-truth model unless a team explicitly adopts a separate managed convention for it</li>
+</ul>
+<p>This boundary should remain compatible with later support for other clients.</p>
+<p>Continue is the first deployment target, not the only conceptual target. The package should define deployment responsibilities in a client-aware but client-bounded way so that future adapters do not require redesigning the core methodology.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="mcp-aware-package-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="mcp-aware-package-architecture">MCP-aware package architecture</h3>
+<section id="role-of-mcp" class="level4">
+<h4 class="anchored" data-anchor-id="role-of-mcp">Role of MCP</h4>
+<p>MCP should be treated as a preferred integration standard in the package architecture.</p>
+<p>In this architecture, MCP is not the model, and it is not the client.</p>
+<p>It is the integration boundary through which AI clients can access governed capabilities.</p>
+<p>For <code>reproducibleai</code>, the most relevant MCP roles are: - <strong>resources</strong> - governed repository artifacts and structured context sources - <strong>tools</strong> - callable actions related to repository inspection, instruction handling, validation, derivation, and package-ecosystem workflows - <strong>prompts</strong> - reusable workflow entrypoints and task templates aligned with package methodology</p>
+<p>MCP is a strong fit for: - multi-repository R package ecosystems - governed design and schema artifacts - cross-repo API understanding - reusable workflow patterns - structured local context delivery</p>
+</section>
+<section id="external-tools-to-leverage" class="level4">
+<h4 class="anchored" data-anchor-id="external-tools-to-leverage">External tools to leverage</h4>
+<p><code>reproducibleai</code> should explicitly leverage existing best-of-breed tools where they fit the architecture.</p>
+<p>Initial examples include: - <strong>Continue</strong> - as a client integration target for workspace-local rules, local and hybrid model use, and MCP-aware workflows - <strong>MCP</strong> - as an integration standard for exposing governed resources, tools, and prompts - <strong>existing package tests and linters</strong> - for machine-checkable concerns that should not be enforced only through prompt instructions - <strong>existing local model runtimes</strong> - such as Ollama, rather than custom model-serving logic inside the package</p>
+<p>The package should prefer integration and specialization over reinvention.</p>
+</section>
+<section id="core-package-concepts" class="level4">
+<h4 class="anchored" data-anchor-id="core-package-concepts">Core package concepts</h4>
+<p>The package architecture should distinguish at least five MCP-aware concepts:</p>
+<ol type="1">
+<li><strong>Canonical instruction sources</strong>
+<ul>
+<li>reviewed human-readable source materials that define team workflow expectations</li>
+<li>currently centered on <code>inst/instructions/*.md</code></li>
+</ul></li>
+<li><strong>Runtime rule artifacts</strong>
+<ul>
+<li>client-facing artifacts intended for direct AI runtime use</li>
+<li>for example Continue workspace rule files or future client-specific runtime rule bundles</li>
+</ul></li>
+<li><strong>Governed repository resources</strong>
+<ul>
+<li>repository artifacts treated as governed context inputs for AI workflows</li>
+<li>including plan, design, schema, decisions, instructions, package metadata, and package/API summaries</li>
+</ul></li>
+<li><strong>Governed tools</strong>
+<ul>
+<li>bounded, inspectable actions aligned with package methodology</li>
+<li>for example listing governed artifacts, resolving instruction recipes, validating runtime artifacts, or summarizing API relationships</li>
+</ul></li>
+<li><strong>Workflow prompts and templates</strong>
+<ul>
+<li>reusable workflow entrypoints aligned with package methodology</li>
+<li>for example design analysis, governed update drafting, rule preparation, and task-fit evaluation</li>
+</ul></li>
+</ol>
+</section>
+<section id="mapping-to-mcp-roles" class="level4">
+<h4 class="anchored" data-anchor-id="mapping-to-mcp-roles">Mapping to MCP roles</h4>
+<p>These package concepts align naturally with MCP.</p>
+<section id="mcp-resources" class="level5">
+<h5 class="anchored" data-anchor-id="mcp-resources">MCP resources</h5>
+<p>Natural candidates include:<br>
+- governed repository resources - package-generated summaries of architecture, schema, or API state - selected canonical instruction sources when they are useful as structured context</p>
+</section>
+<section id="mcp-tools" class="level5">
+<h5 class="anchored" data-anchor-id="mcp-tools">MCP tools</h5>
+<p>Natural candidates include:<br>
+- governed tools - validation helpers - derivation helpers - repository analysis helpers - cross-repo API inspection helpers</p>
+</section>
+<section id="mcp-prompts" class="level5">
+<h5 class="anchored" data-anchor-id="mcp-prompts">MCP prompts</h5>
+<p>Natural candidates include:<br>
+- workflow prompts and templates - standardized task entrypoints for governed repository work - hybrid workflow routing prompts</p>
+<p>This mapping suggests that MCP is a strong fit for how <code>reproducibleai</code> should expose governed capabilities to compatible clients.</p>
+</section>
+</section>
+<section id="recommended-package-abstractions" class="level4">
+<h4 class="anchored" data-anchor-id="recommended-package-abstractions">Recommended package abstractions</h4>
+<p>The package likely needs a small abstraction layer beyond the current instruction-handler model.</p>
+<p>Candidate abstraction families include:</p>
+<ol type="1">
+<li><strong>Source abstractions</strong>
+<ul>
+<li>represent canonical instruction modules and recipes as governed source assets</li>
+<li>responsibilities may include source discovery, provenance tracking, recipe membership, and source-to-derived-artifact traceability</li>
+</ul></li>
+<li><strong>Runtime artifact abstractions</strong>
+<ul>
+<li>represent client-facing runtime artifacts as derived deployment targets</li>
+<li>responsibilities may include target client type, derivation metadata, deployment location, overwrite behavior, and source linkage</li>
+</ul></li>
+<li><strong>Governed resource abstractions</strong>
+<ul>
+<li>classify repository artifacts that should be treated as governed AI context</li>
+<li>responsibilities may include artifact type classification, inclusion rules, context packaging rules, and future MCP resource exposure</li>
+</ul></li>
+<li><strong>Capability abstractions</strong>
+<ul>
+<li>represent reusable methodology-aware actions and prompts</li>
+<li>responsibilities may include capability type, required inputs, allowed outputs, deployment target, and evaluation hooks</li>
+</ul></li>
+<li><strong>Integration adapter abstractions</strong>
+<ul>
+<li>isolate client- and protocol-specific deployment behavior from core package logic</li>
+<li>early candidates include a Continue runtime rule adapter and an MCP-aware integration adapter</li>
+</ul></li>
+</ol>
+<p>These abstractions should prevent Continue-specific or MCP-specific details from leaking across the whole package design.</p>
+</section>
+</section>
+<section id="first-implementation-slice" class="level3">
+<h3 class="anchored" data-anchor-id="first-implementation-slice">First implementation slice</h3>
+<p>The following items are the intended first implementation targets. They translate the current architecture direction into an initial practical work sequence without attempting to build the full system at once.</p>
+<section id="governed-resource-classification" class="level4">
+<h4 class="anchored" data-anchor-id="governed-resource-classification">1. Governed resource classification</h4>
+<p>Define the first explicit package convention for which repository artifacts count as governed AI context.</p>
+<p>This should likely start with:<br>
+- <code>dev/05_plan.md</code> - <code>dev/10_design.md</code> - <code>dev/40_schemas.md</code> - <code>dev/decisions/</code> - <code>dev/instructions/</code></p>
+</section>
+<section id="continue-runtime-rule-deployment" class="level4">
+<h4 class="anchored" data-anchor-id="continue-runtime-rule-deployment">2. Continue runtime rule deployment</h4>
+<p>Define the first formal package support for deploying workspace-local Continue runtime rules derived from canonical instruction sources.</p>
+</section>
+<section id="mcp-oriented-capability-design" class="level4">
+<h4 class="anchored" data-anchor-id="mcp-oriented-capability-design">3. MCP-oriented capability design</h4>
+<p>Define the first conceptual set of:<br>
+- MCP resources - MCP tools - MCP prompts</p>
+<p>The first iteration may be documented or scaffolded before it is fully package-deployed.</p>
+</section>
+<section id="competency-question-evaluation" class="level4">
+<h4 class="anchored" data-anchor-id="competency-question-evaluation">4. Competency-question evaluation</h4>
+<p>Define at least one evaluation path that tests whether:<br>
+- governed resources are usable as intended - runtime rules reflect the intended instruction source - the workflow improves local context awareness in a measurable way</p>
+<p>This first implementation slice should prioritize architecture clarity and methodological value over breadth.</p>
+</section>
+</section>
+<section id="remaining-implementation-questions" class="level3">
+<h3 class="anchored" data-anchor-id="remaining-implementation-questions">Remaining implementation questions</h3>
+<section id="rule-derivation-mechanics" class="level4">
+<h4 class="anchored" data-anchor-id="rule-derivation-mechanics">1. Rule derivation mechanics</h4>
+<p>Open implementation questions:<br>
+- which parts of local-rule derivation can be automated safely - which parts require mandatory human editing or approval - how derivation lineage should be recorded</p>
+</section>
+<section id="client-support-sequence" class="level4">
+<h4 class="anchored" data-anchor-id="client-support-sequence">2. Client support sequence</h4>
+<p>Open implementation questions:<br>
+- what the first Continue-specific scaffolding should include - how client-specific runtime artifacts should be abstracted so later clients can be supported without redesign</p>
+</section>
+<section id="mcp-deployment-pattern" class="level4">
+<h4 class="anchored" data-anchor-id="mcp-deployment-pattern">3. MCP deployment pattern</h4>
+<p>Open implementation questions:<br>
+- which governed resources should be exposed first through MCP - which tools should be exposed first through MCP - which prompts or workflow templates belong in MCP versus static instruction modules - whether MCP helpers should be generated by the package, documented by the package, or both</p>
+</section>
+<section id="evaluation-harness-design" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-harness-design">4. Evaluation harness design</h4>
+<p>Open implementation questions:<br>
+- how competency questions should be represented in package tests - what fixtures and scoring conventions should be used - how local-context-aware behavior should be tested consistently - how MCP-enabled workflows should be evaluated alongside non-MCP workflows</p>
+</section>
+<section id="recipe-and-deployment-structure" class="level4">
+<h4 class="anchored" data-anchor-id="recipe-and-deployment-structure">5. Recipe and deployment structure</h4>
+<p>Open implementation questions:<br>
+- whether frontier-oriented and local-oriented workflows should be represented as separate recipe families - how hybrid workflow guidance should be exposed to users - how much deployment logic belongs in handlers versus supporting helpers - whether MCP-aware capabilities should be treated as a separate config-aware package capability</p>
+<p>These questions should be resolved incrementally through Milestone G work rather than by expanding the architecture spec prematurely.</p>
+</section>
+</section>
+<section id="risks-and-constraints" class="level3">
+<h3 class="anchored" data-anchor-id="risks-and-constraints">Risks and constraints</h3>
+<p>The package should explicitly manage the following risks:</p>
+<ol type="1">
+<li><strong>Overbuilding abstractions too early</strong>
+<ul>
+<li>The package should not create a heavy internal framework before the first deployment patterns are validated.</li>
+</ul></li>
+<li><strong>Duplicating mature external tooling</strong>
+<ul>
+<li>The package should prefer integration with existing clients, runtimes, and protocols over reimplementation.</li>
+</ul></li>
+<li><strong>Losing traceability between reviewed source instructions and deployed runtime artifacts</strong>
+<ul>
+<li>This would undermine governance and reviewer confidence.</li>
+</ul></li>
+<li><strong>Treating MCP as equivalent to runtime rules</strong>
+<ul>
+<li>MCP and runtime rules solve different problems and should remain conceptually distinct.</li>
+</ul></li>
+<li><strong>Letting client-specific details dominate the package core</strong>
+<ul>
+<li>Continue and MCP are important, but the package should retain a methodology-centered core rather than becoming client-bound.</li>
+</ul></li>
+</ol>
+</section>
+<section id="current-status-and-promotion-path" class="level3">
+<h3 class="anchored" data-anchor-id="current-status-and-promotion-path">Current status and promotion path</h3>
+<p>The current proposed package direction is: - support for both frontier and local workflows as first-class methodology targets - hybrid best-bet task routing rather than one universal runtime - canonical human-readable instruction sources as the semantic source of truth - derived local-runtime rule artifacts - workspace-local runtime rule deployment beginning with Continue - formal rule tiers - formal workflow modes - competency-question-based evaluation - MCP-aware integration for governed resources, tools, and prompts</p>
+<p>This direction is now reflected in: - <code>dev/15_local_ai_architecture.md</code> as the working architecture proposal - <code>dev/05_plan.md</code> Milestone G as the active work plan - <code>dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md</code> as the proposed architectural decision</p>
+<p>The following items are still considered implementation-stage questions rather than settled architecture: - rule derivation mechanics - client adapter structure - MCP deployment mechanics - competency-question harness structure - recipe and deployment structure</p>
+<p>Stable outcomes from the Milestone G work may later require promotion into: - <code>dev/10_design.md</code> - accepted ADR updates in <code>dev/decisions/</code> - updated instruction modules in <code>inst/instructions/</code> and <code>dev/instructions/</code> - package helpers and handlers in <code>R/</code></p>
+<p>Until that promotion occurs, this document should be treated as the main context document for continuing local and hybrid AI architecture implementation work.</p>
+</section>
+</section>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" class="pagination-link" aria-label="AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" class="pagination-link" aria-label="Local-first architecture experiment">
+        <span class="nav-page-text"><span class="chapter-title">Local-first architecture experiment</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Local specification draft · source documents govern · not published</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

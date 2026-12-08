@@ -1,0 +1,69 @@
+---
+title: "A specification for expert review"
+---
+
+**Help experts write the spec. Let the spec govern the work.**
+
+This is the detailed development specification and supporting record for
+`reproducibleai`. It is for domain experts, SME colleagues, technical reviewers,
+and maintainers who want to examine intent, assumptions, contracts, decisions,
+and evidence. It supports that discussion from the earliest stage of a project,
+while requirements are still being questioned and before implementation exists.
+
+::: {.callout-note}
+## A working specification, open to substantive feedback
+
+Drafts and open choices belong here. So do accepted requirements, rejected or
+superseded alternatives, known implementation gaps, and the evidence available
+so far. Inclusion does not imply acceptance, implementation, or verification.
+The status and authority in each source remain decisive.
+:::
+
+## The engineering argument behind `dev/`
+
+The folders are an opinionated division of engineering responsibilities. This
+book connects them into a reading structure while preserving their full detail.
+
+| Question for review | Relevant artifacts |
+| --- | --- |
+| Why undertake this work, for whom, and with what boundaries? | Goals, purpose, and project scope |
+| What must the system do and preserve? | Feature specifications, domain requirements, and acceptance examples |
+| How are responsibilities divided, and what meanings must interfaces preserve? | Architecture, schemas, and contracts |
+| Why were consequential choices made? | Decision records, alternatives, and consequences |
+| Who can decide, and how does intent govern action? | Governance, agent instructions, and workflows |
+| What supports the claims, and what remains uncertain? | Verification, source references, review records, and unresolved discrepancies |
+
+The [artifact framework](dev/README.md) explains these families. The
+[review guide](review.qmd) suggests ways to examine their relationships. Each
+reading part starts with its engineering purpose and concrete questions for
+review, then opens the actual source documents as navigable chapters.
+
+## Several ways into the detail
+
+- **Follow the engineering argument:** read the parts in sidebar order, from
+  intent and requirements through architecture, decisions, governance, and evidence.
+- **Review a particular concern:** use the [artifact finder](catalogue.qmd) to
+  filter by subject heading, file, artifact family, or role/status description.
+- **Follow a requirement across artifacts:** use the links between chapters and
+  each chapter's section contents to inspect its rationale, exact contract,
+  procedure, and evidence.
+- **Inspect development history or unfinished work:** use the labeled reference
+  parts for experimental architecture, checkpoints, templates, and helper code.
+
+Every file currently under `dev/`, plus `AGENTS.md`, has a rendered destination.
+The finder is also the coverage inventory. Markdown is included intact; code,
+manifest data, and evidence tables are displayed without executing them. Source
+snapshots and exact build inputs remain available for inspection.
+
+## Reading the authority correctly
+
+The introductions explain relationships; the included source documents own the
+requirements. A proposed ADR remains proposed. A historical design does not
+replace the current architecture. A successful test does not settle a scientific
+assumption. A checkpoint does not reactivate paused work.
+
+This local draft expands access to the specification; it does not publish the
+book or demonstrate that every requirement is implemented. [Build inputs](preview-inputs.json)
+record the source revision and hashes. Rendering and link checks are technical
+evidence; your review determines whether this organization supports substantive
+SME feedback.

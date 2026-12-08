@@ -42,6 +42,7 @@ owning feature/contract. A feature workflow must not weaken those goals.
 - Cohesive user-visible capabilities: `dev/features/`
 - Resumable unfinished work: `dev/checkpoints/current/`
 - R package code, dependencies, tests, documentation, build/check tooling or development automation: read `dev/workflows/r-package-development.md` before choosing tools or editing; inspect the relevant package sources and metadata.
+- Specification-book setup, rendering, freshness, or project adoption: `dev/workflows/build-specification-book.md`, then `dev/features/specification-book.md`.
 - Agentic-routing questions, experiments, scoring, or reports: `dev/features/agentic-routing-evaluation.md`, `dev/schemas/project-schemas.md`, and `dev/workflows/agentic-routing-evaluation.md`
 
 Full session transcripts are not normal context sources. Use maintained durable artifacts and concise checkpoints.

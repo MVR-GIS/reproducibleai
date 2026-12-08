@@ -160,6 +160,24 @@ evidence links. It does not provide general semantic spec/code conformance or
 automatic scientific adjudication. Routing scores, matching checksums, and
 passing tests are distinct evidence; none alone accepts a spec or clears drift.
 
+## Specification books for expert review
+
+Use an optional specification book to expose the full development record to SME
+colleagues from early intent formation onward. Requirements, contracts, decisions,
+drafts, and evidence remain in their existing owners; the book provides detailed
+reading routes and an artifact finder.
+
+```{r eval=FALSE}
+use_spec_book("path/to/project")
+build_spec_book("path/to/project")
+check_spec_book("path/to/project", strict = TRUE)
+```
+
+Setup preserves repository-owned configuration. Builds stage and validate output,
+replace only an owned subtree, and report freshness separately from acceptance
+or scientific conformance. Each book functions independently of sibling repos.
+See the [book workflow](https://mvr-gis.github.io/reproducibleai/articles/specification-book.html).
+
 ## Offline evidence-link checks
 
 For the three accepted instruction-consolidation cases, use

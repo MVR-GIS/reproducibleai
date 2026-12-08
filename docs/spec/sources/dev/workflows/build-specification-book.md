@@ -1,0 +1,58 @@
+# Build and maintain a project specification book
+
+## Outcome and authority
+
+Use the accepted [book requirements](../features/specification-book.md) to expose
+the specification for expert review. The accepted first draft retains detail;
+condensation and deduplication are separate source-maintenance work. No source
+requirements, scientific data, or implementation choices are changed by rendering.
+
+## Adopt and customize
+
+1. Inspect the exact target, instructions, Git state, and existing documentation.
+   Use an existing valid scaffold; do not infer that installing a new R package
+   updates that repository's old instructions.
+2. Run `use_spec_book(path)`. Unknown pre-existing presentation directories need
+   explicit reconciliation. Configured files are preserved; setup adds missing
+   assets and the R source-build exclusion. It does not edit pkgdown navigation.
+3. Review `spec-book/book.json` and the front matter. Keep reading order and role
+   labels project-specific and declarative. Do not execute an R configuration.
+   Unknown status remains unknown. Git-ignored files and explicit exclusions
+   are accounted for rather than silently published as specification.
+4. Add a Specification item pointing to `spec/index.html` in the existing pkgdown
+   navbar using a targeted reviewed edit. Preserve other navigation/configuration.
+
+## Build, check, and rebuild
+
+```r
+pkgdown::build_site(path)             # when updating the main package site
+reproducibleai::build_spec_book(path) # then the owned docs/spec subtree
+reproducibleai::check_spec_book(path, strict = TRUE)
+```
+
+An independent book rebuild does not need to rebuild the entire pkgdown site.
+Quarto and optional rendering packages must be installed through normal local
+procedures; the tooling never installs them. Rendering occurs in staging with
+owner-code execution disabled and local-link/source checks before promotion.
+Pre-existing output without the tool's ownership manifest is not replaceable.
+Source directories, site roots, traversal, and escaping paths are rejected.
+
+Use fresh/stale/unassessed findings to identify changed, added, removed, or
+missing inputs and altered output. Preserve the cause of a failed render; a
+failure must not replace the preceding successful book. Reconcile source
+meaning through the normal expert-review loop, then rebuild. Freshness alone
+does not close scientific or implementation drift.
+
+## References and publication boundaries
+
+Local code/assets referenced by the included sources are bundled as exact
+snapshots with locators retained in provenance. Sibling-project relationships remain unbundled/unassessed reference records and
+never require another checkout, book, or build order. Optional `external_references`
+records can identify the original locator and what
+is not assessed; supply a hosted URL only when verified against that repository.
+Do not copy outside the target or invent a URL for an uncommitted-only document.
+
+The local book can be served with the existing package site when its owner
+chooses to publish. Building is not remote publication. CI, external hosting,
+workspace-wide rollout, and version-aware instruction upgrades require their
+own scope and review; no synthetic trial is a prerequisite for useful adoption.

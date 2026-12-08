@@ -1,5 +1,10 @@
 # reproducibleai (development version)
 
+* Added opt-in `use_spec_book()`, `build_spec_book()`, and `check_spec_book()`
+  for project-owned specification books. Builds stage and verify detailed
+  source snapshots, replace only managed output, retain local reference
+  evidence, and report freshness separately from semantic conformance.
+
 * Added `instruction_test_criteria()` and offline `score_instruction_trials()`
   for the three accepted consolidation cases. Human comprehension and observed
   agent behavior remain separate, missing judgments stay unassessed, and critical

@@ -1,6 +1,6 @@
 Package: reproducibleai
 Title: Reproducible AI
-Version: 2026.09.4
+Version: 2026.12.8
 Authors@R: c(
     person("Michael", "Dougherty", , 
            "Michael.P.Dougherty@usace.army.mil", role = c("aut", "cre"),
@@ -34,9 +34,11 @@ Suggests:
     rmarkdown,
     renv,
     testthat (>= 3.0.0),
-    withr
+    withr,
+    xml2,
+    yaml
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 SystemRequirements: Codex CLI (optional; required only for live
-    agentic-routing evaluation)
+    agentic-routing evaluation); Quarto CLI (optional; specification-book rendering only)
 Config/roxygen2/version: 8.1.0

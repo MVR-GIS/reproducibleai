@@ -165,6 +165,27 @@ general semantic spec/code conformance or automatic scientific
 adjudication. Routing scores, matching checksums, and passing tests are
 distinct evidence; none alone accepts a spec or clears drift.
 
+## Specification books for expert review
+
+Use an optional specification book to expose the full development record
+to SME colleagues from early intent formation onward. Requirements,
+contracts, decisions, drafts, and evidence remain in their existing
+owners; the book provides detailed reading routes and an artifact
+finder.
+
+``` r
+
+use_spec_book("path/to/project")
+build_spec_book("path/to/project")
+check_spec_book("path/to/project", strict = TRUE)
+```
+
+Setup preserves repository-owned configuration. Builds stage and
+validate output, replace only an owned subtree, and report freshness
+separately from acceptance or scientific conformance. Each book
+functions independently of sibling repos. See the [book
+workflow](https://mvr-gis.github.io/reproducibleai/articles/specification-book.html).
+
 ## Offline evidence-link checks
 
 For the three accepted instruction-consolidation cases, use
@@ -323,10 +344,14 @@ Please open an issue at
   : Apply a completed competency-review sheet
 - [`as_agentic_routing_review()`](https://mvr-gis.github.io/reproducibleai/reference/as_agentic_routing_review.md)
   : Create a flat competency-review table
+- [`build_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/build_spec_book.md)
+  : Build an owned specification-book output
 - [`check_agentic_routing_prerequisites()`](https://mvr-gis.github.io/reproducibleai/reference/check_agentic_routing_prerequisites.md)
   : Check local prerequisites for live agentic-routing evaluation
 - [`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
   : Check explicitly declared context evidence offline
+- [`check_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/check_spec_book.md)
+  : Check specification-book freshness and output integrity
 - [`derive_agentic_routing_questions()`](https://mvr-gis.github.io/reproducibleai/reference/derive_agentic_routing_questions.md)
   : Derive competency questions from durable development context
 - [`detect_agentic_context_profiles()`](https://mvr-gis.github.io/reproducibleai/reference/detect_agentic_context_profiles.md)
@@ -355,6 +380,8 @@ Please open an issue at
   : Scaffold durable agentic context
 - [`use_sbom()`](https://mvr-gis.github.io/reproducibleai/reference/use_sbom.md)
   : Configure an R package repository to generate SBOM artifacts in CI
+- [`use_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/use_spec_book.md)
+  : Add an optional specification book to an existing scaffold
 - [`validate_agentic_context()`](https://mvr-gis.github.io/reproducibleai/reference/validate_agentic_context.md)
   : Validate durable agentic context
 - [`write_agentic_routing_benchmark()`](https://mvr-gis.github.io/reproducibleai/reference/write_agentic_routing_benchmark.md)

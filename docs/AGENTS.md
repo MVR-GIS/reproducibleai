@@ -74,6 +74,9 @@ feature workflow must not weaken those goals.
   tooling or development automation: read
   `dev/workflows/r-package-development.md` before choosing tools or
   editing; inspect the relevant package sources and metadata.
+- Specification-book setup, rendering, freshness, or project adoption:
+  `dev/workflows/build-specification-book.md`, then
+  `dev/features/specification-book.md`.
 - Agentic-routing questions, experiments, scoring, or reports:
   `dev/features/agentic-routing-evaluation.md`,
   `dev/schemas/project-schemas.md`, and
