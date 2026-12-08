@@ -1,0 +1,93 @@
+---
+title: "Update an existing scaffold while preserving local intent"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Update an existing scaffold while preserving local intent}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Installing a newer reproducibleai package does not update the instructions in
+an existing repository. That repository owns its specification and customized
+rules. Generation updates compare a verified old seed, the current owner, and
+the selected installed target; they preserve uncertainty and local work.
+
+## Inspect and plan
+
+```{r eval=FALSE}
+library(reproducibleai)
+plan <- plan_agentic_context_update("path/to/project")
+plan
+plan$inventory
+plan$operations
+plan$comparisons[["AGENTS.md"]]
+```
+
+The default target is frozen from the installed generation catalog. Planning
+does not modify the target or fetch newer templates. It returns exact source
+comparisons, proposed contents, diffs, readiness, and preconditions. A newly
+introduced absent file can be proposed for creation. A missing previously seeded
+file may represent an intentional deletion and needs review. Old package version
+strings alone cannot reconstruct an unknown seed.
+
+New scaffolds record schema-2 generation provenance. Schema-1 manifests remain
+readable with their historical MD5 values. Changed legacy owners with unknown
+baselines need explicit reconciliation; they are never replaced by assumption.
+An explicitly supplied historical baseline must match the recorded seed hash.
+
+## Resolve meaning and review the exact result
+
+A human can inspect and edit candidate text directly. An external agent may
+help, but no model, AI account, service client, or agent runtime is required.
+Project authority and expert acceptance remain separate from template origin.
+
+Re-plan with named decisions when required:
+
+```{r eval=FALSE}
+decisions <- list(
+  "AGENTS.md" = list(
+    action = "retain",
+    reason = "The reviewed local instructions deliberately retain project policy."
+  )
+)
+plan <- plan_agentic_context_update("path/to/project", resolutions = decisions)
+
+# For a reviewed replacement, use action = "replace" and supply content as
+# UTF-8 character lines, for example readLines("reviewed-candidate.md").
+# Use action = "defer" with a reason when review must remain pending.
+```
+
+These examples are decisions to adapt, not approvals for a particular project.
+Inspect every unresolved row and the final candidates. Do not edit a frozen
+plan: its identifier covers the evidence and contents. Re-planning produces a
+new reviewable plan. Save it with `saveRDS()` outside the target if useful.
+
+## Apply and verify
+
+```{r eval=FALSE}
+# After the owner has reviewed and accepted the exact scoped changes:
+result <- apply_agentic_context_update(plan, approved = TRUE)
+result$files_written
+result$status
+result$validation
+```
+
+Application requires a committed Git baseline. Existing files selected for
+replacement and the manifest must be tracked and clean; unrelated dirty work
+can remain. Changed scoped bytes, index state, branch, or candidate contents
+require a fresh plan. Candidates validate in staging before owner writes;
+provenance is installed last. A repeated application to the same accepted state
+proposes no further changes. Deferrals remain visible as partial alignment.
+
+Failures attempt to restore only the operation's still-matching writes. Later
+edits are retained and partial recovery is reported with Git preimage evidence.
+Inspect the reported diff/state; there is no multi-file transaction or lock
+against other editors. The functions never stash, reset, commit, push, delete
+retired owners, or update sibling repositories automatically.
+
+Review affected routes and requirements, consolidate resolved questions, and
+refresh derived documentation where needed. A structural pass does not prove
+instruction effectiveness, accepted scientific meaning, or code conformance.
+Book presentation refinements and finer boundaries within mixed text documents
+remain separate work. Existing plain-text owners and project-specific artifacts
+remain authoritative and independently usable.

@@ -2,6 +2,16 @@
 
 ## reproducibleai (development version)
 
+- Added offline
+  [`plan_agentic_context_update()`](https://mvr-gis.github.io/reproducibleai/reference/plan_agentic_context_update.md)
+  and
+  [`apply_agentic_context_update()`](https://mvr-gis.github.io/reproducibleai/reference/apply_agentic_context_update.md)
+  with immutable seed generations, reviewed text resolutions, scoped
+  Git/file preconditions, explicit deferrals, and recovery that
+  preserves later edits. New scaffolds record schema-2 provenance;
+  legacy manifests remain readable. No AI service or agent runtime is
+  required.
+
 - Added opt-in
   [`use_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/use_spec_book.md),
   [`build_spec_book()`](https://mvr-gis.github.io/reproducibleai/reference/build_spec_book.md),

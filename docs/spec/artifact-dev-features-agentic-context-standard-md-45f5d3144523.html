@@ -156,6 +156,11 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Version-aware scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
   </div>
 </li>
@@ -360,6 +365,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Update an existing reproducibleai scaffold</span></a>
   </div>
 </li>
       </ul>
@@ -582,7 +592,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/features/agentic-context-standard.md">dev/features/agentic-context-standard.md</a></p>
-<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: yes. SHA-256: 83daa6f429186b39d4c5418088ad43369ffd78e9e45346c969702d31eb4d6d96. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 9e451674cf1d185c6d0ea35d68c7065f1903bfabfd95350a31506b842d344ff3. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -637,7 +647,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="repository-generations-and-future-upgrades" class="level3">
 <h3 class="anchored" data-anchor-id="repository-generations-and-future-upgrades">Repository generations and future upgrades</h3>
 <p>The R package version, scaffold standard, and repository-owned instructions are distinct. Installing a newer package does not update an existing repository’s AGENTS/workflows. Standard 0.1 repositories may contain different generations of seeded guidance and deliberate local customization.</p>
-<p>The existing planner handles legacy-layout migration, not a general version-aware three-way instruction upgrade. That capability remains separate follow-up work: inventory versions and ownership, compare old seed/current owner/new seed, preserve local intent, expose conflicts, and apply only a reviewed update. Specification-book adoption works with a valid older scaffold and must not pretend to upgrade its instructions. Prioritize reproducibleai-native projects for current book evaluation; legacy requirements population is a different test.</p>
+<p>The migration planner handles legacy layouts. The separate <a href="artifact-dev-features-scaffold-updater-md-6b6b761fd327.html">scaffold updater</a> compares verified old seed/current owner/new seed through <code>plan_agentic_context_update()</code> and applies reviewed candidates through <code>apply_agentic_context_update()</code>. It preserves local intent, exposes uncertain comparisons, and records generation and per-file dispositions. The maintainer accepted implementation; each real application still needs a concrete reviewed plan. Follow <a href="artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html">the update workflow</a>. Specification-book adoption works with a valid older scaffold and must not pretend to upgrade its instructions. Prioritize reproducibleai-native projects for current book evaluation; legacy requirements population is a different test.</p>
 </section>
 <section id="migration-safety-claims-and-verification" class="level3">
 <h3 class="anchored" data-anchor-id="migration-safety-claims-and-verification">Migration safety: claims and verification</h3>

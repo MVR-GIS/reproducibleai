@@ -22,6 +22,8 @@ navbar:
         href: articles/rep-research-ai.html
       - text: "Build and maintain a specification book"
         href: articles/specification-book.html
+      - text: "Update an existing scaffold"
+        href: articles/scaffold-updates.html
       - text: "Optional evaluation: review the benchmark"
         href: articles/review-agentic-routing-benchmarks.html
       - text: "Optional evaluation: run the evaluation"
@@ -37,6 +39,7 @@ articles:
   - agentic-context
   - rep-research-ai
   - specification-book
+  - scaffold-updates
 - title: Optional routing evaluation
   contents:
   - review-agentic-routing-benchmarks

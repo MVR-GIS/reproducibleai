@@ -156,6 +156,11 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Version-aware scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
   </div>
 </li>
@@ -362,6 +367,11 @@ ul.task-list li input[type="checkbox"] {
   <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -542,6 +552,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#scaffolding" id="toc-scaffolding" class="nav-link" data-scroll-target="#scaffolding">Scaffolding</a></li>
   <li><a href="#manifest-and-ownership" id="toc-manifest-and-ownership" class="nav-link" data-scroll-target="#manifest-and-ownership">Manifest and ownership</a></li>
   <li><a href="#migration" id="toc-migration" class="nav-link" data-scroll-target="#migration">Migration</a></li>
+  <li><a href="#generation-updates" id="toc-generation-updates" class="nav-link" data-scroll-target="#generation-updates">Generation updates</a></li>
   <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
   <li><a href="#routing-evaluation-layer" id="toc-routing-evaluation-layer" class="nav-link" data-scroll-target="#routing-evaluation-layer">Routing-evaluation layer</a></li>
   <li><a href="#public-api" id="toc-public-api" class="nav-link" data-scroll-target="#public-api">Public API</a></li>
@@ -587,7 +598,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/architecture/design.md">dev/architecture/design.md</a></p>
-<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: no. SHA-256: 847efc959d329ea813e0264529c8b538ec314220799b5d5de239c25673724ab5. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 4ebda4c52f2a661027ece51c8a2c47b60928bc2a1ccbb3c2d7372e1b2f4943cb. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -599,7 +610,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="system-boundary" class="level3">
 <h3 class="anchored" data-anchor-id="system-boundary">System boundary</h3>
-<p><code>{reproducibleai}</code> owns generic, deterministic R functions and versioned static templates for creating, migrating, and validating repository context. A target repository owns every file after it is seeded.</p>
+<p><code>{reproducibleai}</code> owns generic, deterministic R functions and versioned static templates for creating, migrating, updating, and validating repository context. A target repository owns every file after it is seeded.</p>
 <p><code>FG-architecture</code> owns FluvialGeomorph-specific architecture and adoption policy. Model execution and routing evaluation are not part of standard 0.1.</p>
 </section>
 <section id="context-model" class="level3">
@@ -641,6 +652,7 @@ ul.task-list li input[type="checkbox"] {
 <li>selected profiles; and</li>
 <li>seeded file hashes.</li>
 </ul>
+<p>New installations use schema 2, with immutable seed generations, rendering context, canonical text SHA-256 baselines, and per-file update dispositions. Schema 1 remains readable with its recorded MD5 evidence. The typed manifest contract is in <a href="artifact-dev-schemas-project-schemas-md-5051450040e8.html">project schemas</a>. Generation catalogs are comparison data; they do not supersede project-owned requirements.</p>
 <p>Hashes identify drift from the seed; they do not make the package authoritative over later edits. A changed seeded file is a validation warning.</p>
 </section>
 <section id="migration" class="level3">
@@ -655,6 +667,10 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p>The report is written on successful completion. A failure after mutation may leave partial changes without a report; migration does not promise rollback or a lock against edits after preflight.</p>
 <p>Untracked sources, uncommitted source changes, conflicting destinations, and unknown content become <code>manual_review</code> operations and block application.</p>
+</section>
+<section id="generation-updates" class="level3">
+<h3 class="anchored" data-anchor-id="generation-updates">Generation updates</h3>
+<p>The <a href="artifact-dev-features-scaffold-updater-md-6b6b761fd327.html">accepted updater</a> is separate from legacy layout migration. Planning returns inventory, comparisons/diffs, exact candidate text, and a digest-bound plan without target writes. Re-planning with explicit resolutions supports direct human review and optional external agent assistance. Application rechecks scoped bytes/index/branch state, validates staged content, installs only reviewed candidates, and writes provenance last. Its recovery attempt preserves concurrent edits and reports partial recovery explicitly. No AI service, automatic merge, Git commit, or sibling checkout is required.</p>
 </section>
 <section id="validation" class="level3">
 <h3 class="anchored" data-anchor-id="validation">Validation</h3>
@@ -690,6 +706,8 @@ optional live routing evaluation
 <li><code>detect_agentic_context_profiles()</code></li>
 <li><code>plan_agentic_context_migration()</code></li>
 <li><code>apply_agentic_context_migration()</code></li>
+<li><code>plan_agentic_context_update()</code></li>
+<li><code>apply_agentic_context_update()</code></li>
 <li><code>validate_agentic_context()</code></li>
 </ul>
 <p>Routing-evaluation API:</p>

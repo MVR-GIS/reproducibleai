@@ -11,7 +11,7 @@ authorship and executes within reviewed requirements.
 ## System boundary
 
 `{reproducibleai}` owns generic, deterministic R functions and versioned static
-templates for creating, migrating, and validating repository context. A target
+templates for creating, migrating, updating, and validating repository context. A target
 repository owns every file after it is seeded.
 
 `FG-architecture` owns FluvialGeomorph-specific architecture and adoption
@@ -75,6 +75,12 @@ There is no overwrite option.
 - selected profiles; and
 - seeded file hashes.
 
+New installations use schema 2, with immutable seed generations, rendering
+context, canonical text SHA-256 baselines, and per-file update dispositions.
+Schema 1 remains readable with its recorded MD5 evidence. The typed manifest
+contract is in [project schemas](../schemas/project-schemas.md). Generation
+catalogs are comparison data; they do not supersede project-owned requirements.
+
 Hashes identify drift from the seed; they do not make the package authoritative
 over later edits. A changed seeded file is a validation warning.
 
@@ -96,6 +102,17 @@ a lock against edits after preflight.
 
 Untracked sources, uncommitted source changes, conflicting destinations, and
 unknown content become `manual_review` operations and block application.
+
+## Generation updates
+
+The [accepted updater](../features/scaffold-updater.md) is separate from legacy
+layout migration. Planning returns inventory, comparisons/diffs, exact candidate
+text, and a digest-bound plan without target writes. Re-planning with explicit
+resolutions supports direct human review and optional external agent assistance.
+Application rechecks scoped bytes/index/branch state, validates staged content,
+installs only reviewed candidates, and writes provenance last. Its recovery
+attempt preserves concurrent edits and reports partial recovery explicitly.
+No AI service, automatic merge, Git commit, or sibling checkout is required.
 
 ## Validation
 
@@ -158,6 +175,8 @@ policy.
 - `detect_agentic_context_profiles()`
 - `plan_agentic_context_migration()`
 - `apply_agentic_context_migration()`
+- `plan_agentic_context_update()`
+- `apply_agentic_context_update()`
 - `validate_agentic_context()`
 
 Routing-evaluation API:

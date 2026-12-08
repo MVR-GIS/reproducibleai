@@ -15,7 +15,8 @@ A requested repository change is ready to implement.
    populate documentation first, then present it for acceptance. Do not substitute
    code inspection, plausible assumptions, or retrospective documentation for
    that review.
-   For missing intent or expected behavior, use `conversational-onboarding.md`
+   If material intent or expected behavior is missing, use
+   `conversational-onboarding.md` to ask a focused question and preserve progress,
    without requiring the practitioner to learn the context framework.
 3. Confirm that established contracts govern the result and that implementation
    is within delegated authority. If intent, tacit expertise, or consequential

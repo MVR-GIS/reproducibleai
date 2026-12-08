@@ -9,4 +9,6 @@ source authority where relevant. Mark proposals and present the governing draft
 for human acceptance; a feature description inferred from code is not approval.
 After implementation, link verification and keep remaining drift explicit.
 
-Current design review: [human-readable specification book](specification-book.md).
+Current implementation: [version-aware scaffold updates](scaffold-updater.md).
+The [specification book](specification-book.md) has completed its initial adoption;
+presentation refinement remains future work informed by project use.

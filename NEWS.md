@@ -1,5 +1,11 @@
 # reproducibleai (development version)
 
+* Added offline `plan_agentic_context_update()` and
+  `apply_agentic_context_update()` with immutable seed generations, reviewed
+  text resolutions, scoped Git/file preconditions, explicit deferrals, and
+  recovery that preserves later edits. New scaffolds record schema-2 provenance;
+  legacy manifests remain readable. No AI service or agent runtime is required.
+
 * Added opt-in `use_spec_book()`, `build_spec_book()`, and `check_spec_book()`
   for project-owned specification books. Builds stage and verify detailed
   source snapshots, replace only managed output, retain local reference

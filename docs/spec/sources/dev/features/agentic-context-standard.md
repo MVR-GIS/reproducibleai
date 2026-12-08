@@ -61,10 +61,13 @@ distinct. Installing a newer package does not update an existing repository's
 AGENTS/workflows. Standard 0.1 repositories may contain different generations
 of seeded guidance and deliberate local customization.
 
-The existing planner handles legacy-layout migration, not a general version-aware
-three-way instruction upgrade. That capability remains separate follow-up work:
-inventory versions and ownership, compare old seed/current owner/new seed,
-preserve local intent, expose conflicts, and apply only a reviewed update.
+The migration planner handles legacy layouts. The separate
+[scaffold updater](scaffold-updater.md) compares verified old seed/current
+owner/new seed through `plan_agentic_context_update()` and applies reviewed
+candidates through `apply_agentic_context_update()`. It preserves local intent,
+exposes uncertain comparisons, and records generation and per-file dispositions.
+The maintainer accepted implementation; each real application still needs a
+concrete reviewed plan. Follow [the update workflow](../workflows/update-agentic-context.md).
 Specification-book adoption works with a valid older scaffold and must not
 pretend to upgrade its instructions. Prioritize reproducibleai-native projects
 for current book evaluation; legacy requirements population is a different test.

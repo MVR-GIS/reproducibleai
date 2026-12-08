@@ -6,8 +6,15 @@ replacement statement of package purpose.
 
 ## Current objective
 
-Prioritize [conversational requirements development](../features/invisible-onboarding.md).
-Establish the target project's documentation framework first, elicit durable
+The [documentation-first conversational workflow](../features/invisible-onboarding.md)
+governs all increments. The
+[scaffold updater's first real update](../features/scaffold-updater.md) is applied
+and verified on this package following maintainer approval. fgstudio remains at
+read-only plan review; no update has been applied there. Region-tagging design
+and spec-book presentation improvements remain separately queued.
+
+The governing sequence remains: establish the target project's documentation
+framework first, elicit durable
 design requirements through ordinary conversation, populate the owning artifacts,
 and present them for human acceptance before implementation. Accepted documents
 must govern subsequent work; agent confidence and passing tests cannot replace
@@ -89,11 +96,19 @@ of the proposed implementation architecture.
    population test. Evaluate real-project use before further presentation or
    condensation work; remote publishing and CI are not automatically enabled.
 
-3. **Version-aware repository upgrades (follow-up design).** Package versions,
+3. **Version-aware scaffold updater (implemented; self-update applied and verified).** The
+   [owning specification](../features/scaffold-updater.md) governs a per-repository
+   plan/review/apply flow, verified seed comparisons, preserved customization,
+   and explicit unknown/deferred states. Package checking is OK with 439 passing
+   expectations. The maintainer-approved self-update applied five documentation
+   merges and the schema-2 manifest, preserving local requirements and existing
+   working changes. Validation passes with seven intentional local variations;
+   a repeat plan preserves all 22 scaffold files. fgstudio's separate plan still
+   needs review and approval before application. Package versions,
    scaffold standards, and repository-owned guidance are distinct. Book adoption
    does not upgrade AGENTS/workflows. The current migration planner covers legacy
    layouts, not a three-way old-seed/local-owner/new-seed update. Inventory and
-   reviewed reconciliation across the workspace remain separate next work;
+   reviewed reconciliation across the workspace follow individual reviewed plans;
    preserve customization and expose conflicts rather than overwrite instructions.
 
 ## Readiness for ordinary project use

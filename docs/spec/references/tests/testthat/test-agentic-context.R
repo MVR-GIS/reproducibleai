@@ -4,6 +4,7 @@ local_git_repository <- function(path = tempfile()) {
   system2("git", c("-C", shQuote(tmp), "init", "--quiet"))
   system2("git", c("-C", shQuote(tmp), "config", "user.email", "test@example.com"))
   system2("git", c("-C", shQuote(tmp), "config", "user.name", "Test User"))
+  system2("git", c("-C", shQuote(tmp), "config", "commit.gpgsign", "false"))
   tmp
 }
 

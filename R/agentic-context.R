@@ -8,7 +8,9 @@
 #' domain meanings, constraints, and acceptance criteria through the seeded
 #' conversational workflow. Present the written spec for expert review before
 #' feature implementation. Code and tests then follow that accepted spec.
-#' Re-running setup does not upgrade differing repository-owned instructions.
+#' Re-running setup does not upgrade differing repository-owned instructions;
+#' use plan_agentic_context_update() for an existing scaffold generation and
+#' plan_agentic_context_migration() for a legacy layout.
 #'
 #' @param path Existing repository root.
 #' @param profiles Character vector of profiles. `base` is always included.
@@ -44,7 +46,7 @@ use_agentic_context <- function(path = ".",
     stop(
       "Scaffolding would overwrite repository-owned files:\n- ",
       paste(unique(conflicts), collapse = "\n- "),
-      "\nUse `plan_agentic_context_migration()` for an existing repository.",
+      "\nUse `plan_agentic_context_update()` for an existing scaffold or `plan_agentic_context_migration()` for a legacy layout.",
       call. = FALSE
     )
   }
@@ -439,7 +441,11 @@ validate_agentic_context <- function(path = ".", strict = FALSE) {
 
   manifest_path <- file.path(root, "dev", "agentic-context.yml")
   if (file.exists(manifest_path)) {
-    manifest <- parse_agentic_manifest(manifest_path)
+    manifest <- tryCatch(parse_agentic_manifest(manifest_path), error = identity)
+    if (inherits(manifest, "error")) {
+      findings <- add_validation_finding(findings, "error", "invalid_manifest",
+        "dev/agentic-context.yml", conditionMessage(manifest))
+    } else {
     if (!identical(manifest$standard_version, agentic_standard_version())) {
       findings <- add_validation_finding(
         findings, "error", "unsupported_standard_version",
@@ -451,18 +457,24 @@ validate_agentic_context <- function(path = ".", strict = FALSE) {
       absolute <- file.path(root, target)
       if (!file.exists(absolute)) {
         findings <- add_validation_finding(
-          findings, "error", "missing_seeded_file", target,
+          findings, if (identical(manifest$states[[target]]$disposition, "deferred")) "warning" else "error", "missing_seeded_file", target,
           "File recorded in the manifest is missing."
         )
-      } else if (!identical(
-        unname(tools::md5sum(absolute)),
-        unname(manifest$files[[target]])
-      )) {
+      } else if (dir.exists(absolute) || !agentic_manifest_file_matches(absolute, manifest, target)) {
         findings <- add_validation_finding(
           findings, "warning", "repository_owned_change", target,
           "Seeded content has been modified; preserve it during upgrades."
         )
       }
+      if (isTRUE(manifest$states[[target]]$disposition %in% c("deferred", "unassessed")))
+        findings <- add_validation_finding(findings, "warning", "unresolved_scaffold_update", target,
+          "Scaffold update is deferred or unassessed; the repository is not fully aligned to its requested generation.")
+    }
+    for (target in setdiff(names(manifest$states), names(manifest$files))) {
+      if (isTRUE(manifest$states[[target]]$disposition %in% c("deferred", "unassessed")))
+        findings <- add_validation_finding(findings, "warning", "unresolved_scaffold_update", target,
+          "A proposed new scaffold path is deferred or unassessed.")
+    }
     }
   }
 
@@ -602,50 +614,27 @@ render_agentic_template <- function(content, root, profiles) {
 }
 
 agentic_manifest_text <- function(expected, profiles) {
-  hashes <- vapply(expected$content, hash_text, character(1))
-  package_version <- tryCatch(
-    as.character(utils::packageVersion("reproducibleai")),
-    error = function(e) "development"
-  )
-  c(
-    "schema_version: 1",
-    paste0('standard_version: "', agentic_standard_version(), '"'),
-    "installed_by: reproducibleai",
-    paste0('package_version: "', package_version, '"'),
-    "hash_algorithm: md5",
-    "profiles:",
-    paste0("  - ", profiles),
-    "seeded_files:",
-    paste0('  "', expected$target, '": "', hashes, '"')
-  )
+  strsplit(agentic_manifest_encode(agentic_new_manifest(expected, profiles)), "\n", fixed = TRUE)[[1]]
 }
 
 parse_agentic_manifest <- function(path) {
-  lines <- readLines(path, warn = FALSE)
-  standard <- sub(
-    '^standard_version:[[:space:]]*"?([^"]+)"?[[:space:]]*$',
-    "\\1",
-    grep("^standard_version:", lines, value = TRUE)
-  )
-  profile_start <- match("profiles:", lines)
-  file_start <- match("seeded_files:", lines)
-  profiles <- character()
-  if (!is.na(profile_start) && !is.na(file_start) && file_start > profile_start + 1) {
-    block <- lines[(profile_start + 1):(file_start - 1)]
-    profiles <- sub("^[[:space:]]*-[[:space:]]*", "", block)
+  root <- normalizePath(file.path(dirname(path), ".."), winslash = "/", mustWork = TRUE)
+  agentic_update_path(root, "dev/agentic-context.yml")
+  manifest <- agentic_manifest_read(path)
+  for (p in names(manifest$seeded_files)) agentic_update_path(root, p)
+  list(standard_version = manifest$standard_version,
+    profiles = unlist(manifest$profiles, use.names = FALSE),
+    files = unlist(manifest$seeded_files), states = manifest$file_states)
+}
+
+agentic_manifest_file_matches <- function(path, manifest, target) {
+  state <- manifest$states[[target]]
+  if (!is.null(state$baseline_text_sha256)) {
+    bytes <- tryCatch(agentic_read_bytes(path), error = function(e) NULL)
+    text <- tryCatch(agentic_text(bytes), error = function(e) NULL)
+    return(!is.null(text) && identical(agentic_sha256(charToRaw(text)), state$baseline_text_sha256))
   }
-  files <- character()
-  if (!is.na(file_start) && length(lines) > file_start) {
-    block <- lines[(file_start + 1):length(lines)]
-    keys <- sub('^[[:space:]]*"([^"]+)":[[:space:]].*$', "\\1", block)
-    values <- sub('^[^:]+:[[:space:]]*"([^"]+)"[[:space:]]*$', "\\1", block)
-    files <- stats::setNames(values, keys)
-  }
-  list(
-    standard_version = if (length(standard)) standard[[1]] else NA_character_,
-    profiles = profiles,
-    files = files
-  )
+  identical(unname(tools::md5sum(path)), unname(manifest$files[[target]]))
 }
 
 hash_text <- function(text) {

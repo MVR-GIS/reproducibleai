@@ -29,6 +29,7 @@ evidence of implemented behavior, not automatically accepted design intent.
 
 ## Conditional context routes
 
+- Updating reproducibleai scaffold generations: read `dev/workflows/update-agentic-context.md` before choosing or applying changes.
 - Requirements elicitation, onboarding/pilots (even with a clear example task), joining existing work, or missing intent: `dev/workflows/conversational-onboarding.md`.
 - Goals, scope, or success criteria: `dev/goals/`
 - Architecture, dependencies, or ownership boundaries: `dev/architecture/`

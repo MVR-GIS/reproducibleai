@@ -6,7 +6,7 @@ Path: `dev/agentic-context.yml`
 
 Required scalar fields:
 
-- `schema_version`: integer, currently `1`
+- `schema_version`: integer, `2` for new installations; `1` remains readable
 - `standard_version`: string, currently `"0.1"`
 - `installed_by`: package identifier
 - `package_version`: package version or `"development"`
@@ -18,6 +18,51 @@ Required collections:
 - `seeded_files`: relative paths mapped to hashes
 
 The manifest does not contain branch, sprint, prompt, or transcript state.
+
+Schema 2 uses typed JSON text (a YAML subset) at the same path. In addition:
+
+- `generation_id`: last fully adopted generation, when known
+- `target_generation`: exact installed catalog generation considered
+- `update_status`: `current` or `partial`; deferred/unassessed paths forbid `current`
+- `last_updated_by`: package/version of an update, separate from installation provenance
+- `file_states`: relative paths mapped to baseline generation/repository name,
+  canonical UTF-8/LF text SHA-256, origin, disposition, reason, and considered generation
+
+Dispositions are `adopted`, `local_variation`, `deferred`, or `unassessed`.
+Baseline identity refers to the upstream seed, not customized project text.
+Legacy hashes remain MD5; they are not relabeled as SHA-256. Origin describes
+recorded provenance, not human/agent authorship or permission to overwrite.
+Canonical hashes recognize line-ending differences; raw hashes protect writes.
+
+## Generation update plan
+
+`plan_agentic_context_update()` returns a version-1 ordinary R data object with
+repository/target identity, version inventory, operation rows, complete source
+comparisons and candidate text, readable diffs, scoped raw-byte and Git index
+preconditions, a manifest candidate, blocking problems, and a SHA-256 `plan_id`.
+The identifier covers the entire plan except itself. RDS preserves the object
+for review; saving it is explicit caller work outside the target.
+
+Operations expose path, recorded origin, comparison classification, baseline
+assessment, action, disposition, readiness, and reason. New-path collisions do
+not become proof of framework authorship. Missing historical text stays
+unassessed. Unknown schemas/standards produce blocked plans, not guessed upgrades.
+
+Applications require explicit approval and no unresolved rows/problems. Scope
+contains only recorded/proposed seed paths and the manifest. Re-plan with named
+resolutions rather than editing a frozen plan. Unrelated dirty files do not
+invalidate a plan; changed scoped bytes/index or repository branch do.
+
+## Immutable generation catalog
+
+Installed `seeds/<full-sha256-digest>.json` records schema 1,
+Standard 0.1, rendering version 1, frozen profile-route substitution data, and
+named profile/template UTF-8/LF contents.
+The digest covers canonical compact JSON payload bytes. The compact storage path
+keeps source-archive paths portable without truncating the digest.
+`agentic-context/current-generation`
+selects the installed default. Template changes require a new immutable record;
+old catalog files are retained. No remote lookup or model execution occurs.
 
 ## Profiles
 

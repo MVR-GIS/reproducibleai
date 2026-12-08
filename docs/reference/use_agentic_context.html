@@ -9,7 +9,7 @@ durable artifacts under dev/. Existing files are never overwritten."></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,6 +24,7 @@ durable artifacts under dev/. Existing files are never overwritten."></head><bod
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/agentic-context.html">Start here: write and review the spec</a></li>
     <li><a class="dropdown-item" href="../articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
     <li><a class="dropdown-item" href="../articles/specification-book.html">Build and maintain a specification book</a></li>
+    <li><a class="dropdown-item" href="../articles/scaffold-updates.html">Update an existing scaffold</a></li>
     <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
     <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
@@ -87,7 +88,9 @@ specification. Next help the project experts populate goals, requirements,
 domain meanings, constraints, and acceptance criteria through the seeded
 conversational workflow. Present the written spec for expert review before
 feature implementation. Code and tests then follow that accepted spec.
-Re-running setup does not upgrade differing repository-owned instructions.</p>
+Re-running setup does not upgrade differing repository-owned instructions;
+use plan_agentic_context_update() for an existing scaffold generation and
+plan_agentic_context_migration() for a legacy layout.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

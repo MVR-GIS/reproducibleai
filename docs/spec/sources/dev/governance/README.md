@@ -5,6 +5,8 @@ Define artifact authority, lifecycle, review expectations, and information-handl
 Read the [standing purpose and requirements](../goals/project-purpose.md)
 before interpreting policies. Lean governance reduces clerical burden while
 preserving expert authorship, prior specification review, and verification.
+Procedural shortcuts do not waive requirements acceptance or make generated code
+authoritative.
 
 ## Maintained policies
 

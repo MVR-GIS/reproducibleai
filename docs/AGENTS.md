@@ -77,6 +77,9 @@ feature workflow must not weaken those goals.
 - Specification-book setup, rendering, freshness, or project adoption:
   `dev/workflows/build-specification-book.md`, then
   `dev/features/specification-book.md`.
+- Updating existing scaffold generations:
+  `dev/workflows/update-agentic-context.md`, then
+  `dev/features/scaffold-updater.md`.
 - Agentic-routing questions, experiments, scoring, or reports:
   `dev/features/agentic-routing-evaluation.md`,
   `dev/schemas/project-schemas.md`, and

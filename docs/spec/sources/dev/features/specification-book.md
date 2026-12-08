@@ -271,3 +271,34 @@ with no errors, warnings, or notes. These are deterministic software and
 presentation checks, not new human-comprehension or agent-effectiveness trials.
 The accepted first draft remains the human review evidence; further refinement
 comes from ordinary use on these independent project books.
+
+The maintainer reviewed the books in all three repositories and accepted the
+initial result as sufficient to move on. They get the job done for the maker;
+substantial presentation streamlining and polish are still needed for broader
+reviewer usefulness. This feedback does not authorize a new polish increment
+or establish comprehension/agent-effectiveness results for other participants.
+
+## Proposed refinement: distinguish reader guidance from source content
+
+Status: accepted direction, queued separately; not implemented in the first draft
+or included in the scaffold-updater increment.
+
+Place book-added explanations, reading instructions, chapter introductions,
+and provenance/role commentary in consistently labeled info boxes, separate
+from the reproduced owner text. Use a label such as "Book guidance" so locally
+customized presentation text is not mistaken for generic package authorship.
+Keep the source body intact, including any original callouts and status labels.
+Do not move actual dev-folder instructions into presentation-only guidance.
+
+Separately show framework provenance where evidence permits: verified unchanged
+seed, customized seeded artifact, or local artifact not recorded in the seed
+manifest. Unrecorded authorship or mixed content remains unknown/mixed; source
+status and project authority remain separate judgments. Do not infer provenance
+from prose style, directory, or an agent's guess. An info box or origin badge
+cannot establish that text is safe to replace.
+
+The [updater design](scaffold-updater.md#assessment-framework-rules-and-evolving-project-instances)
+owns generation, baseline, and update-safety rules. Reuse that evidence for
+presentation rather than creating a separate book-owned provenance registry.
+This could improve source/presentation clarity and expose the evidence needed
+for more mechanical updates without changing the underlying storage format.

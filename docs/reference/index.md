@@ -4,6 +4,8 @@
 
 - [`apply_agentic_context_migration()`](https://mvr-gis.github.io/reproducibleai/reference/apply_agentic_context_migration.md)
   : Apply an approved agentic-context migration
+- [`apply_agentic_context_update()`](https://mvr-gis.github.io/reproducibleai/reference/apply_agentic_context_update.md)
+  : Apply a reviewed version-aware scaffold update
 - [`apply_agentic_routing_review()`](https://mvr-gis.github.io/reproducibleai/reference/apply_agentic_routing_review.md)
   : Apply a completed competency-review sheet
 - [`as_agentic_routing_review()`](https://mvr-gis.github.io/reproducibleai/reference/as_agentic_routing_review.md)
@@ -26,6 +28,8 @@
   : Define an agentic-routing competency question
 - [`plan_agentic_context_migration()`](https://mvr-gis.github.io/reproducibleai/reference/plan_agentic_context_migration.md)
   : Plan migration to durable agentic context
+- [`plan_agentic_context_update()`](https://mvr-gis.github.io/reproducibleai/reference/plan_agentic_context_update.md)
+  : Plan a version-aware scaffold update without changing the repository
 - [`read_agentic_routing_benchmark()`](https://mvr-gis.github.io/reproducibleai/reference/read_agentic_routing_benchmark.md)
   : Read a frozen generated routing benchmark
 - [`read_agentic_routing_questions()`](https://mvr-gis.github.io/reproducibleai/reference/read_agentic_routing_questions.md)

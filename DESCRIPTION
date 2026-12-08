@@ -1,6 +1,6 @@
 Package: reproducibleai
 Title: Reproducible AI
-Version: 2026.12.8
+Version: 2026.12.8.9000
 Authors@R: c(
     person("Michael", "Dougherty", , 
            "Michael.P.Dougherty@usace.army.mil", role = c("aut", "cre"),
@@ -26,19 +26,20 @@ Encoding: UTF-8
 URL: https://mvr-gis.github.io/reproducibleai/
 Roxygen: list(markdown = TRUE)
 Imports:
-    jsonlite
+    jsonlite,
+    openssl,
+    yaml
 Suggests: 
     knitr,
-    openssl,
     pkgdown,
     rmarkdown,
     renv,
     testthat (>= 3.0.0),
     withr,
-    xml2,
-    yaml
+    xml2
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 SystemRequirements: Codex CLI (optional; required only for live
-    agentic-routing evaluation); Quarto CLI (optional; specification-book rendering only)
+    agentic-routing evaluation); Quarto CLI (optional; specification-book rendering only);
+    Git (required for scaffold update application; optional for inventory)
 Config/roxygen2/version: 8.1.0

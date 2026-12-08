@@ -163,6 +163,25 @@ filesystem operations, not the scientific/design content of moved
 documents. Inspect and review their requirements before feature
 implementation.
 
+## Update an existing scaffold
+
+``` r
+plan <- plan_agentic_context_update(".")
+plan                         # inventory, proposed actions, and blockers
+plan$comparisons[["AGENTS.md"]] # exact old/local/target/candidate text and diff
+# After reviewing and resolving the exact proposed changes:
+result <- apply_agentic_context_update(plan, approved = TRUE)
+```
+
+The updater uses installed immutable generations, preserves
+project-owned instructions, and requires reviewed reconciliation for
+uncertain/customized content. Planning is read-only; application
+rechecks scoped files/Git state and preserves unrelated work. No AI
+service, credentials, or agent runtime is needed. See [updating a
+scaffold](https://mvr-gis.github.io/reproducibleai/articles/scaffold-updates.html)
+for manual resolutions, explicit deferrals, recovery, and current
+boundaries.
+
 ## Drift detection: current capability and open requirement
 
 Helping detect and resolve drift is a core requirement: changes in the

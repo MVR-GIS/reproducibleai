@@ -156,6 +156,11 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Version-aware scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
   </div>
 </li>
@@ -360,6 +365,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Update an existing reproducibleai scaffold</span></a>
   </div>
 </li>
       </ul>
@@ -578,7 +588,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/goals/project-purpose.md">dev/goals/project-purpose.md</a></p>
-<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: no. SHA-256: 35d7cb72636f1f7ed4c160247710c929b936bde657f6ebbfa3f5685cbb2660e9. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 7630e627294d01576cf0244b102ef57f2d2d8274fbd15a5a418b44226df0b095. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -661,14 +671,18 @@ ul.task-list li input[type="checkbox"] {
 <td>Define authoritative outcomes, constraints, and context. Delegate implementation methods to capable agent platforms within those boundaries; do not build a competing orchestration/runtime system or prescribe their execution skills without a demonstrated requirement.</td>
 </tr>
 <tr class="even">
+<td>Keep core tooling usable without an agent or AI service.</td>
+<td>Scaffolding, migration/update planning and application, validation, and book maintenance must work without model calls, AI credentials, subscriptions, or AI-service clients. Humans can review proposals and resolve choices directly; external agents can optionally assist. Do not introduce AI-service integration to implement these workflows. Existing explicitly requested model evaluations remain separate optional capabilities, never prerequisites for core tooling.</td>
+</tr>
+<tr class="odd">
 <td>Support modular, organization-neutral domain context.</td>
 <td>Curate lightweight meanings, units, and authority links with configurable parent ontologies and reviewed periodic alignment. USACE is an example, not a package dependency. Do not assume organizational policy, automatic synchronization, or a heavyweight OWL/RDF requirement.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Expose completeness gaps and documentation/implementation drift.</td>
 <td>Review readiness for a bounded change, keep consequential unknowns explicit, and connect accepted requirements to observable verification. Structural validity, technical correctness, source presence, and human acceptance are distinct evidence.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Preserve claim-to-source traceability where substantive claims need authority.</td>
 <td>Keep source identity and precise locators with the owning claim. Optional bibliography adapters and evidence diagnostics support this; no connector or evidence ledger is required to start documenting requirements.</td>
 </tr>

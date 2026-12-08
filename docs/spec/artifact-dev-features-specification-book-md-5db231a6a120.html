@@ -32,7 +32,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <link href="./part-architecture.html" rel="next">
-<link href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" rel="prev">
+<link href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" rel="prev">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -152,6 +152,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Version-aware scaffold updates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -362,6 +367,11 @@ ul.task-list li input[type="checkbox"] {
   <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -544,6 +554,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#accepted-next-increment-reusable-local-tooling" id="toc-accepted-next-increment-reusable-local-tooling" class="nav-link" data-scroll-target="#accepted-next-increment-reusable-local-tooling">Accepted next increment: reusable local tooling</a></li>
   <li><a href="#expanded-local-draft" id="toc-expanded-local-draft" class="nav-link" data-scroll-target="#expanded-local-draft">Expanded local draft</a></li>
   <li><a href="#implementation-and-ongoing-use" id="toc-implementation-and-ongoing-use" class="nav-link" data-scroll-target="#implementation-and-ongoing-use">Implementation and ongoing use</a></li>
+  <li><a href="#proposed-refinement-distinguish-reader-guidance-from-source-content" id="toc-proposed-refinement-distinguish-reader-guidance-from-source-content" class="nav-link" data-scroll-target="#proposed-refinement-distinguish-reader-guidance-from-source-content">Proposed refinement: distinguish reader guidance from source content</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -585,7 +596,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="sources/dev/features/specification-book.md">dev/features/specification-book.md</a></p>
-<p>Base commit: 2eb7053b5df2b88abba5e655952d3b435c916e2f. Working-tree change: yes. SHA-256: 4b9b81b530557b6aa361131b971262ad94259c77304b5385436d5355bcaa32e8. Rendering does not change acceptance or verify implementation.</p>
+<p>Base commit: 2b0fcc774ce7dd747243eecbe58296bedfcf0efd. Working-tree change: yes. SHA-256: 07a911e09241b4b144dbeba8b0faff9e63c43c1e0b0a49a32da93415065983c7. Rendering does not change acceptance or verify implementation.</p>
 </div>
 </div>
 </div>
@@ -756,6 +767,14 @@ ul.task-list li input[type="checkbox"] {
 <p>Follow <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">the maintained workflow</a>. Adoption order is RegionalCurve for a small pkgdown check, then the active reproducibleai-native <code>fgstudio</code> project. <code>fluvgeo</code> is deliberately later: its legacy requirements-population test is different from native-project adoption. Protect all existing working changes. Condensation/deduplication and a general version-aware updater for old instructions remain separate work.</p>
 <p>Local adoption verifies the same reusable API on RegionalCurve (44 HTML pages) and fgstudio (109 HTML pages). The latter records 43 outside-repository relationships without importing sibling content or adding freshness dependencies. Neither book loads remote scripts or styles. Baseline hashes confirm that pre-existing project files are unchanged except the intended build exclusion, pkgdown navigation, and appended maintenance instructions; fgstudio’s existing uncommitted implementation and specification work is preserved.</p>
 <p>The package suite passes, including the opt-in local Quarto/Pandoc check with an absent sibling and inert owner HTML/shortcodes. The source archive includes all seven vignettes and passes package checking with no errors, warnings, or notes. These are deterministic software and presentation checks, not new human-comprehension or agent-effectiveness trials. The accepted first draft remains the human review evidence; further refinement comes from ordinary use on these independent project books.</p>
+<p>The maintainer reviewed the books in all three repositories and accepted the initial result as sufficient to move on. They get the job done for the maker; substantial presentation streamlining and polish are still needed for broader reviewer usefulness. This feedback does not authorize a new polish increment or establish comprehension/agent-effectiveness results for other participants.</p>
+</section>
+<section id="proposed-refinement-distinguish-reader-guidance-from-source-content" class="level3">
+<h3 class="anchored" data-anchor-id="proposed-refinement-distinguish-reader-guidance-from-source-content">Proposed refinement: distinguish reader guidance from source content</h3>
+<p>Status: accepted direction, queued separately; not implemented in the first draft or included in the scaffold-updater increment.</p>
+<p>Place book-added explanations, reading instructions, chapter introductions, and provenance/role commentary in consistently labeled info boxes, separate from the reproduced owner text. Use a label such as “Book guidance” so locally customized presentation text is not mistaken for generic package authorship. Keep the source body intact, including any original callouts and status labels. Do not move actual dev-folder instructions into presentation-only guidance.</p>
+<p>Separately show framework provenance where evidence permits: verified unchanged seed, customized seeded artifact, or local artifact not recorded in the seed manifest. Unrecorded authorship or mixed content remains unknown/mixed; source status and project authority remain separate judgments. Do not infer provenance from prose style, directory, or an agent’s guess. An info box or origin badge cannot establish that text is safe to replace.</p>
+<p>The <a href="artifact-dev-features-scaffold-updater-md-6b6b761fd327.html#assessment-framework-rules-and-evolving-project-instances">updater design</a> owns generation, baseline, and update-safety rules. Reuse that evidence for presentation rather than creating a separate book-owned provenance registry. This could improve source/presentation clarity and expose the evidence needed for more mechanical updates without changing the underlying storage format.</p>
 </section>
 </section>
 
@@ -1264,8 +1283,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="pagination-link" aria-label="Requirements and domain context">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Requirements and domain context</span></span>
+      <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="pagination-link" aria-label="Version-aware scaffold updates">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Version-aware scaffold updates</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

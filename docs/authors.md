@@ -8,12 +8,12 @@
 ## Citation
 
 Dougherty M (2026). *reproducibleai: Reproducible AI*. R package version
-2026.12.8, <https://mvr-gis.github.io/reproducibleai/>.
+2026.12.8.9000, <https://mvr-gis.github.io/reproducibleai/>.
 
     @Manual{,
       title = {reproducibleai: Reproducible AI},
       author = {Michael Dougherty},
       year = {2026},
-      note = {R package version 2026.12.8},
+      note = {R package version 2026.12.8.9000},
       url = {https://mvr-gis.github.io/reproducibleai/},
     }
