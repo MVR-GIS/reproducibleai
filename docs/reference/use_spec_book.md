@@ -8,7 +8,7 @@ rewritten by setup.
 ## Usage
 
 ``` r
-use_spec_book(path = ".", quiet = FALSE)
+use_spec_book(path = ".", quiet = FALSE, presentation = 1L)
 ```
 
 ## Arguments
@@ -20,6 +20,13 @@ use_spec_book(path = ".", quiet = FALSE)
 - quiet:
 
   Suppress progress messages.
+
+- presentation:
+
+  Presentation version (1, 2 or 3) for new setup. When omitted, preserve
+  an existing configured version; new books default to version 1. An
+  explicit different version requires reviewed adoption, never
+  overwrite.
 
 ## Value
 

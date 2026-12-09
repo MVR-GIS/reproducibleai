@@ -33,4 +33,12 @@ acceptance. Raw HTML in included owner Markdown is displayed as code;
 local code/assets referenced outside the book are bundled as snapshots.
 Each repository's book is standalone. Outside-repository references are
 recorded without reading sibling checkouts or requiring their books.
+Presentation schema 2 adds Book guidance and read-only source-provenance
+framing. Schema 1 retains its prior layout. Rendering an unavailable or
+malformed provenance record reports unassessed context, not acceptance.
+Schema 3 adds grouped native navigation and whole-file framework framing.
+Declared navigation groups do not establish source origin or acceptance.
+An optional schema-3 \code{package_site} declaration adds a same-repository
+package-homepage backlink. Build that site first; its hash participates in
+book freshness. Without this declaration, no package site is required.
 }

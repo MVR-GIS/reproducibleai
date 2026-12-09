@@ -7,6 +7,30 @@ the specification for expert review. The accepted first draft retains detail;
 condensation and deduplication are separate source-maintenance work. No source
 requirements, scientific data, or implementation choices are changed by rendering.
 
+The [presentation refinement](../features/specification-book.md#proposed-refinement-distinguish-reader-guidance-from-source-content)
+has accepted requirements/design and opt-in version-2 support. Existing books
+retain their configured layout. Setup without an explicit version preserves
+existing presentation; new books default to 1. Use `presentation = 2L` only for
+explicit new setup. A version change in a configured book requires its reviewed
+configuration/filter/style diff; rerunning setup does not apply it. Reproducibleai's
+complete revised preview received maintainer approval and presentation 3 is
+adopted locally. The accepted
+[navigation/framework-content refinement](../features/specification-book.md#next-refinement-navigation-and-framework-content)
+adds opt-in presentation 3, with native website navigation for the HTML output
+and conspicuous whole-file/region framework framing. Use `presentation = 3L`
+only for explicit new setup. Existing books require a reviewed JSON/configuration/
+filter/style adoption diff, including the website-mode change; setup preserves
+their configured version. Review a complete isolated preview before actual adoption.
+Do not treat a status/date/scope header,
+an instruction-like paragraph, or absence from a seed manifest as origin evidence.
+Keep declared reading purpose, observed provenance and acceptance status separate.
+In schema 3, curate `navigation.path_groups` explicitly; new/unlisted documents
+remain Other documents. A locally customized framework file stays mixed, and
+comparison with a framework baseline alone does not establish framework origin.
+The visible group label is Framework. Each engineering topic's introductory link
+is Overview, with its descriptive page title and destination retained. Source
+content remains a neutral boundary label because not all source is project-derived.
+
 ## Adopt and customize
 
 1. Inspect the exact target, instructions, Git state, and existing documentation.
@@ -21,6 +45,17 @@ requirements, scientific data, or implementation choices are changed by renderin
    are accounted for rather than silently published as specification.
 4. Add a Specification item pointing to `spec/index.html` in the existing pkgdown
    navbar using a targeted reviewed edit. Preserve other navigation/configuration.
+5. For a paired package site, explicitly configure schema-3 `package_site` with
+   its same-repository HTML path and optional label, such as `docs/index.html` and
+   Package site. Build pkgdown first. The generated relative return link is
+   validated against that target, whose hash participates in book freshness.
+   Omit the declaration for independent books. Preserve custom text sidebar
+   headers; reconcile other header forms explicitly before pairing.
+
+For this package, Articles uses pkgdown's native vignette-title menu, with
+`navbar` declarations on the existing article groups. The redundant Documentation
+first top-level item is removed; keep the Specification book link. Do not restore
+handwritten copies of vignette titles that can drift independently.
 
 ## Build, check, and rebuild
 

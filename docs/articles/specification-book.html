@@ -29,18 +29,24 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/agentic-context.html">Documentation first</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/agentic-context.html">Start here: write and review the spec</a></li>
-    <li><a class="dropdown-item" href="../articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
-    <li><a class="dropdown-item" href="../articles/specification-book.html">Build and maintain a specification book</a></li>
-    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
-    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
-    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
-    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM and environment provenance</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="../articles/agentic-context.html">Documentation first: help experts write the spec</a></li>
+    <li><a class="dropdown-item" href="../articles/rep-research-ai.html">Reproducible Research in the Age of AI Agents</a></li>
+    <li><a class="dropdown-item" href="../articles/specification-book.html">Build and maintain a project specification book</a></li>
+    <li><a class="dropdown-item" href="../articles/scaffold-updates.html">Update an existing scaffold while preserving local intent</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Optional routing evaluation</h6></li>
+    <li><a class="dropdown-item" href="../articles/review-agentic-routing-benchmarks.html">Agentic routing, Step 1: Review the benchmark</a></li>
+    <li><a class="dropdown-item" href="../articles/agentic-routing-evaluation.html">Agentic routing, Step 2: Run the evaluation</a></li>
+    <li><a class="dropdown-item" href="../articles/interpret-agentic-routing-health.html">Agentic routing, Step 3: Interpret routing health</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Environment provenance</h6></li>
+    <li><a class="dropdown-item" href="../articles/sbom.html">SBOM for R Package Repositories (renv + GitHub Actions)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -163,6 +169,74 @@ repository or invent hosted destinations for uncommitted work.</p>
 <p>Use real project feedback to refine accessibility and source
 maintenance. Changes to scientific meaning still belong in the owning
 specification and normal expert-review loop.</p>
+</div>
+<div class="section level2">
+<h2 id="opt-in-presentation-2">Opt-in presentation 2<a class="anchor" aria-label="anchor" href="#opt-in-presentation-2"></a>
+</h2>
+<p>Presentation 2 groups book-added explanations in labeled Book
+guidance boxes. The source remains expanded and unchanged. Provenance
+labels distinguish current baseline comparisons from recorded
+dispositions and requirements acceptance. Recognized enrolled region
+boundaries can become labels; unclassified or unsupported provenance
+remains explicit, with the full source retained.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># New setup only, in a project that does not already have a configured book:</span></span>
+<span><span class="fu">reproducibleai</span><span class="fu">::</span><span class="fu"><a href="../reference/use_spec_book.html">use_spec_book</a></span><span class="op">(</span><span class="st">"path/to/project"</span>, presentation <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span></code></pre></div>
+<p>The new-book default remains presentation 1. Repeating setup without
+an explicit version preserves an existing configured version, including
+version 2. Requesting a different version for an existing book requires
+reviewing/adopting an exact configuration/filter/style diff; setup does
+not overwrite customized assets. Keep local introductions, reading
+parts, roles, exclusions, and external-reference records. Installing a
+package does not adopt the new presentation for a project.</p>
+<p>Source provenance is assessed read-only against the scaffold manifest
+and its recorded hashes. No updater, model, network lookup, or sibling
+repository is required. A local variation is an expected state. A
+matching hash, declared role, current generation, or technically fresh
+book does not accept requirements or establish scientific correctness.
+Unknown framing does not hide source content.</p>
+</div>
+<div class="section level2">
+<h2 id="opt-in-presentation-3">Opt-in presentation 3<a class="anchor" aria-label="anchor" href="#opt-in-presentation-3"></a>
+</h2>
+<p>Presentation 3 adds Start here, Specification, Reference and Find
+navigation, using Quarto’s native website sidebar for the HTML product.
+Engineering groups separate declared Project documents, Framework, Mixed
+documents and Other documents where present. Edit
+<code>navigation.path_groups</code> in <code>book.json</code> to curate
+those reading purposes. New/unlisted paths remain Other documents;
+status headers, filenames and seed membership do not infer reading
+roles. Each topic’s orientation link is labeled Overview; the page
+retains its descriptive title and document lists.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># New setup only:</span></span>
+<span><span class="fu">reproducibleai</span><span class="fu">::</span><span class="fu"><a href="../reference/use_spec_book.html">use_spec_book</a></span><span class="op">(</span><span class="st">"path/to/project"</span>, presentation <span class="op">=</span> <span class="fl">3L</span><span class="op">)</span></span></code></pre></div>
+<p>Whole-source framework boxes require recorded framework origin.
+Modified seeded files are visibly identified as containing local
+changes. Valid enrolled regions take precedence; project and untagged
+spans remain outside framework boxes. A retained local file’s comparison
+with a framework baseline does not establish its origin. Technical
+details remain in Book guidance, and source stays expanded.</p>
+<p>An existing book needs its own reviewed adoption diff, including
+project type <code>website</code>, site configuration, schema-3
+navigation declarations, filter and stylesheet. Versions 1 and 2 retain
+their layouts; new setup still defaults to 1. No source enrollment,
+publication, PDF/EPUB support or source acceptance is implied.</p>
+</div>
+<div class="section level2">
+<h2 id="link-back-to-the-package-site">Link back to the package site<a class="anchor" aria-label="anchor" href="#link-back-to-the-package-site"></a>
+</h2>
+<p>For a package-centric project, add this optional entry to
+presentation-3 <code>spec-book/book.json</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="st">"package_site"</span><span class="er">:</span> <span class="fu">{</span><span class="dt">"path"</span><span class="fu">:</span> <span class="st">"docs/index.html"</span><span class="fu">,</span> <span class="dt">"label"</span><span class="fu">:</span> <span class="st">"Package site"</span><span class="fu">}</span></span></code></pre></div>
+<p>Build pkgdown first, then rebuild the specification book. A visible
+sidebar link returns to that homepage using a relative URL that works
+locally and when hosted. The target must be an existing same-repository
+HTML file outside the book output; it is validated, not copied into the
+book. Its hash participates in freshness, so rebuild the book after the
+package homepage changes. Existing text sidebar headers are retained;
+reconcile other header structures before pairing. Omit this declaration
+for a book without a paired package site.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

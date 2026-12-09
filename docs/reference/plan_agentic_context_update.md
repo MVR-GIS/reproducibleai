@@ -11,7 +11,8 @@ plan_agentic_context_update(
   path = ".",
   target = NULL,
   resolutions = list(),
-  baselines = list()
+  baselines = list(),
+  region_resolutions = list()
 )
 ```
 
@@ -34,6 +35,13 @@ plan_agentic_context_update(
 
   Named list of historical rendered UTF-8 text, checked against recorded
   legacy hashes. Historical content is never guessed or downloaded.
+
+- region_resolutions:
+
+  Optional named lists by enrolled path then framework region ID, each
+  using retain/defer/replace, reason, and content for replace.
+  Whole-file enrollment uses adopt_regions = TRUE in that path's
+  resolution.
 
 ## Value
 

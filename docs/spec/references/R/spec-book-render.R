@@ -1,8 +1,12 @@
 # Standard Quarto/Pandoc handle rendering; these helpers supply repository
 # snapshots, link context, coverage, and non-destructive promotion semantics.
-spec_book_prepare <- function(root, stage, config, version = NULL) {
+spec_book_prepare <- function(root, stage, config, version = NULL, output="docs/spec") {
   inv <- spec_book_inventory(root,config)
   inventory <- inv$included
+  version2 <- config$schema_version>=2L
+  version3 <- identical(config$schema_version,3L)
+  package_site <- spec_book_package_site(root,config,output)
+  provenance <- if(version2) spec_book_source_provenance(root,inventory) else NULL
   revision <- spec_book_git(root,c("rev-parse","HEAD"))
   dirty <- unique(c(spec_book_git(root,c("diff","--name-only","HEAD")),
     spec_book_git(root,c("ls-files","--others","--exclude-standard"))))
@@ -38,6 +42,7 @@ spec_book_prepare <- function(root, stage, config, version = NULL) {
     vapply(sources,function(p) substr(paste(as.character(openssl::sha256(charToRaw(p))),collapse=""),1L,12L),character(1)))
   stopifnot(!anyDuplicated(pages))
   names(pages) <- sources
+  navigation <- if(version3) spec_book_navigation(config,sources,parts,pages) else NULL
   roles <- vapply(seq_along(sources), function(i) artifact_role(sources[i], parts[i]), character(1))
   title_for <- function(path) {
     if (basename(path) == "README.md") {
@@ -59,6 +64,7 @@ spec_book_prepare <- function(root, stage, config, version = NULL) {
   }
   quoted <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE))
   inputs <- unique(c(inventory, file.path("spec-book",spec_book_tree(file.path(root,"spec-book"))),
+    if(!is.null(package_site)) package_site$path,
     if(file.exists(file.path(root,"DESCRIPTION"))) "DESCRIPTION"))
   before <- spec_book_hashes(root,inputs)
   book_files <- spec_book_tree(file.path(root,"spec-book"))
@@ -77,16 +83,30 @@ spec_book_prepare <- function(root, stage, config, version = NULL) {
   reference_urls <- stats::setNames(as.list(paste0("references/",known,
     ifelse(grepl("[.]html?$",known,ignore.case=TRUE),".txt",""))),known)
   dir.create(file.path(stage,"reference-requests"))
+  if(version2) dir.create(file.path(stage,"presentation-assessments"))
   metadata <- list(source_pages = stats::setNames(as.list(paste0(unname(pages), ".html")), sources),
     source_assets = stats::setNames(as.list(paste0("sources/",sources)),sources),
     source_snapshot_root = normalizePath(file.path(stage,"sources"),winslash="/"),
     repository_files = reference_urls,
     external_references = config$external_references,
+    source_provenance = provenance,
+    presentation_assessments_dir = if(version2) normalizePath(file.path(stage,"presentation-assessments"),winslash="/") else NULL,
     reference_requests_dir = normalizePath(file.path(stage,"reference-requests"),winslash="/"))
   jsonlite::write_json(metadata, file.path(stage, "_metadata.yml"), auto_unbox = TRUE, pretty = TRUE)
   qconfig <- yaml::yaml.load(paste(readLines(file.path(root,"spec-book/_quarto.yml"), encoding = "UTF-8"), collapse = "\n"))
   qconfig$filters <- as.list(qconfig$filters)
-  qconfig$book$title <- gsub("{{PROJECT}}",spec_book_project(root),qconfig$book$title,fixed=TRUE)
+  site_key <- if(version3) "website" else "book"
+  if(version3 && (!identical(qconfig$project$type,"website") || !is.list(qconfig$website)))
+    stop("Presentation 3 needs its reviewed native website configuration.",call.=FALSE)
+  qconfig[[site_key]]$title <- gsub("{{PROJECT}}",spec_book_project(root),qconfig[[site_key]]$title,fixed=TRUE)
+  if(!is.null(package_site)) {
+    existing <- qconfig$website$sidebar$header
+    if(!is.null(existing) && (!is.character(existing) || length(existing)!=1L))
+      stop("Pairing requires a text sidebar header; reconcile the existing header first.",call.=FALSE)
+    back <- paste0('<a class="spec-package-site" href="',html_escape(package_site$href),'">',
+      html_escape(package_site$label),'</a>')
+    qconfig$website$sidebar$header <- paste(c(back,existing),collapse="\n\n")
+  }
   chapters <- list("index.qmd", "review.qmd")
   if ("dev/README.md" %in% sources) chapters <- c(chapters,list(paste0(pages[["dev/README.md"]],".qmd")))
   for (part in names(book_parts)) {
@@ -96,18 +116,31 @@ spec_book_prepare <- function(root, stage, config, version = NULL) {
       "dev/features/README.md", "dev/architecture/README.md", "dev/architecture/design.md",
       "dev/decisions/README.md", "AGENTS.md", "dev/governance/README.md")
     group <- group[order(match(sources[group], preferred, nomatch = length(preferred) + 1L), sources[group])]
+    if(version3) group <- navigation$ordered[[part]]
     part_page <- paste0("part-", part, ".qmd")
     part_info <- book_parts[[part]]
     part_info$why <- unlist(part_info$why,use.names=FALSE)
+    orientation <- c(as.vector(rbind(part_info$why, "")), "## Questions for review", "",part_info$review)
     body <- c("---", paste0("title: ", quoted(part_info$title)), "---", "",
-      as.vector(rbind(part_info$why, "")), "## Questions for review", "",
-      part_info$review, "", "## Documents in this part", "",
-      paste0("- [", titles[group], "](", unname(pages[group]), ".qmd)  -  ", roles[group]))
+      if(version2) spec_book_guidance(orientation) else orientation,
+      "", "## Documents in this part", "",
+      if(version3) unlist(lapply(names(spec_book_reading_groups()),function(kind) {
+        selected <- group[navigation$groups[group]==kind]
+        if(!length(selected)) return(character())
+        c(paste0("### ",spec_book_reading_groups()[[kind]]),"",
+          paste0("- [",titles[selected],"](",unname(pages[selected]),".qmd)  -  ",roles[selected]),"")
+      }),use.names=FALSE) else
+        paste0("- [", titles[group], "](", unname(pages[group]), ".qmd)  -  ", roles[group]))
     writeLines(body, file.path(stage, part_page))
     chapters <- c(chapters, list(list(part = part_page,
       chapters = as.list(paste0(unname(pages[group]), ".qmd")))))
   }
-  qconfig$book$chapters <- c(chapters, list("catalogue.qmd"))
+  if(version3) {
+    qconfig$website$sidebar$contents <- navigation$contents
+    qconfig$website$`page-navigation` <- TRUE
+    qconfig$project$render <- unlist(lapply(navigation$chapters,function(x)
+      if(is.list(x)) c(x$part,unlist(x$chapters)) else x),use.names=FALSE)
+  } else qconfig$book$chapters <- c(chapters,list("catalogue.qmd"))
   jsonlite::write_json(qconfig, file.path(stage, "_quarto.yml"), auto_unbox = TRUE, pretty = TRUE)
   for (i in seq_along(sources)) {
     path <- sources[i]
@@ -153,52 +186,73 @@ spec_book_prepare <- function(root, stage, config, version = NULL) {
         paste0("[Download the exact source snapshot](sources/",path,"). Size: ",
           file.info(file.path(root,path))$size," bytes."))
     }
+    if(version2 && ext != "md") {
+      if(startsWith(body[1],"Source displayed") || startsWith(body[1],"Binary or non-text")) {
+        intro <- paste(intro,body[1]);body <- body[-1L]
+      }
+      body <- c("::::: {.spec-source-reference}","","::: {.spec-source-label}","Source content",":::","",body,"",":::::")
+      if(version3) body <- spec_book_frame_reference(body,provenance[[path]])
+    }
+    context <- if(version2) spec_book_chapter_guidance(path,roles[i],intro,revision,dirty,before[[path]],provenance[[path]]) else
+      c(paste0("**Role / authority:** ",roles[i]),"",intro,"",info)
+    if(version3) context <- append(context,c("",
+      paste0("**Reading group (declared):** ",spec_book_reading_groups()[[navigation$groups[i]]],
+        ". This organizes reading; it does not establish origin or acceptance.")),after=2L)
     writeLines(c("---", paste0("title: ", quoted(titles[i])),
-      paste0("source_path: ", path), "---", "",
-      paste0("**Role / authority:** ", roles[i]), "", intro, "", info, "", body),
+      paste0("source_path: ", path), "---", "",context,"",body),
       file.path(stage, paste0(pages[i], ".qmd")))
   }
   coverage <- data.frame(path = sources, title = titles, part = parts, role = roles,
     rendered = TRUE, page = paste0(unname(pages), ".html"),
     sha256 = unname(before[sources]), stringsAsFactors = FALSE)
+  if(version3) coverage$reading_group <- unname(navigation$groups)
   search_text <- vapply(seq_along(sources), function(i) {
     headings <- if (grepl("[.]md$",sources[i],ignore.case=TRUE)) grep("^#{1,6} ", readLines(file.path(root,sources[i]), warn = FALSE,encoding="UTF-8"), value = TRUE) else character()
-    tolower(paste(c(titles[i], sources[i], parts[i], roles[i], headings), collapse = " "))
+    tolower(paste(c(titles[i], sources[i], parts[i], roles[i],
+      if(version3) spec_book_reading_groups()[[navigation$groups[i]]],headings), collapse = " "))
   }, character(1))
   rows <- vapply(seq_along(sources), function(i) paste0("<tr data-search='",
     html_escape(search_text[i]), "'><td><a href='", pages[i], ".html'>",
     html_escape(titles[i]), "</a><br><small>", html_escape(sources[i]),
     "</small></td><td>", html_escape(if (parts[i]=="framework") "Artifact framework" else book_parts[[parts[i]]]$title),
-    "</td><td>", html_escape(roles[i]), "</td></tr>"), character(1))
+    "</td><td>",html_escape(paste(c(if(version3) spec_book_reading_groups()[[navigation$groups[i]]],roles[i]),collapse=" - ")), "</td></tr>"), character(1))
   writeLines(c("---", 'title: "Artifact finder and coverage"', 'include-after-body: catalogue-filter.html', "---", "",
-    "Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.", "",
-    paste(nrow(coverage)-1L, "files under dev and AGENTS.md are included. Exclusions are listed below."), "",
+    if(version2) spec_book_guidance(c(
+      "Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.","",
+      paste(nrow(coverage)-1L,"files under dev and AGENTS.md are included. Exclusions are listed below."))) else c(
+      "Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.","",
+      paste(nrow(coverage)-1L,"files under dev and AGENTS.md are included. Exclusions are listed below.")), "",
     "<label for='artifact-filter'><strong>Find an artifact</strong></label>",
     "<input id='artifact-filter' type='search' class='form-control' placeholder='Try units, drift, proposed, migration, or a filename' aria-describedby='artifact-count'>",
     paste0("<p id='artifact-count' aria-live='polite'>", length(sources), " of ", length(sources), " artifacts shown</p>"),
     "<div class='table-responsive'><table id='artifact-catalogue' class='table table-striped'>",
     "<thead><tr><th>Artifact</th><th>Engineering part</th><th>Role / status context</th></tr></thead><tbody>",
     rows, "</tbody></table></div>", "", "## Exclusions", "",
-    if (!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded))), file.path(stage, "catalogue.qmd"))
+    if(version2) spec_book_guidance(if(!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded))) else
+      if (!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded))), file.path(stage, "catalogue.qmd"))
   manifest <- list(base_commit = revision, selected_sources = sources,
     scope = "Included dev artifacts plus AGENTS, with explicit exclusions",
     acceptance = "Presentation only; source acceptance, implementation, and verification remain distinct",
     dirty_tracked_files = dirty, quarto_version = version,
     source_and_presentation_sha256 = as.list(before), coverage = coverage,
-    external_links = "Not fetched or validated; local references bundled as exact snapshots")
+    external_links = "Not fetched or validated; local references bundled as exact snapshots",
+    presentation_schema = config$schema_version, source_provenance = provenance,navigation=navigation,
+    package_site=package_site[c("path","label","href")])
   jsonlite::write_json(manifest, file.path(stage, "preview-inputs.json"), auto_unbox = TRUE, pretty = TRUE)
 
   # Substitute only project presentation metadata in staged front matter.
   for (p in list.files(stage,pattern="[.]qmd$",full.names=TRUE)) {
     lines <- readLines(p,warn=FALSE,encoding="UTF-8")
     lines <- gsub("{{PROJECT}}",spec_book_project(root),lines,fixed=TRUE)
+    if(version2 && basename(p) %in% c("index.qmd","review.qmd")) lines <- spec_book_frame_page(lines)
     if (length(lines) && lines[1]=="---") lines <- append(lines,
       paste0("request_key: ",tools::file_path_sans_ext(basename(p))),after=1L)
     writeLines(lines,p,useBytes=TRUE)
   }
   list(coverage=coverage,input_hashes=before,inventory=inventory,
     presentation_inventory=spec_book_tree(file.path(root,"spec-book")),excluded=inv$excluded,
-    known_references=reference_urls,references=unname(csv_references))
+    known_references=reference_urls,references=unname(csv_references),source_provenance=provenance,
+    presentation_schema=config$schema_version,navigation=navigation,package_site=package_site)
 }
 
 spec_book_references <- function(root,stage,prepared) {
@@ -242,15 +296,17 @@ spec_book_references <- function(root,stage,prepared) {
     writeLines(c(records,"</body></html>"),file.path(stage,"_site","external-references.html"))
   }
   prepared$references <- requests
+  prepared$presentation_assessments <- spec_book_presentation_assessments(stage,prepared)
   # Include all reference bytes in source snapshots/provenance, never fetch them.
   info <- jsonlite::read_json(file.path(stage,"_site","preview-inputs.json"))
   info$source_and_presentation_sha256 <- as.list(prepared$input_hashes)
   info$references <- requests
+  if(length(prepared$presentation_assessments)) info$presentation_assessments <- prepared$presentation_assessments
   jsonlite::write_json(info,file.path(stage,"_site","preview-inputs.json"),auto_unbox=TRUE,pretty=TRUE)
   prepared
 }
 
-spec_book_validate_links <- function(site) {
+spec_book_validate_links <- function(site,package_site=NULL) {
   html <- list.files(site, pattern = "\\.html$", recursive = TRUE, full.names = TRUE)
   ids <- lapply(html, function(p) xml2::xml_attr(xml2::xml_find_all(xml2::read_html(p), "//*[@id]"), "id"))
   names(ids) <- normalizePath(html, winslash = "/")
@@ -260,6 +316,11 @@ spec_book_validate_links <- function(site) {
     urls <- xml2::xml_text(xml2::xml_find_all(doc, "//@href | //@src"))
     for (url in urls) {
       if (!nzchar(url) || url == "#") next
+      if(!is.null(package_site) && identical(url,package_site$href)) {
+        if(!file.exists(package_site$target) || dir.exists(package_site$target))
+          stop("Configured package site is missing: ",package_site$path,call.=FALSE)
+        checked <- checked+1L;next
+      }
       if (grepl("^([A-Za-z][A-Za-z0-9+.-]*:|//)", url)) next
       parts <- strsplit(url, "#", fixed = TRUE)[[1]]
       path <- utils::URLdecode(sub("\\?.*$", "", parts[1]))

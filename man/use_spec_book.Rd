@@ -4,12 +4,16 @@
 \alias{use_spec_book}
 \title{Add an optional specification book to an existing scaffold}
 \usage{
-use_spec_book(path = ".", quiet = FALSE)
+use_spec_book(path = ".", quiet = FALSE, presentation = 1L)
 }
 \arguments{
 \item{path}{Repository root.}
 
 \item{quiet}{Suppress progress messages.}
+
+\item{presentation}{Presentation version (1, 2 or 3) for new setup. When omitted,
+preserve an existing configured version; new books default to version 1.
+An explicit different version requires reviewed adoption, never overwrite.}
 }
 \value{
 A list of created and preserved paths and a pkgdown navigation hint.

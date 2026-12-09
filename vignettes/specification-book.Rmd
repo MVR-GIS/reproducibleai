@@ -93,3 +93,74 @@ outside the repository or invent hosted destinations for uncommitted work.
 Use real project feedback to refine accessibility and source maintenance.
 Changes to scientific meaning still belong in the owning specification and
 normal expert-review loop.
+
+
+## Opt-in presentation 2
+
+Presentation 2 groups book-added explanations in labeled Book guidance boxes.
+The source remains expanded and unchanged. Provenance labels distinguish current
+baseline comparisons from recorded dispositions and requirements acceptance.
+Recognized enrolled region boundaries can become labels; unclassified or
+unsupported provenance remains explicit, with the full source retained.
+
+```{r eval=FALSE}
+# New setup only, in a project that does not already have a configured book:
+reproducibleai::use_spec_book("path/to/project", presentation = 2L)
+```
+
+The new-book default remains presentation 1. Repeating setup without an explicit
+version preserves an existing configured version, including version 2. Requesting
+a different version for an existing book requires reviewing/adopting an exact
+configuration/filter/style diff; setup does not overwrite customized assets.
+Keep local introductions, reading parts, roles, exclusions, and external-reference
+records. Installing a package does not adopt the new presentation for a project.
+
+Source provenance is assessed read-only against the scaffold manifest and its
+recorded hashes. No updater, model, network lookup, or sibling repository is
+required. A local variation is an expected state. A matching hash, declared role,
+current generation, or technically fresh book does not accept requirements or
+establish scientific correctness. Unknown framing does not hide source content.
+
+## Opt-in presentation 3
+
+Presentation 3 adds Start here, Specification, Reference and Find navigation,
+using Quarto's native website sidebar for the HTML product. Engineering groups
+separate declared Project documents, Framework, Mixed documents
+and Other documents where present. Edit `navigation.path_groups` in `book.json`
+to curate those reading purposes. New/unlisted paths remain Other documents;
+status headers, filenames and seed membership do not infer reading roles.
+Each topic's orientation link is labeled Overview; the page retains its
+descriptive title and document lists.
+
+```{r eval=FALSE}
+# New setup only:
+reproducibleai::use_spec_book("path/to/project", presentation = 3L)
+```
+
+Whole-source framework boxes require recorded framework origin. Modified seeded
+files are visibly identified as containing local changes. Valid enrolled regions
+take precedence; project and untagged spans remain outside framework boxes.
+A retained local file's comparison with a framework baseline does not establish
+its origin. Technical details remain in Book guidance, and source stays expanded.
+
+An existing book needs its own reviewed adoption diff, including project type
+`website`, site configuration, schema-3 navigation declarations, filter and
+stylesheet. Versions 1 and 2 retain their layouts; new setup still defaults to 1.
+No source enrollment, publication, PDF/EPUB support or source acceptance is implied.
+
+## Link back to the package site
+
+For a package-centric project, add this optional entry to presentation-3
+`spec-book/book.json`:
+
+```json
+"package_site": {"path": "docs/index.html", "label": "Package site"}
+```
+
+Build pkgdown first, then rebuild the specification book. A visible sidebar link
+returns to that homepage using a relative URL that works locally and when hosted.
+The target must be an existing same-repository HTML file outside the book output;
+it is validated, not copied into the book. Its hash participates in freshness,
+so rebuild the book after the package homepage changes. Existing text sidebar
+headers are retained; reconcile other header structures before pairing.
+Omit this declaration for a book without a paired package site.

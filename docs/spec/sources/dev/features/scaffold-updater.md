@@ -175,8 +175,9 @@ with the same whole-file Git eligibility and recovery boundary. Enrollment is
 not inferred and an unmarked target cannot silently overwrite enrolled files.
 The default remains untagged. Reproducibleai's separately approved two-file
 enrollment is applied and verified; other repositories still need their own
-reviewed plans. Book presentation remains separately queued; essential
-requirements remain visible in owner text independently of rendering.
+reviewed plans. The separate [book-presentation draft](specification-book.md#proposed-refinement-distinguish-reader-guidance-from-source-content)
+has opt-in tooling and a separate preview/adoption review; essential requirements
+remain visible in owner text independently of rendering.
 
 ## Accepted implementation design
 

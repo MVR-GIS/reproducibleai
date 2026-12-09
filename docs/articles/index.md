@@ -12,6 +12,12 @@
   analyst intent, system design decisions, and institutional knowledge
   as durable project artifacts.
 
+- [Build and maintain a project specification
+  book](https://mvr-gis.github.io/reproducibleai/articles/specification-book.md):
+
+- [Update an existing scaffold while preserving local
+  intent](https://mvr-gis.github.io/reproducibleai/articles/scaffold-updates.md):
+
 ### Optional routing evaluation
 
 - [Agentic routing, Step 1: Review the

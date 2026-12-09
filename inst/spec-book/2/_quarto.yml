@@ -1,0 +1,32 @@
+project:
+  type: book
+  output-dir: _site
+  resources:
+    - sources/**
+    - preview-inputs.json
+
+book:
+  title: "{{PROJECT}} specification"
+  subtitle: "Intent, requirements, design, decisions, and evidence"
+  search: false
+  sidebar:
+    collapse-level: 1
+  chapters:
+    - index.qmd
+  page-footer: "Local specification draft Â· source documents govern Â· not published"
+
+format:
+  html:
+    theme: cosmo
+    css: presentation.css
+    toc: true
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+
+execute:
+  eval: false
+
+filters:
+  - source-links.lua

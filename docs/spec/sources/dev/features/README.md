@@ -13,5 +13,14 @@ Current implementation: [version-aware scaffold updates](scaffold-updater.md).
 The accepted [Markdown-region extension](markdown-regions.md) adds opt-in
 body comparisons and protected text; real enrollment still requires a reviewed
 per-repository candidate. It does not change the untagged default.
-The [specification book](specification-book.md) has completed its initial adoption;
-presentation refinement remains future work informed by project use.
+The [specification book](specification-book.md) has completed its initial adoption.
+Its [presentation refinement](specification-book.md#proposed-refinement-distinguish-reader-guidance-from-source-content)
+has accepted requirements/design and verified opt-in version-2 tooling. The
+maintainer reviewed the complete isolated preview and found the guidance/source
+distinction clear. The accepted [navigation/framework-content refinement](specification-book.md#next-refinement-navigation-and-framework-content)
+addresses remaining navigation and framework/project confusion through opt-in
+presentation 3. Its baseline implementation passes all 692 expectations and
+package checking. The maintainer approved the complete revised preview and
+local adoption, with Overview navigation links and the Framework group label.
+Maintain the actual book from the owners; other repositories require separate
+review. Agent behavior remains unassessed.

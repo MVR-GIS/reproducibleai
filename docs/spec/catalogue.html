@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-935c6021a20cabd97eab0a19f480e49c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f37043fca5f9b6498928b04d5d352ac5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -61,6 +61,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="presentation.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -72,7 +73,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./catalogue.html"><span class="chapter-title">Artifact finder and coverage</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./catalogue.html">Find</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -81,7 +82,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="quarto-sidebar-header"><div class="sidebar-header-item">
+<p><a class="spec-package-site" href="../index.html">Package site</a></p>
+</div></div>
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Let the spec govern the work</a> 
@@ -89,452 +92,698 @@ ul.task-list li input[type="checkbox"] {
       </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A specification for expert review</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./review.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reviewing intent, contracts, and evidence</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The artifact framework</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Intent and requirements</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Intent and requirements">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">goals artifact conventions</span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A specification for expert review</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-goals-project-purpose-md-3bf502bb0895.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project purpose and governing requirements</span></a>
+  <a href="./review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviewing intent, contracts, and evidence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project plan</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">features artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-agentic-context-standard-md-45f5d3144523.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conversational specification development (invisible onboarding)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Markdown regions for scaffold updates</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requirements and domain context</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Version-aware scaffold updates</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-readable narrative specification book</span></a>
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The artifact framework</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Architecture and contracts</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Architecture and contracts">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Specification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Purpose &amp; requirements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">architecture artifact conventions</span></a>
+  <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-purpose-md-3bf502bb0895.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project purpose and governing requirements</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context standard 0.1 design</span></a>
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project plan</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Installed scaffold manifest</span></a>
+  <a href="./artifact-dev-features-agentic-context-standard-md-45f5d3144523.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context standard</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">schemas artifact conventions</span></a>
+  <a href="./artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-routing evaluation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint schema</span></a>
+  <a href="./artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conversational specification development (invisible onboarding)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-schemas-context-evidence-md-a619631ea588.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Context evidence conventions</span></a>
+  <a href="./artifact-dev-features-markdown-regions-md-ee4eab80608c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Markdown regions for scaffold updates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-schemas-project-schemas-md-5051450040e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context schemas</span></a>
+  <a href="./artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Requirements and domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-scaffold-updater-md-6b6b761fd327.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Version-aware scaffold updates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-specification-book-md-5db231a6a120.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-readable narrative specification book</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Decisions and rationale</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Decisions and rationale">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">decisions artifact conventions</span></a>
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">goals artifact conventions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0001: Adopt development-governance as a first-class <code>reproducibleai</code> capability</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0002: Adopt parameterized help for <code>golem</code>-based Shiny apps as a <code>reproducibleai</code> capability</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0003: Adopt handler-based installation for static instruction modules</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0004: Hybrid AI methodology and MCP-aware integration</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Architecture Decision Record (ADR) 001: Local Agentic R/Python Development and RAG Stack</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0006: Replace session instruction modules with durable agentic context</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0007: Evaluate agentic routing with isolated repeated Codex runs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0008: Derive competency criteria independently from routing instructions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0009: Adopt human-agent decision governance for manual dogfooding</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0010: Stabilize lean human-agent collaboration after FGDB pilot</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0011: Pilot requirements, source traceability, and modular domain context</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0012: Add opt-in offline evidence-link diagnostics</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-0013: Prioritize conversational onboarding for adoption</span></a>
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">features artifact conventions</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Governance and governed work</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Governance and governed work">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Architecture &amp; contracts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agent instructions</span></a>
+  <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context standard 0.1 design</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">governance artifact conventions</span></a>
+  <a href="./artifact-dev-schemas-context-evidence-md-a619631ea588.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context evidence conventions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context artifact authority and lifecycle</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Human-agent collaboration and decision governance</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">workflows artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-routing evaluation workflow</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-build-specification-book-md-53820801e778.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Build and maintain a project specification book</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review maintained context evidence</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complete a development task</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Document requirements through conversation before implementation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consult, investigate, decide, implement, and verify</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Consolidate decisions and keep the specification consistent</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R package development</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Update an existing reproducibleai scaffold</span></a>
+  <a href="./artifact-dev-schemas-project-schemas-md-5051450040e8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context schemas</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Verification and review evidence</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Verification and review evidence">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regional-curve source traceability pilot</span></a>
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">architecture artifact conventions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic routing health</span></a>
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installed scaffold manifest</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-context-evidence-csv-aa3562430629.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Claim-to-source evidence records</span></a>
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">schemas artifact conventions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Package-wide documentation-first review</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agentic-context migration 0.1</span></a>
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint schema</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-experiments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Reference: historical architecture</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Reference: historical architecture">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Decisions &amp; rationale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</span></a>
+  <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0001: Adopt development-governance as a first-class <code>reproducibleai</code> capability</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Local AI Architecture</span></a>
+  <a href="./artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0002: Adopt parameterized help for <code>golem</code>-based Shiny apps as a <code>reproducibleai</code> capability</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Local-first architecture experiment</span></a>
+  <a href="./artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0003: Adopt handler-based installation for static instruction modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0004: Hybrid AI methodology and MCP-aware integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Architecture Decision Record (ADR) 001: Local Agentic R/Python Development and RAG Stack</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0006: Replace session instruction modules with durable agentic context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0007: Evaluate agentic routing with isolated repeated Codex runs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0008: Derive competency criteria independently from routing instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0009: Adopt human-agent decision governance for manual dogfooding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0010: Stabilize lean human-agent collaboration after FGDB pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0011: Pilot requirements, source traceability, and modular domain context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0012: Add opt-in offline evidence-link diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0013: Prioritize conversational onboarding for adoption</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Reference: unfinished work and handoffs</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Reference: unfinished work and handoffs">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">checkpoints artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">archive artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">current artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Agentic-routing evaluation paused after baseline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Brainstorming Context Handoff: Extending <code>reproducibleai</code></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Context evidence and reference integration paused</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Recover the documentation-first onboarding pilot</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">telemetry_handoff</span></a>
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">decisions artifact conventions</span></a>
   </div>
 </li>
       </ul>
   </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Governance &amp; workflows</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-agent collaboration and decision governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-routing evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-build-specification-book-md-53820801e778.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Build and maintain a project specification book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Review maintained context evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Consult, investigate, decide, implement, and verify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent instructions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R package development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Verification &amp; evidence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regional-curve source traceability pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic routing health</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-context-evidence-csv-aa3562430629.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claim-to-source evidence records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Package-wide documentation-first review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context migration 0.1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Reference: templates and development tools</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Reference: templates and development tools">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Historical designs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Checkpoint: Short task name</span></a>
+  <a href="./part-experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ADR-NNNN: Title</span></a>
+  <a href="./artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local AI Architecture</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">scripts artifact conventions</span></a>
+  <a href="./artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local-first architecture experiment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">Work in progress</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Agentic-routing evaluation paused after baseline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-development-r-951c6ed979fd.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: development.R</span></a>
+  <a href="./artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Brainstorming Context Handoff: Extending <code>reproducibleai</code></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Developer source: package-bootstrap.R</span></a>
+  <a href="./artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Context evidence and reference integration paused</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-working-readme-md-193da91d0db3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">working artifact conventions</span></a>
+  <a href="./artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Recover the documentation-first onboarding pilot</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">telemetry_handoff</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">archive artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">current artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-25-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-development-r-951c6ed979fd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: development.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: package-bootstrap.R</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-26" aria-controls="quarto-sidebar-section-26" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-26-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-26" aria-labelledby="quarto-sidebar-section-26-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">scripts artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-working-readme-md-193da91d0db3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">working artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./catalogue.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Artifact finder and coverage</span></a>
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Find</span></a>
   </div>
 </li>
     </ul>
@@ -544,7 +793,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#exclusions" id="toc-exclusions" class="nav-link active" data-scroll-target="#exclusions">Exclusions</a></li>
@@ -556,7 +805,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Artifact finder and coverage</span></h1>
+<h1 class="title">Artifact finder and coverage</h1>
 </div>
 
 
@@ -573,11 +822,23 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.</p>
-<p>68 files under dev and AGENTS.md are included. Exclusions are listed below.</p>
+<p>69 files under dev and AGENTS.md are included. Exclusions are listed below.</p>
+</div>
+</div>
 <label for="artifact-filter"><strong>Find an artifact</strong></label> <input id="artifact-filter" type="search" class="form-control" placeholder="Try units, drift, proposed, migration, or a filename" aria-describedby="artifact-count">
 <p id="artifact-count" aria-live="polite">
-69 of 69 artifacts shown
+70 of 70 artifacts shown
 </p>
 <div class="table-responsive">
 <table id="artifact-catalogue" class="table table-striped">
@@ -595,18 +856,18 @@ Role / status context
 </tr>
 </thead>
 <tbody>
-<tr data-search="agent instructions agents.md governance standing agent rules and routes # agent instructions ## identity and scope ## always-applicable rules ## conditional context routes ## completion governance ## verification and information governance">
+<tr data-search="agent instructions agents.md governance standing agent rules and routes mixed documents # agent instructions ## identity and scope ## always-applicable rules ## conditional context routes ## completion governance ## verification and information governance">
 <td>
 <a href="artifact-agents-md-a54ff182c7e8.html">Agent instructions</a><br><small>AGENTS.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Standing agent rules and routes
+Mixed documents - Standing agent rules and routes
 </td>
 </tr>
-<tr data-search="the artifact framework dev/readme.md framework artifact convention or directory index # development context ## documentation first">
+<tr data-search="the artifact framework dev/readme.md framework artifact convention or directory index framework # development context ## documentation first">
 <td>
 <a href="artifact-dev-readme-md-e14025c0fa40.html">The artifact framework</a><br><small>dev/README.md</small>
 </td>
@@ -614,744 +875,755 @@ Standing agent rules and routes
 Artifact framework
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="installed scaffold manifest dev/agentic-context.yml architecture installed scaffold metadata; hashes are not conformance evidence">
+<tr data-search="installed scaffold manifest dev/agentic-context.yml architecture installed scaffold metadata; hashes are not conformance evidence framework">
 <td>
 <a href="artifact-dev-agentic-context-yml-d4d514f37240.html">Installed scaffold manifest</a><br><small>dev/agentic-context.yml</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Installed scaffold metadata; hashes are not conformance evidence
+Framework - Installed scaffold metadata; hashes are not conformance evidence
 </td>
 </tr>
-<tr data-search="architecture artifact conventions dev/architecture/readme.md architecture artifact convention or directory index # architecture">
+<tr data-search="architecture artifact conventions dev/architecture/readme.md architecture artifact convention or directory index framework # architecture">
 <td>
 <a href="artifact-dev-architecture-readme-md-231d927c71d3.html">architecture artifact conventions</a><br><small>dev/architecture/README.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="ai workstation spec (poc): open webui + mcp + local model runtime dev/architecture/ai-workstation-spec.md experiments historical/experimental context; not standing authority # ai workstation spec (poc): open webui + mcp + local model runtime ## purpose ## architecture (poc) ## verified constraint findings (environment-driven) ## poc operating decisions ## active runtime artifacts (latest-only) ## acceptance criteria for this poc ## governance boundary">
+<tr data-search="ai workstation spec (poc): open webui + mcp + local model runtime dev/architecture/ai-workstation-spec.md experiments historical/experimental context; not standing authority project documents # ai workstation spec (poc): open webui + mcp + local model runtime ## purpose ## architecture (poc) ## verified constraint findings (environment-driven) ## poc operating decisions ## active runtime artifacts (latest-only) ## acceptance criteria for this poc ## governance boundary">
 <td>
 <a href="artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html">AI Workstation Spec (POC): Open WebUI + MCP + Local Model Runtime</a><br><small>dev/architecture/ai-workstation-spec.md</small>
 </td>
 <td>
-Reference: historical architecture
+Historical designs
 </td>
 <td>
-Historical/experimental context; not standing authority
+Project documents - Historical/experimental context; not standing authority
 </td>
 </tr>
-<tr data-search="agentic-context standard 0.1 design dev/architecture/design.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-context standard 0.1 design ## governing purpose ## system boundary ## context model ## profiles ## scaffolding ## manifest and ownership ## migration ## generation updates ## validation ## routing-evaluation layer ## public api ## optional evidence-link diagnostic">
+<tr data-search="agentic-context standard 0.1 design dev/architecture/design.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic-context standard 0.1 design ## governing purpose ## system boundary ## context model ## profiles ## scaffolding ## manifest and ownership ## migration ## generation updates ## validation ## routing-evaluation layer ## public api ## optional evidence-link diagnostic">
 <td>
 <a href="artifact-dev-architecture-design-md-fb707c67aa50.html">Agentic-context standard 0.1 design</a><br><small>dev/architecture/design.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="local ai architecture dev/architecture/local-ai-architecture.md experiments historical/experimental context; not standing authority # local ai architecture ## purpose ## quick orientation ## relationship to governance artifacts ### `dev/10_design.md` ### `dev/05_plan.md` ### `dev/decisions/` ### `dev/instructions/` ## problem statement ## architecture position ### hybrid methodology ### local workflows as governed workbenches ### non-goals ## why this direction ### industry alignment ### shortcomings matrix ### key architecture conclusions ## proposed architecture layers ### 1. model layer ### 2. context layer ### first-pass governed ai context resource classification ### 3. rule layer #### first formal rule-tier taxonomy ### 4. workflow layer ### 5. evaluation layer ### 6. integration layer #### first continue deployment boundary ## mcp-aware package architecture ### role of mcp ### external tools to leverage ### core package concepts ### mapping to mcp roles #### mcp resources #### mcp tools #### mcp prompts ### recommended package abstractions ## first implementation slice ### 1. governed resource classification ### 2. continue runtime rule deployment ### 3. mcp-oriented capability design ### 4. competency-question evaluation ## remaining implementation questions ### 1. rule derivation mechanics ### 2. client support sequence ### 3. mcp deployment pattern ### 4. evaluation harness design ### 5. recipe and deployment structure ## risks and constraints ## current status and promotion path">
+<tr data-search="local ai architecture dev/architecture/local-ai-architecture.md experiments historical/experimental context; not standing authority project documents # local ai architecture ## purpose ## quick orientation ## relationship to governance artifacts ### `dev/10_design.md` ### `dev/05_plan.md` ### `dev/decisions/` ### `dev/instructions/` ## problem statement ## architecture position ### hybrid methodology ### local workflows as governed workbenches ### non-goals ## why this direction ### industry alignment ### shortcomings matrix ### key architecture conclusions ## proposed architecture layers ### 1. model layer ### 2. context layer ### first-pass governed ai context resource classification ### 3. rule layer #### first formal rule-tier taxonomy ### 4. workflow layer ### 5. evaluation layer ### 6. integration layer #### first continue deployment boundary ## mcp-aware package architecture ### role of mcp ### external tools to leverage ### core package concepts ### mapping to mcp roles #### mcp resources #### mcp tools #### mcp prompts ### recommended package abstractions ## first implementation slice ### 1. governed resource classification ### 2. continue runtime rule deployment ### 3. mcp-oriented capability design ### 4. competency-question evaluation ## remaining implementation questions ### 1. rule derivation mechanics ### 2. client support sequence ### 3. mcp deployment pattern ### 4. evaluation harness design ### 5. recipe and deployment structure ## risks and constraints ## current status and promotion path">
 <td>
 <a href="artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html">Local AI Architecture</a><br><small>dev/architecture/local-ai-architecture.md</small>
 </td>
 <td>
-Reference: historical architecture
+Historical designs
 </td>
 <td>
-Historical/experimental context; not standing authority
+Project documents - Historical/experimental context; not standing authority
 </td>
 </tr>
-<tr data-search="local-first architecture experiment dev/architecture/local-first-experiment.md experiments historical/experimental context; not standing authority # local-first architecture experiment ## container deployment - too painful # bare metal deployment ## python ### why `uv`? ## npm ## ollama ### download windows installer ### pip install ollama ## open webui ### python deployment ## view # codex  --------------------------------------------------------------------------- # install codex # install codex-cli # grant permission # codex config `~/.codex/config.toml` # ===================================================================== # global base configuration (~/.codex/config.toml) # ===================================================================== # run codex in terminal # codex mcp (note: codex can't run as an mcp server - closed ecosystem) ## mcpo">
+<tr data-search="local-first architecture experiment dev/architecture/local-first-experiment.md experiments historical/experimental context; not standing authority project documents # local-first architecture experiment ## container deployment - too painful # bare metal deployment ## python ### why `uv`? ## npm ## ollama ### download windows installer ### pip install ollama ## open webui ### python deployment ## view # codex  --------------------------------------------------------------------------- # install codex # install codex-cli # grant permission # codex config `~/.codex/config.toml` # ===================================================================== # global base configuration (~/.codex/config.toml) # ===================================================================== # run codex in terminal # codex mcp (note: codex can't run as an mcp server - closed ecosystem) ## mcpo">
 <td>
 <a href="artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html">Local-first architecture experiment</a><br><small>dev/architecture/local-first-experiment.md</small>
 </td>
 <td>
-Reference: historical architecture
+Historical designs
 </td>
 <td>
-Historical/experimental context; not standing authority
+Project documents - Historical/experimental context; not standing authority
 </td>
 </tr>
-<tr data-search="checkpoints artifact conventions dev/checkpoints/readme.md continuity resumable/historical context; follow current owners # checkpoints">
+<tr data-search="checkpoints artifact conventions dev/checkpoints/readme.md continuity resumable/historical context; follow current owners framework # checkpoints">
 <td>
 <a href="artifact-dev-checkpoints-readme-md-15edbe0b5757.html">checkpoints artifact conventions</a><br><small>dev/checkpoints/README.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Framework - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="archive artifact conventions dev/checkpoints/archive/readme.md continuity resumable/historical context; follow current owners # archived checkpoints">
+<tr data-search="archive artifact conventions dev/checkpoints/archive/readme.md continuity resumable/historical context; follow current owners framework # archived checkpoints">
 <td>
 <a href="artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html">archive artifact conventions</a><br><small>dev/checkpoints/archive/README.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Framework - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="current artifact conventions dev/checkpoints/current/readme.md continuity resumable/historical context; follow current owners # current checkpoints">
+<tr data-search="current artifact conventions dev/checkpoints/current/readme.md continuity resumable/historical context; follow current owners framework # current checkpoints">
 <td>
 <a href="artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html">current artifact conventions</a><br><small>dev/checkpoints/current/README.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Framework - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="checkpoint: agentic-routing evaluation paused after baseline dev/checkpoints/current/agentic-routing-evaluation-paused.md continuity resumable/historical context; follow current owners # checkpoint: agentic-routing evaluation paused after baseline ## objective ## current state ## completed ## remaining ## evidence and verification ## next safe action ## blockers or decisions">
+<tr data-search="checkpoint: agentic-routing evaluation paused after baseline dev/checkpoints/current/agentic-routing-evaluation-paused.md continuity resumable/historical context; follow current owners project documents # checkpoint: agentic-routing evaluation paused after baseline ## objective ## current state ## completed ## remaining ## evidence and verification ## next safe action ## blockers or decisions">
 <td>
 <a href="artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html">Checkpoint: Agentic-routing evaluation paused after baseline</a><br><small>dev/checkpoints/current/agentic-routing-evaluation-paused.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Project documents - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="brainstorming context handoff: extending `reproducibleai` dev/checkpoints/current/brainstorming-handoff.md continuity resumable/historical context; follow current owners # brainstorming context handoff: extending `reproducibleai` ## 1. my core problem statement &amp; goals ### strategic justification: capturing institutional knowledge &amp; inverting documentation economics ### anti-overengineering guardrails (strict design boundaries) ### specific needs &amp; constraints i want to solve ## 2. candidate ideas explored in brainstorming (options, not decisions) ## 3. your task in this repository">
+<tr data-search="brainstorming context handoff: extending `reproducibleai` dev/checkpoints/current/brainstorming-handoff.md continuity resumable/historical context; follow current owners project documents # brainstorming context handoff: extending `reproducibleai` ## 1. my core problem statement &amp; goals ### strategic justification: capturing institutional knowledge &amp; inverting documentation economics ### anti-overengineering guardrails (strict design boundaries) ### specific needs &amp; constraints i want to solve ## 2. candidate ideas explored in brainstorming (options, not decisions) ## 3. your task in this repository">
 <td>
 <a href="artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html">Brainstorming Context Handoff: Extending <code>reproducibleai</code></a><br><small>dev/checkpoints/current/brainstorming-handoff.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Project documents - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="checkpoint: context evidence and reference integration paused dev/checkpoints/current/context-evidence-paused.md continuity resumable/historical context; follow current owners # checkpoint: context evidence and reference integration paused ## objective ## current state ## completed ## remaining inputs and decisions ## evidence and verification ## next safe action">
+<tr data-search="checkpoint: context evidence and reference integration paused dev/checkpoints/current/context-evidence-paused.md continuity resumable/historical context; follow current owners project documents # checkpoint: context evidence and reference integration paused ## objective ## current state ## completed ## remaining inputs and decisions ## evidence and verification ## next safe action">
 <td>
 <a href="artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html">Checkpoint: Context evidence and reference integration paused</a><br><small>dev/checkpoints/current/context-evidence-paused.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Project documents - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="recover the documentation-first onboarding pilot dev/checkpoints/current/onboarding-pilot-recovery.md continuity resumable/historical context; follow current owners # recover the documentation-first onboarding pilot ## confirmed intent ## premature work to preserve, not promote ## historical gaps at the failed pilot boundary ## next action">
+<tr data-search="recover the documentation-first onboarding pilot dev/checkpoints/current/onboarding-pilot-recovery.md continuity resumable/historical context; follow current owners project documents # recover the documentation-first onboarding pilot ## confirmed intent ## premature work to preserve, not promote ## historical gaps at the failed pilot boundary ## next action">
 <td>
 <a href="artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html">Recover the documentation-first onboarding pilot</a><br><small>dev/checkpoints/current/onboarding-pilot-recovery.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Project documents - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="telemetry_handoff dev/checkpoints/current/telemetry_handoff.md continuity resumable/historical context; follow current owners">
+<tr data-search="handoff: spec-driven development (sdd) ecosystem landscape, interoperability, and roadmap decisions dev/checkpoints/current/spec-driven-dev-sdd-handoff.md continuity resumable/historical context; follow current owners project documents # handoff: spec-driven development (sdd) ecosystem landscape, interoperability, and roadmap decisions ## 1. historical context &amp; independent convergence ### why `reproducibleai` and the sdd ecosystem converged independently ### shared root cause: failure of one-shot prompts &amp; &quot;prompt engineering&quot; ### why this context matters for `reproducibleai`'s differentiation ### positioning within the broader movement: translating technical necessity for non-technical leadership #### why explaining this tooling to senior leadership is difficult #### why commercial sdd tools leave our operational niche unfilled #### executive justification for continued development ## 2. core conclusion: strategic position of `reproducibleai` ## 3. ecosystem crosswalk: `reproducibleai` <-> aws kiro <-> github spec kit ## 4. concrete decisions: what to adopt vs. what to skip ### a. adopt: thin multi-agent entry-point adapters (high priority, low effort) ### b. adopt (in progress): human-readable narrative rendering of `dev/` ### c. adopt: lightweight kiro &amp; ecosystem interoperability documentation ### d. deliberately skip (out of scope / outdated overhead for frontier models) ## 5. ongoing ecosystem monitoring protocol ## 6. immediate action items for next agentic session">
+<td>
+<a href="artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</a><br><small>dev/checkpoints/current/spec-driven-dev-sdd-handoff.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Project documents - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="telemetry_handoff dev/checkpoints/current/telemetry_handoff.md continuity resumable/historical context; follow current owners project documents">
 <td>
 <a href="artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html">telemetry_handoff</a><br><small>dev/checkpoints/current/telemetry_handoff.md</small>
 </td>
 <td>
-Reference: unfinished work and handoffs
+Work in progress
 </td>
 <td>
-Resumable/historical context; follow current owners
+Project documents - Resumable/historical context; follow current owners
 </td>
 </tr>
-<tr data-search="checkpoint: short task name dev/checkpoints/template.md reference template; not an accepted project decision # checkpoint: short task name ## objective ## current state ## completed ## remaining ## evidence and verification ## next safe action ## blockers or decisions">
+<tr data-search="checkpoint: short task name dev/checkpoints/template.md reference template; not an accepted project decision framework # checkpoint: short task name ## objective ## current state ## completed ## remaining ## evidence and verification ## next safe action ## blockers or decisions">
 <td>
 <a href="artifact-dev-checkpoints-template-md-ce7760ab80c5.html">Checkpoint: Short task name</a><br><small>dev/checkpoints/template.md</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Template; not an accepted project decision
+Framework - Template; not an accepted project decision
 </td>
 </tr>
-<tr data-search="decisions artifact conventions dev/decisions/readme.md decisions artifact convention or directory index # decisions">
+<tr data-search="decisions artifact conventions dev/decisions/readme.md decisions artifact convention or directory index framework # decisions">
 <td>
 <a href="artifact-dev-decisions-readme-md-7b9b778edd39.html">decisions artifact conventions</a><br><small>dev/decisions/README.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="adr-0001: adopt development-governance as a first-class `reproducibleai` capability dev/decisions/adr-0001-development-governance.md decisions historical accepted intent; module/session model superseded by adr-0006 # adr-0001: adopt development-governance as a first-class `reproducibleai` capability ## status ## context ## decision ## consequences ### positive ### tradeoffs ## notes">
+<tr data-search="adr-0001: adopt development-governance as a first-class `reproducibleai` capability dev/decisions/adr-0001-development-governance.md decisions historical accepted intent; module/session model superseded by adr-0006 project documents # adr-0001: adopt development-governance as a first-class `reproducibleai` capability ## status ## context ## decision ## consequences ### positive ### tradeoffs ## notes">
 <td>
 <a href="artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html">ADR-0001: Adopt development-governance as a first-class <code>reproducibleai</code> capability</a><br><small>dev/decisions/adr-0001-development-governance.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Historical accepted intent; module/session model superseded by ADR-0006
+Project documents - Historical accepted intent; module/session model superseded by ADR-0006
 </td>
 </tr>
-<tr data-search="adr-0002: adopt parameterized help for `golem`-based shiny apps as a `reproducibleai` capability dev/decisions/adr-0002-parameterized-help.md decisions accepted design intent; public capability not implemented # adr-0002: adopt parameterized help for `golem`-based shiny apps as a `reproducibleai` capability ## status ## context ## decision ## consequences ### positive ### tradeoffs ## notes">
+<tr data-search="adr-0002: adopt parameterized help for `golem`-based shiny apps as a `reproducibleai` capability dev/decisions/adr-0002-parameterized-help.md decisions accepted design intent; public capability not implemented project documents # adr-0002: adopt parameterized help for `golem`-based shiny apps as a `reproducibleai` capability ## status ## context ## decision ## consequences ### positive ### tradeoffs ## notes">
 <td>
 <a href="artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html">ADR-0002: Adopt parameterized help for <code>golem</code>-based Shiny apps as a <code>reproducibleai</code> capability</a><br><small>dev/decisions/adr-0002-parameterized-help.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Accepted design intent; public capability not implemented
+Project documents - Accepted design intent; public capability not implemented
 </td>
 </tr>
-<tr data-search="adr-0003: adopt handler-based installation for static instruction modules dev/decisions/adr-0003-handler-based-instruction-installations.md decisions accepted historical instruction-module design; read under current architecture # adr-0003: adopt handler-based installation for static instruction modules ## status ## date ## context ## decision ## consequences ### positive ### tradeoffs ### constraints ## notes">
+<tr data-search="adr-0003: adopt handler-based installation for static instruction modules dev/decisions/adr-0003-handler-based-instruction-installations.md decisions accepted historical instruction-module design; read under current architecture project documents # adr-0003: adopt handler-based installation for static instruction modules ## status ## date ## context ## decision ## consequences ### positive ### tradeoffs ### constraints ## notes">
 <td>
 <a href="artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html">ADR-0003: Adopt handler-based installation for static instruction modules</a><br><small>dev/decisions/adr-0003-handler-based-instruction-installations.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Accepted historical instruction-module design; read under current architecture
+Project documents - Accepted historical instruction-module design; read under current architecture
 </td>
 </tr>
-<tr data-search="adr-0004: hybrid ai methodology and mcp-aware integration dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md decisions proposed decision # adr-0004: hybrid ai methodology and mcp-aware integration ## status ## date ## context ## decision ## scope boundary ## rationale ### 1. one-model parity is the wrong target ### 2. hybrid workflow support is more realistic than hosted-only or local-only strategy ### 3. repository-governed context is a major package opportunity ### 4. mcp is a strong fit for the integration problem ### 5. evaluation needs to become explicit ## consequences ### positive consequences ### costs and risks ### implementation consequences ## alternatives considered ### 1. remain frontier-oriented only ### 2. adopt strict local-first methodology ### 3. keep local workflow work informal and undocumented ### 4. build a generic ai or mcp platform inside the package ## follow-up work ## supersession">
+<tr data-search="adr-0004: hybrid ai methodology and mcp-aware integration dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md decisions proposed decision project documents # adr-0004: hybrid ai methodology and mcp-aware integration ## status ## date ## context ## decision ## scope boundary ## rationale ### 1. one-model parity is the wrong target ### 2. hybrid workflow support is more realistic than hosted-only or local-only strategy ### 3. repository-governed context is a major package opportunity ### 4. mcp is a strong fit for the integration problem ### 5. evaluation needs to become explicit ## consequences ### positive consequences ### costs and risks ### implementation consequences ## alternatives considered ### 1. remain frontier-oriented only ### 2. adopt strict local-first methodology ### 3. keep local workflow work informal and undocumented ### 4. build a generic ai or mcp platform inside the package ## follow-up work ## supersession">
 <td>
 <a href="artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html">ADR-0004: Hybrid AI methodology and MCP-aware integration</a><br><small>dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Proposed decision
+Project documents - Proposed decision
 </td>
 </tr>
-<tr data-search="architecture decision record (adr) 001: local agentic r/python development and rag stack dev/decisions/adr-0005-local-agentic-dev.md decisions proposed decision; source retains an older heading identifier # architecture decision record (adr) 001: local agentic r/python development and rag stack ## status ## context &amp; problem statement ## architectural goals  ## requirements &amp; constraints ## design rationale ### 1. rejection of single-server/custom container meshes  ### 2. selection of open webui as the central proxy  ### 3. separation of ide and browser modalities  ### 4. direct workstation invocation via posit's `{ellmer}` package  ## proposed architecture ### infrastructure definition (`podman-compose.yaml`) ### complete execution tool integration loop ## consequences">
+<tr data-search="architecture decision record (adr) 001: local agentic r/python development and rag stack dev/decisions/adr-0005-local-agentic-dev.md decisions proposed decision; source retains an older heading identifier project documents # architecture decision record (adr) 001: local agentic r/python development and rag stack ## status ## context &amp; problem statement ## architectural goals  ## requirements &amp; constraints ## design rationale ### 1. rejection of single-server/custom container meshes  ### 2. selection of open webui as the central proxy  ### 3. separation of ide and browser modalities  ### 4. direct workstation invocation via posit's `{ellmer}` package  ## proposed architecture ### infrastructure definition (`podman-compose.yaml`) ### complete execution tool integration loop ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html">Architecture Decision Record (ADR) 001: Local Agentic R/Python Development and RAG Stack</a><br><small>dev/decisions/adr-0005-local-agentic-dev.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Proposed decision; source retains an older heading identifier
+Project documents - Proposed decision; source retains an older heading identifier
 </td>
 </tr>
-<tr data-search="adr-0006: replace session instruction modules with durable agentic context dev/decisions/adr-0006-agentic-context-standard.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0006: replace session instruction modules with durable agentic context ## context ## decision ## consequences">
+<tr data-search="adr-0006: replace session instruction modules with durable agentic context dev/decisions/adr-0006-agentic-context-standard.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0006: replace session instruction modules with durable agentic context ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html">ADR-0006: Replace session instruction modules with durable agentic context</a><br><small>dev/decisions/adr-0006-agentic-context-standard.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0007: evaluate agentic routing with isolated repeated codex runs dev/decisions/adr-0007-agentic-routing-evaluation.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0007: evaluate agentic routing with isolated repeated codex runs ## context ## decision ## consequences">
+<tr data-search="adr-0007: evaluate agentic routing with isolated repeated codex runs dev/decisions/adr-0007-agentic-routing-evaluation.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0007: evaluate agentic routing with isolated repeated codex runs ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html">ADR-0007: Evaluate agentic routing with isolated repeated Codex runs</a><br><small>dev/decisions/adr-0007-agentic-routing-evaluation.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0008: derive competency criteria independently from routing instructions dev/decisions/adr-0008-deterministic-competency-derivation.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0008: derive competency criteria independently from routing instructions ## status ## context ## decision ## consequences">
+<tr data-search="adr-0008: derive competency criteria independently from routing instructions dev/decisions/adr-0008-deterministic-competency-derivation.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0008: derive competency criteria independently from routing instructions ## status ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html">ADR-0008: Derive competency criteria independently from routing instructions</a><br><small>dev/decisions/adr-0008-deterministic-competency-derivation.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0009: adopt human-agent decision governance for manual dogfooding dev/decisions/adr-0009-human-agent-decision-governance.md decisions superseded by adr-0010 # adr-0009: adopt human-agent decision governance for manual dogfooding ## context ## decision ## consequences">
+<tr data-search="adr-0009: adopt human-agent decision governance for manual dogfooding dev/decisions/adr-0009-human-agent-decision-governance.md decisions superseded by adr-0010 project documents # adr-0009: adopt human-agent decision governance for manual dogfooding ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html">ADR-0009: Adopt human-agent decision governance for manual dogfooding</a><br><small>dev/decisions/adr-0009-human-agent-decision-governance.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Superseded by ADR-0010
+Project documents - Superseded by ADR-0010
 </td>
 </tr>
-<tr data-search="adr-0010: stabilize lean human-agent collaboration after fgdb pilot dev/decisions/adr-0010-lean-human-agent-collaboration.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0010: stabilize lean human-agent collaboration after fgdb pilot ## context ## decision ## consequences">
+<tr data-search="adr-0010: stabilize lean human-agent collaboration after fgdb pilot dev/decisions/adr-0010-lean-human-agent-collaboration.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0010: stabilize lean human-agent collaboration after fgdb pilot ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html">ADR-0010: Stabilize lean human-agent collaboration after FGDB pilot</a><br><small>dev/decisions/adr-0010-lean-human-agent-collaboration.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0011: pilot requirements, source traceability, and modular domain context dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0011: pilot requirements, source traceability, and modular domain context ## context ## decision ## consequences">
+<tr data-search="adr-0011: pilot requirements, source traceability, and modular domain context dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0011: pilot requirements, source traceability, and modular domain context ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html">ADR-0011: Pilot requirements, source traceability, and modular domain context</a><br><small>dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0012: add opt-in offline evidence-link diagnostics dev/decisions/adr-0012-offline-evidence-link-diagnostics.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0012: add opt-in offline evidence-link diagnostics ## context ## decision ## consequences">
+<tr data-search="adr-0012: add opt-in offline evidence-link diagnostics dev/decisions/adr-0012-offline-evidence-link-diagnostics.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0012: add opt-in offline evidence-link diagnostics ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html">ADR-0012: Add opt-in offline evidence-link diagnostics</a><br><small>dev/decisions/adr-0012-offline-evidence-link-diagnostics.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-0013: prioritize conversational onboarding for adoption dev/decisions/adr-0013-conversational-onboarding.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance # adr-0013: prioritize conversational onboarding for adoption ## clarified intent ## context ## decision ## consequences">
+<tr data-search="adr-0013: prioritize conversational onboarding for adoption dev/decisions/adr-0013-conversational-onboarding.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0013: prioritize conversational onboarding for adoption ## clarified intent ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html">ADR-0013: Prioritize conversational onboarding for adoption</a><br><small>dev/decisions/adr-0013-conversational-onboarding.md</small>
 </td>
 <td>
-Decisions and rationale
+Decisions &amp; rationale
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="adr-nnnn: title dev/decisions/template.md reference template; not an accepted project decision # adr-nnnn: title ## context ## decision ## consequences">
+<tr data-search="adr-nnnn: title dev/decisions/template.md reference template; not an accepted project decision framework # adr-nnnn: title ## context ## decision ## consequences">
 <td>
 <a href="artifact-dev-decisions-template-md-6fa85850446a.html">ADR-NNNN: Title</a><br><small>dev/decisions/template.md</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Template; not an accepted project decision
+Framework - Template; not an accepted project decision
 </td>
 </tr>
-<tr data-search="features artifact conventions dev/features/readme.md intent artifact convention or directory index # features">
+<tr data-search="features artifact conventions dev/features/readme.md intent artifact convention or directory index framework # features">
 <td>
 <a href="artifact-dev-features-readme-md-45d4670c379d.html">features artifact conventions</a><br><small>dev/features/README.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="agentic-context standard dev/features/agentic-context-standard.md intent consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-context standard ## user outcome ## supported journeys ### new repository ### existing repository ### continuous validation ## behavioral invariants ## repository generations and future upgrades ## migration safety: claims and verification ## related authority">
+<tr data-search="agentic-context standard dev/features/agentic-context-standard.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic-context standard ## user outcome ## supported journeys ### new repository ### existing repository ### continuous validation ## behavioral invariants ## repository generations and future upgrades ## migration safety: claims and verification ## related authority">
 <td>
 <a href="artifact-dev-features-agentic-context-standard-md-45f5d3144523.html">Agentic-context standard</a><br><small>dev/features/agentic-context-standard.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="agentic-routing evaluation dev/features/agentic-routing-evaluation.md intent implemented evaluator plus draft extensions and deferred trials # agentic-routing evaluation ## role within the package ## user outcome ## supported journey ## capability tiers ### local deterministic ### local connected agentic ### managed or disconnected ## measures ## experimental controls ## boundaries ## draft extension: evaluate both audiences against one specification ### what can be deterministic ### separate lanes, shared scenarios ### initial shared scenarios for review ### track performance without hiding failures ### first bounded increment: consolidation recovery review ### small pilot: comprehension and consolidation behavior ## related authority">
+<tr data-search="agentic-routing evaluation dev/features/agentic-routing-evaluation.md intent implemented evaluator plus draft extensions and deferred trials project documents # agentic-routing evaluation ## role within the package ## user outcome ## supported journey ## capability tiers ### local deterministic ### local connected agentic ### managed or disconnected ## measures ## experimental controls ## boundaries ## draft extension: evaluate both audiences against one specification ### what can be deterministic ### separate lanes, shared scenarios ### initial shared scenarios for review ### track performance without hiding failures ### first bounded increment: consolidation recovery review ### small pilot: comprehension and consolidation behavior ## related authority">
 <td>
 <a href="artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html">Agentic-routing evaluation</a><br><small>dev/features/agentic-routing-evaluation.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Implemented evaluator plus draft extensions and deferred trials
+Project documents - Implemented evaluator plus draft extensions and deferred trials
 </td>
 </tr>
-<tr data-search="conversational specification development (invisible onboarding) dev/features/invisible-onboarding.md intent implemented guidance with bounded practical evidence # conversational specification development (invisible onboarding) ## user outcome ## first implementation ## acceptance ## consolidation after decisions ## scope and limits ## verification and next feedback ## observed pilot: a newly scaffolded project ## failed hands-on pilot: regionalcurve ## failure analysis and corrective routing ## maintainer-led regionalcurve documentation pilot ### evidence and outcome ### weaknesses found in the pre-consolidation review ### disposition of the pilot improvements">
+<tr data-search="conversational specification development (invisible onboarding) dev/features/invisible-onboarding.md intent implemented guidance with bounded practical evidence project documents # conversational specification development (invisible onboarding) ## user outcome ## first implementation ## acceptance ## consolidation after decisions ## scope and limits ## verification and next feedback ## observed pilot: a newly scaffolded project ## failed hands-on pilot: regionalcurve ## failure analysis and corrective routing ## maintainer-led regionalcurve documentation pilot ### evidence and outcome ### weaknesses found in the pre-consolidation review ### disposition of the pilot improvements">
 <td>
 <a href="artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html">Conversational specification development (invisible onboarding)</a><br><small>dev/features/invisible-onboarding.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Implemented guidance with bounded practical evidence
+Project documents - Implemented guidance with bounded practical evidence
 </td>
 </tr>
-<tr data-search="markdown regions for scaffold updates dev/features/markdown-regions.md intent accepted requirements/design, verified implementation, and approved self-enrollment # markdown regions for scaffold updates ## purpose and scope ## accepted requirements ## authoring contract, version 1 ## specification before implementation ## local compatibility requirements ## accepted comparison and application design ### enrollment and metadata ### classification ### one plan, whole-file writes ## delivery and acceptance evidence ## implementation and enrollment boundary">
+<tr data-search="markdown regions for scaffold updates dev/features/markdown-regions.md intent accepted requirements/design, verified implementation, and approved self-enrollment project documents # markdown regions for scaffold updates ## purpose and scope ## accepted requirements ## authoring contract, version 1 ## specification before implementation ## local compatibility requirements ## accepted comparison and application design ### enrollment and metadata ### classification ### one plan, whole-file writes ## delivery and acceptance evidence ## implementation and enrollment boundary">
 <td>
 <a href="artifact-dev-features-markdown-regions-md-ee4eab80608c.html">Markdown regions for scaffold updates</a><br><small>dev/features/markdown-regions.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Accepted requirements/design, verified implementation, and approved self-enrollment
+Project documents - Accepted requirements/design, verified implementation, and approved self-enrollment
 </td>
 </tr>
-<tr data-search="regional-curve source traceability pilot dev/features/regional-curve-source-traceability.md verification pilot evidence with an unresolved scientific discrepancy # regional-curve source traceability pilot ## user outcome ## primary reference ## claim and implementation trail ## equation, units, and arithmetic verification ## vocabulary and ontology boundary ## offline diagnostic exercise ## findings that constrain the next increment ### bibliographic interchange exercise ### retained boundaries">
+<tr data-search="regional-curve source traceability pilot dev/features/regional-curve-source-traceability.md verification pilot evidence with an unresolved scientific discrepancy project documents # regional-curve source traceability pilot ## user outcome ## primary reference ## claim and implementation trail ## equation, units, and arithmetic verification ## vocabulary and ontology boundary ## offline diagnostic exercise ## findings that constrain the next increment ### bibliographic interchange exercise ### retained boundaries">
 <td>
 <a href="artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html">Regional-curve source traceability pilot</a><br><small>dev/features/regional-curve-source-traceability.md</small>
 </td>
 <td>
-Verification and review evidence
+Verification &amp; evidence
 </td>
 <td>
-Pilot evidence with an unresolved scientific discrepancy
+Project documents - Pilot evidence with an unresolved scientific discrepancy
 </td>
 </tr>
-<tr data-search="requirements and domain context dev/features/requirements-and-domain-context.md intent mixed implemented guidance, draft drift requirements, and paused integrations # requirements and domain context ## user outcome ## reconciliation with the implementation ## drift detection and resolution ### current capability and gap ### draft operational requirements for review ### draft acceptance scenarios ## accepted first increment ### readiness questions ### domain vocabulary convention to pilot ### traceability and acceptance pilot ## implementation sequence and acceptance ## boundaries and remaining decisions ## organization ontology alignment ### usace example: inspected evidence and limits ## source traceability priority ## repository adoption ## local pilot evidence and next review">
+<tr data-search="requirements and domain context dev/features/requirements-and-domain-context.md intent mixed implemented guidance, draft drift requirements, and paused integrations project documents # requirements and domain context ## user outcome ## reconciliation with the implementation ## drift detection and resolution ### current capability and gap ### draft operational requirements for review ### draft acceptance scenarios ## accepted first increment ### readiness questions ### domain vocabulary convention to pilot ### traceability and acceptance pilot ## implementation sequence and acceptance ## boundaries and remaining decisions ## organization ontology alignment ### usace example: inspected evidence and limits ## source traceability priority ## repository adoption ## local pilot evidence and next review">
 <td>
 <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html">Requirements and domain context</a><br><small>dev/features/requirements-and-domain-context.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Mixed implemented guidance, draft drift requirements, and paused integrations
+Project documents - Mixed implemented guidance, draft drift requirements, and paused integrations
 </td>
 </tr>
-<tr data-search="version-aware scaffold updates dev/features/scaffold-updater.md intent implemented file-level updater with scoped real-project adoption evidence # version-aware scaffold updates ## purpose and intended outcome ## grounding and present limits ## governing requirements ## assessment: framework rules and evolving project instances ### region extension: explicit boundaries inside text artifacts ## accepted implementation design ### a bounded two-step interface # review comparisons; resolve candidate text and any substantive requirements. ### three inputs, conservative classification ### generation catalog and manifest evolution ### boundaries and integration ## acceptance evidence and delivery sequence ## implementation and use">
+<tr data-search="version-aware scaffold updates dev/features/scaffold-updater.md intent implemented file-level updater with scoped real-project adoption evidence project documents # version-aware scaffold updates ## purpose and intended outcome ## grounding and present limits ## governing requirements ## assessment: framework rules and evolving project instances ### region extension: explicit boundaries inside text artifacts ## accepted implementation design ### a bounded two-step interface # review comparisons; resolve candidate text and any substantive requirements. ### three inputs, conservative classification ### generation catalog and manifest evolution ### boundaries and integration ## acceptance evidence and delivery sequence ## implementation and use">
 <td>
 <a href="artifact-dev-features-scaffold-updater-md-6b6b761fd327.html">Version-aware scaffold updates</a><br><small>dev/features/scaffold-updater.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Implemented file-level updater with scoped real-project adoption evidence
+Project documents - Implemented file-level updater with scoped real-project adoption evidence
 </td>
 </tr>
-<tr data-search="human-readable narrative specification book dev/features/specification-book.md intent accepted design, clarified detailed audience; expanded presentation under review # human-readable narrative specification book ## purpose and users ## grounding in the existing package ## requirements ## accepted presentation and build design ## acceptance evidence for the first local increment ## review decisions and next action ## accepted next increment: reusable local tooling ## expanded local draft ## implementation and ongoing use ## proposed refinement: distinguish reader guidance from source content">
+<tr data-search="human-readable narrative specification book dev/features/specification-book.md intent accepted requirements/design and verified tooling; presentation 3 adopted locally project documents # human-readable narrative specification book ## purpose and users ## grounding in the existing package ## requirements ## accepted presentation and build design ## acceptance evidence for the first local increment ## review decisions and next action ## accepted next increment: reusable local tooling ## expanded local draft ## implementation and ongoing use ## proposed refinement: distinguish reader guidance from source content ### intended outcome and boundaries ### accepted requirements ### accepted chapter layout ### provenance display rules ### implementation and adoption design ### acceptance evidence and delivery sequence ## next refinement: navigation and framework content ### what the first preview established ### meaning: document purpose is different from origin ### accepted navigation ### accepted source framing ### concrete examples for the next full preview ### bounded implementation and acceptance design ### implementation and verification ### package-site navigation and release integration">
 <td>
 <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">Human-readable narrative specification book</a><br><small>dev/features/specification-book.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Accepted design, clarified detailed audience; expanded presentation under review
+Project documents - Accepted requirements/design and verified tooling; presentation 3 adopted locally
 </td>
 </tr>
-<tr data-search="goals artifact conventions dev/goals/readme.md intent artifact convention or directory index # goals">
+<tr data-search="goals artifact conventions dev/goals/readme.md intent artifact convention or directory index framework # goals">
 <td>
 <a href="artifact-dev-goals-readme-md-5c92c8f0c939.html">goals artifact conventions</a><br><small>dev/goals/README.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="project plan dev/goals/project-plan.md intent current plan and mixed implementation/readiness states # project plan ## current objective ## current and next increments ## readiness for ordinary project use ## paused evidence/reference work ## human-agent collaboration acceptance criteria ## routing baseline verification record (2026-07-25) ## acceptance criteria ## standard 0.1 rollout status ## on-resume evaluation phases ## deferred work">
+<tr data-search="project plan dev/goals/project-plan.md intent current plan and mixed implementation/readiness states project documents # project plan ## current objective ## current and next increments ## readiness for ordinary project use ## paused evidence/reference work ## human-agent collaboration acceptance criteria ## routing baseline verification record (2026-07-25) ## acceptance criteria ## standard 0.1 rollout status ## on-resume evaluation phases ## deferred work">
 <td>
 <a href="artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project plan</a><br><small>dev/goals/project-plan.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Current plan and mixed implementation/readiness states
+Project documents - Current plan and mixed implementation/readiness states
 </td>
 </tr>
-<tr data-search="project purpose and governing requirements dev/goals/project-purpose.md intent governing purpose and requirements # project purpose and governing requirements ## purpose ### natural-language instructions are functional engineering artifacts ### one specification, two audiences ### the written specification is the governing source ### what scientific-grade means here ### why this package exists ## governing requirements and design boundaries ### how these requirements govern work">
+<tr data-search="project purpose and governing requirements dev/goals/project-purpose.md intent governing purpose and requirements project documents # project purpose and governing requirements ## purpose ### natural-language instructions are functional engineering artifacts ### one specification, two audiences ### the written specification is the governing source ### what scientific-grade means here ### why this package exists ## governing requirements and design boundaries ### how these requirements govern work">
 <td>
 <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html">Project purpose and governing requirements</a><br><small>dev/goals/project-purpose.md</small>
 </td>
 <td>
-Intent and requirements
+Purpose &amp; requirements
 </td>
 <td>
-Governing purpose and requirements
+Project documents - Governing purpose and requirements
 </td>
 </tr>
-<tr data-search="governance artifact conventions dev/governance/readme.md governance artifact convention or directory index # governance ## maintained policies">
+<tr data-search="governance artifact conventions dev/governance/readme.md governance artifact convention or directory index framework # governance ## maintained policies">
 <td>
 <a href="artifact-dev-governance-readme-md-9459f8a4e75b.html">governance artifact conventions</a><br><small>dev/governance/README.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="agentic routing health dev/governance/agentic-routing-health.md verification consult the source's explicit status; inclusion implies no acceptance or conformance # agentic routing health ## question results ## recommendations ## scoring contract">
+<tr data-search="agentic routing health dev/governance/agentic-routing-health.md verification consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic routing health ## question results ## recommendations ## scoring contract">
 <td>
 <a href="artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html">Agentic routing health</a><br><small>dev/governance/agentic-routing-health.md</small>
 </td>
 <td>
-Verification and review evidence
+Verification &amp; evidence
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="agentic-context artifact authority and lifecycle dev/governance/artifact-lifecycle.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-context artifact authority and lifecycle">
+<tr data-search="agentic-context artifact authority and lifecycle dev/governance/artifact-lifecycle.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # agentic-context artifact authority and lifecycle">
 <td>
 <a href="artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html">Agentic-context artifact authority and lifecycle</a><br><small>dev/governance/artifact-lifecycle.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="claim-to-source evidence records dev/governance/context-evidence.csv verification declared claim/source records; individual review states retained">
+<tr data-search="claim-to-source evidence records dev/governance/context-evidence.csv verification declared claim/source records; individual review states retained project documents">
 <td>
 <a href="artifact-dev-governance-context-evidence-csv-aa3562430629.html">Claim-to-source evidence records</a><br><small>dev/governance/context-evidence.csv</small>
 </td>
 <td>
-Verification and review evidence
+Verification &amp; evidence
 </td>
 <td>
-Declared claim/source records; individual review states retained
+Project documents - Declared claim/source records; individual review states retained
 </td>
 </tr>
-<tr data-search="package-wide documentation-first review dev/governance/documentation-first-review.md verification consult the source's explicit status; inclusion implies no acceptance or conformance # package-wide documentation-first review ## findings and corrections ## route and action walkthrough ## verification and remaining acceptance">
+<tr data-search="package-wide documentation-first review dev/governance/documentation-first-review.md verification consult the source's explicit status; inclusion implies no acceptance or conformance project documents # package-wide documentation-first review ## findings and corrections ## route and action walkthrough ## verification and remaining acceptance">
 <td>
 <a href="artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html">Package-wide documentation-first review</a><br><small>dev/governance/documentation-first-review.md</small>
 </td>
 <td>
-Verification and review evidence
+Verification &amp; evidence
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="human-agent collaboration and decision governance dev/governance/human-agent-decision-governance.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # human-agent collaboration and decision governance ## purpose ## roles and routing ## four dispositions ## proportionality ## handoffs and durable outcomes ## authority and evidence ## adoption boundary">
+<tr data-search="human-agent collaboration and decision governance dev/governance/human-agent-decision-governance.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # human-agent collaboration and decision governance ## purpose ## roles and routing ## four dispositions ## proportionality ## handoffs and durable outcomes ## authority and evidence ## adoption boundary">
 <td>
 <a href="artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html">Human-agent collaboration and decision governance</a><br><small>dev/governance/human-agent-decision-governance.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="agentic-context migration 0.1 dev/governance/migration-0.1.md verification consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-context migration 0.1 ## adapted artifacts ## removed artifacts ## verification">
+<tr data-search="agentic-context migration 0.1 dev/governance/migration-0.1.md verification consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic-context migration 0.1 ## adapted artifacts ## removed artifacts ## verification">
 <td>
 <a href="artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html">Agentic-context migration 0.1</a><br><small>dev/governance/migration-0.1.md</small>
 </td>
 <td>
-Verification and review evidence
+Verification &amp; evidence
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="schemas artifact conventions dev/schemas/readme.md architecture artifact convention or directory index # schemas">
+<tr data-search="schemas artifact conventions dev/schemas/readme.md architecture artifact convention or directory index framework # schemas">
 <td>
 <a href="artifact-dev-schemas-readme-md-443593e1f6cc.html">schemas artifact conventions</a><br><small>dev/schemas/README.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="checkpoint schema dev/schemas/checkpoint.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance # checkpoint schema">
+<tr data-search="checkpoint schema dev/schemas/checkpoint.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance framework # checkpoint schema">
 <td>
 <a href="artifact-dev-schemas-checkpoint-md-121f6ecbca53.html">Checkpoint schema</a><br><small>dev/schemas/checkpoint.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="context evidence conventions dev/schemas/context-evidence.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance # context evidence conventions ## purpose ## optional offline diagnostic contract ## claims and sources ## local domain modules ## periodic alignment procedure ## curated pilot module and optional parent profile ## pilot vocabulary: migration evidence ### source hash ### evidence roles">
+<tr data-search="context evidence conventions dev/schemas/context-evidence.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # context evidence conventions ## purpose ## optional offline diagnostic contract ## claims and sources ## local domain modules ## periodic alignment procedure ## curated pilot module and optional parent profile ## pilot vocabulary: migration evidence ### source hash ### evidence roles">
 <td>
 <a href="artifact-dev-schemas-context-evidence-md-a619631ea588.html">Context evidence conventions</a><br><small>dev/schemas/context-evidence.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="agentic-context schemas dev/schemas/project-schemas.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-context schemas ## standard manifest ## generation update plan ## immutable generation catalog ## markdown regions and enrolled manifests ## profiles ## migration plan ## migration ordering ## validation findings ## agentic-routing question fixture ## generated routing benchmark ## agentic-routing review bundle ## agentic-routing prerequisite diagnostic ## structured routing response ## routing run record ## routing health report">
+<tr data-search="agentic-context schemas dev/schemas/project-schemas.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic-context schemas ## standard manifest ## generation update plan ## immutable generation catalog ## markdown regions and enrolled manifests ## specification-book presentation 2 ## specification-book presentation 3 ## profiles ## migration plan ## migration ordering ## validation findings ## agentic-routing question fixture ## generated routing benchmark ## agentic-routing review bundle ## agentic-routing prerequisite diagnostic ## structured routing response ## routing run record ## routing health report">
 <td>
 <a href="artifact-dev-schemas-project-schemas-md-5051450040e8.html">Agentic-context schemas</a><br><small>dev/schemas/project-schemas.md</small>
 </td>
 <td>
-Architecture and contracts
+Architecture &amp; contracts
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="scripts artifact conventions dev/scripts/readme.md reference artifact convention or directory index # development scripts">
+<tr data-search="scripts artifact conventions dev/scripts/readme.md reference artifact convention or directory index framework # development scripts">
 <td>
 <a href="artifact-dev-scripts-readme-md-8a962f64929a.html">scripts artifact conventions</a><br><small>dev/scripts/README.md</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="developer source: development.r dev/scripts/development.r reference consult the source's explicit status; inclusion implies no acceptance or conformance">
+<tr data-search="developer source: development.r dev/scripts/development.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
 <td>
 <a href="artifact-dev-scripts-development-r-951c6ed979fd.html">Developer source: development.R</a><br><small>dev/scripts/development.R</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="developer source: package-bootstrap.r dev/scripts/package-bootstrap.r reference consult the source's explicit status; inclusion implies no acceptance or conformance">
+<tr data-search="developer source: package-bootstrap.r dev/scripts/package-bootstrap.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
 <td>
 <a href="artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html">Developer source: package-bootstrap.R</a><br><small>dev/scripts/package-bootstrap.R</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="workflows artifact conventions dev/workflows/readme.md governance artifact convention or directory index # workflows ## maintained workflows">
+<tr data-search="workflows artifact conventions dev/workflows/readme.md governance artifact convention or directory index framework # workflows ## maintained workflows">
 <td>
 <a href="artifact-dev-workflows-readme-md-2d675b8734f3.html">workflows artifact conventions</a><br><small>dev/workflows/README.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
-<tr data-search="agentic-routing evaluation workflow dev/workflows/agentic-routing-evaluation.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # agentic-routing evaluation workflow ## prepare ## execute ## review ## report ## compare and tune">
+<tr data-search="agentic-routing evaluation workflow dev/workflows/agentic-routing-evaluation.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agentic-routing evaluation workflow ## prepare ## execute ## review ## report ## compare and tune">
 <td>
 <a href="artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html">Agentic-routing evaluation workflow</a><br><small>dev/workflows/agentic-routing-evaluation.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="build and maintain a project specification book dev/workflows/build-specification-book.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # build and maintain a project specification book ## outcome and authority ## adopt and customize ## build, check, and rebuild ## references and publication boundaries">
+<tr data-search="build and maintain a project specification book dev/workflows/build-specification-book.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # build and maintain a project specification book ## outcome and authority ## adopt and customize ## build, check, and rebuild ## references and publication boundaries">
 <td>
 <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">Build and maintain a project specification book</a><br><small>dev/workflows/build-specification-book.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="review maintained context evidence dev/workflows/check-context-evidence.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # review maintained context evidence ## trigger ## inputs and ownership ## procedure ## limits ## optional bibliography interchange">
+<tr data-search="review maintained context evidence dev/workflows/check-context-evidence.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # review maintained context evidence ## trigger ## inputs and ownership ## procedure ## limits ## optional bibliography interchange">
 <td>
 <a href="artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html">Review maintained context evidence</a><br><small>dev/workflows/check-context-evidence.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="complete a development task dev/workflows/complete-development-task.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # complete a development task ## trigger ## procedure ## completion evidence">
+<tr data-search="complete a development task dev/workflows/complete-development-task.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # complete a development task ## trigger ## procedure ## completion evidence">
 <td>
 <a href="artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html">Complete a development task</a><br><small>dev/workflows/complete-development-task.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="document requirements through conversation before implementation dev/workflows/conversational-onboarding.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # document requirements through conversation before implementation ## trigger and outcome ## procedure ## conversation examples ## boundaries">
+<tr data-search="document requirements through conversation before implementation dev/workflows/conversational-onboarding.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # document requirements through conversation before implementation ## trigger and outcome ## procedure ## conversation examples ## boundaries">
 <td>
 <a href="artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html">Document requirements through conversation before implementation</a><br><small>dev/workflows/conversational-onboarding.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="consult, investigate, decide, implement, and verify dev/workflows/investigate-decide-implement.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # consult, investigate, decide, implement, and verify ## trigger ## procedure ### 1. route the missing work ### 2. inspect proportionately ### 3. choose a disposition ### 4. make the handoff ### 5. record consequential decisions ### 6. implement and verify ## completion evidence">
+<tr data-search="consult, investigate, decide, implement, and verify dev/workflows/investigate-decide-implement.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # consult, investigate, decide, implement, and verify ## trigger ## procedure ### 1. route the missing work ### 2. inspect proportionately ### 3. choose a disposition ### 4. make the handoff ### 5. record consequential decisions ### 6. implement and verify ## completion evidence">
 <td>
 <a href="artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html">Consult, investigate, decide, implement, and verify</a><br><small>dev/workflows/investigate-decide-implement.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="consolidate decisions and keep the specification consistent dev/workflows/maintain-specification-consistency.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # consolidate decisions and keep the specification consistent ## when to use this procedure ## procedure ## completion evidence">
+<tr data-search="consolidate decisions and keep the specification consistent dev/workflows/maintain-specification-consistency.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # consolidate decisions and keep the specification consistent ## when to use this procedure ## procedure ## completion evidence">
 <td>
 <a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">Consolidate decisions and keep the specification consistent</a><br><small>dev/workflows/maintain-specification-consistency.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="r package development dev/workflows/r-package-development.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # r package development ## trigger and evidence ## establish what governs the change ## choose the standard facility first ## placement and verification ## completion">
+<tr data-search="r package development dev/workflows/r-package-development.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # r package development ## trigger and evidence ## establish what governs the change ## choose the standard facility first ## placement and verification ## completion">
 <td>
 <a href="artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html">R package development</a><br><small>dev/workflows/r-package-development.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="update an existing reproducibleai scaffold dev/workflows/update-agentic-context.md governance consult the source's explicit status; inclusion implies no acceptance or conformance # update an existing reproducibleai scaffold ## trigger and outcome ## procedure ## boundaries and recovery ## opt-in markdown regions">
+<tr data-search="update an existing reproducibleai scaffold dev/workflows/update-agentic-context.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # update an existing reproducibleai scaffold ## trigger and outcome ## procedure ## boundaries and recovery ## opt-in markdown regions">
 <td>
 <a href="artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html">Update an existing reproducibleai scaffold</a><br><small>dev/workflows/update-agentic-context.md</small>
 </td>
 <td>
-Governance and governed work
+Governance &amp; workflows
 </td>
 <td>
-Consult the source's explicit status; inclusion implies no acceptance or conformance
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
 </td>
 </tr>
-<tr data-search="working artifact conventions dev/working/readme.md reference artifact convention or directory index # working">
+<tr data-search="working artifact conventions dev/working/readme.md reference artifact convention or directory index framework # working">
 <td>
 <a href="artifact-dev-working-readme-md-193da91d0db3.html">working artifact conventions</a><br><small>dev/working/README.md</small>
 </td>
 <td>
-Reference: templates and development tools
+Templates &amp; tools
 </td>
 <td>
-Artifact convention or directory index
+Framework - Artifact convention or directory index
 </td>
 </tr>
 </tbody>
@@ -1359,7 +1631,19 @@ Artifact convention or directory index
 </div>
 <section id="exclusions" class="level2">
 <h2 class="anchored" data-anchor-id="exclusions">Exclusions</h2>
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>None.</p>
+</div>
+</div>
 
 
 </section>
@@ -1886,7 +2170,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./artifact-dev-working-readme-md-193da91d0db3.html" class="pagination-link" aria-label="working artifact conventions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">working artifact conventions</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">working artifact conventions</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

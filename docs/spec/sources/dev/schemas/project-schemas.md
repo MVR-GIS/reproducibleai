@@ -140,6 +140,95 @@ duplicate registration is an `invalid_manifest` error. Local whole-file seed
 variation remains a warning and never authorizes replacement. These findings
 assess structure, not semantic agreement or scientific acceptance.
 
+## Specification-book presentation 2
+
+`spec-book/book.json` accepts integer `schema_version` 1, 2 or 3. All retain
+`parts`, `path_parts`, `path_roles`, `exclude`, and `external_references` with
+unchanged meanings. Version 2 selects grouped Book guidance and read-only source
+framing; version 1 retains its existing layout. Setup's omitted `presentation`
+argument preserves an existing configured version; for a new book it defaults
+to 1. Explicit mismatch requires reviewed adoption before any writes.
+
+The existing derived build manifest and `preview-inputs.json` additionally record
+`presentation_schema` and `source_provenance`, a map keyed by source path. Each
+assessment has:
+
+- `assessment`: `recorded`, `unclassified`, or `unassessed`;
+- `summary` and `reason`: human-readable explanation, never requirements acceptance;
+- `comparison`: `matches`, `differs`, or `unassessed` against recorded hash evidence;
+- optional `recorded_disposition` and `baseline_generation`, separate from the
+  comparison of current bytes (a stale `adopted` record cannot hide an edit);
+- `regions`: valid registered IDs mapped to declared `kind`, current canonical
+  body SHA-256, `comparison` (`matches`, `differs`, `unassessed`, or
+  `not_applicable` for project kind), optional recorded disposition, and label;
+- `markers`: ordered registered IDs with start/end events. The filter reconstructs
+  the fixed grammar from validated IDs/kinds rather than treating arbitrary
+  metadata HTML as executable markup or stripping source by global search.
+
+`presentation_assessments` records per-source filter outcomes: `path`,
+`region_framing` (`framed`, `unsegmented`, or `unassessed`), and an explicit reason
+when the filter cannot map registered markers safely. `unsegmented` means no
+framing was attempted; inspect source provenance separately for its assessment.
+For registered regions, missing filter reports or mismatched rendered IDs stop
+promotion. Uncertain supported context can retain unsegmented source and a
+visible unassessed reason. All original owners and exact snapshots are preserved.
+
+These records are derivative build evidence, not another provenance registry or
+authority layer. The scaffold manifest remains the provenance owner. Technical
+freshness and source/provenance assessment are independent. See the accepted
+[requirements and design](../features/specification-book.md#proposed-refinement-distinguish-reader-guidance-from-source-content).
+
+## Specification-book presentation 3
+
+Schema 3 retains the earlier source, part, role, exclusion and external-reference
+contracts. Its project-owned Quarto configuration uses `project.type: website`
+and `website` site metadata for the HTML-only product. The renderer derives
+native sidebar sections and an explicit render order; it adds no custom navigation
+runtime. Existing layouts/assets 1 and 2 remain separate and unchanged.
+
+`navigation` has exactly these required fields:
+
+- `specification_parts`: nonempty array of existing part IDs, in reading order;
+- `reference_parts`: nonempty array of existing part IDs, in reading order;
+- `path_groups`: object mapping explicit `AGENTS.md` or `dev/...` source paths
+  to one of `project`, `framework`, `mixed`, `other`. Traversal and duplicate
+  keys are invalid. Unlisted current/future source paths default to `other`.
+
+The two arrays must partition every configured part exactly once. Empty document
+groups are omitted after inventory/exclusions. The source inventory is independent
+of these navigation declarations, and every included owner has exactly one
+destination. Existing descriptive `path_roles` strings retain their meaning;
+they are never parsed as typed groups. Coverage records additionally include
+`reading_group`. Derived `navigation` records the groups, ordered member indices,
+render sequencing and nested contents. It is rebuilt from current configuration,
+not maintained as a second registry.
+
+Provenance assessments additionally expose normalized `origin` (`framework_seed`
+or `unclassified`), optional original `recorded_origin`, and `whole_frame`
+(`matches`, `local_changes`, `none`). The updater's `recorded_seed` origin is
+recognized as framework-linked when canonical baseline hash and generation
+evidence are present; it is not the retained-local collision case. A reliable
+recorded framework origin plus current baseline comparison enables a whole-file
+frame only when no region registration is present. Invalid or unavailable region
+framing, legacy/unclassified origin, and a retained local file with a comparison
+baseline cannot become a pure-framework frame. Registered regions take precedence.
+Filter reports add `whole_framing` with the same values. All included sources
+must have a report; rendered whole-file framing and region IDs must agree with
+the assessed evidence before promotion. This also rejects partial asset adoption.
+The current whole-file label distinguishes local changes, without inventing the
+location of those edits. Acceptance and authority remain separate source facts.
+
+Optional schema-3 `package_site` is an object with required repository-relative
+HTML `path` and optional nonempty `label` (default Package site). No other fields
+are accepted. Absolute/remote/traversing paths and targets within the owned book
+output are invalid. The target must exist when building; build the package site
+first. The renderer creates the relative sidebar backlink, preserving a plain-text
+header; non-text headers require reconciliation. Staged link validation permits
+only that exact backlink against the actual safe target. The target hash joins
+existing freshness inputs. Derived records expose path, label and href, never the
+workstation's absolute target path. Without the declaration there is no package-site
+dependency; this does not introduce sibling-repository or network dependencies.
+
 ## Profiles
 
 Supported standard 0.1 profile identifiers:

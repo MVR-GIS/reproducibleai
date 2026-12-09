@@ -1,4 +1,22 @@
-# reproducibleai (development version)
+# reproducibleai 2026.12.8
+
+* Aligned pkgdown Articles labels with vignette titles and removed the redundant
+  Documentation first top-level menu item. Added optional same-repository
+  package-site backlinks for presentation 3, with explicit target validation
+  and homepage freshness tracking. Rebuild pkgdown before a paired spec-book.
+
+* Shortened presentation-3 navigation labels to Framework and Overview while
+  retaining full topic titles, document lists and stable destinations.
+
+* Added opt-in specification presentation 3 with native grouped navigation,
+  declared reading groups, and whole-file framework frames that retain local
+  changes. Existing versions and project assets remain protected; adoption
+  includes an explicit website-mode configuration diff for the HTML product.
+
+* Added opt-in specification-book presentation 2: labeled Book guidance,
+  read-only provenance comparisons, and registered source-region labels.
+  Existing presentation-1 books and customized assets are preserved; adoption
+  requires a reviewed diff. Source text remains expanded, inert, and authoritative.
 
 * Extended the offline scaffold updater with opt-in named Markdown regions,
   verified body baselines, protected project/untagged text, schema-3 enrollment

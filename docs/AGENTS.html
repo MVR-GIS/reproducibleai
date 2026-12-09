@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,18 +15,23 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="articles/agentic-context.html">Documentation first</a></li>
-<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/agentic-context.html">Start here: write and review the spec</a></li>
-    <li><a class="dropdown-item" href="articles/rep-research-ai.html">Why documentation drives scientific development</a></li>
-    <li><a class="dropdown-item" href="articles/specification-book.html">Build and maintain a specification book</a></li>
-    <li><a class="dropdown-item" href="articles/scaffold-updates.html">Update an existing scaffold</a></li>
-    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Optional evaluation: review the benchmark</a></li>
-    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Optional evaluation: run the evaluation</a></li>
-    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Optional evaluation: interpret routing health</a></li>
-    <li><a class="dropdown-item" href="articles/sbom.html">SBOM and environment provenance</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting started</h6></li>
+    <li><a class="dropdown-item" href="articles/agentic-context.html">Documentation first: help experts write the spec</a></li>
+    <li><a class="dropdown-item" href="articles/rep-research-ai.html">Reproducible Research in the Age of AI Agents</a></li>
+    <li><a class="dropdown-item" href="articles/specification-book.html">Build and maintain a project specification book</a></li>
+    <li><a class="dropdown-item" href="articles/scaffold-updates.html">Update an existing scaffold while preserving local intent</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Optional routing evaluation</h6></li>
+    <li><a class="dropdown-item" href="articles/review-agentic-routing-benchmarks.html">Agentic routing, Step 1: Review the benchmark</a></li>
+    <li><a class="dropdown-item" href="articles/agentic-routing-evaluation.html">Agentic routing, Step 2: Run the evaluation</a></li>
+    <li><a class="dropdown-item" href="articles/interpret-agentic-routing-health.html">Agentic routing, Step 3: Interpret routing health</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Environment provenance</h6></li>
+    <li><a class="dropdown-item" href="articles/sbom.html">SBOM for R Package Repositories (renv + GitHub Actions)</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
 <li class="nav-item"><a class="nav-link" href="spec/index.html">Specification book</a></li>
@@ -51,6 +56,7 @@
 <p><code>reproducibleai</code> is the current repository. Treat its code, tests, configuration, and maintained documentation as the authoritative evidence for repository-local behavior.</p>
 <p><strong>Help experts write the spec. Let the spec govern the work.</strong></p>
 <p>This package helps experts author authoritative written specifications for scientific-grade agentic development. Expert-reviewed specifications govern design, implementation, tests, verification, and derived documentation. When intent changes, update and review the specification before implementing the change. An accepted spec change requires affected code and verification to catch up; keep any remaining mismatch explicit. Before choosing a workflow or changing behavior, read <strong>Purpose</strong> and <strong>Governing requirements and design boundaries</strong> in <code>dev/goals/project-purpose.md</code>, then the owning feature/contract. A feature workflow must not weaken those goals.</p>
+<!-- reproducibleai:region:start id="base.agent.rules" kind="framework" -->
 </div>
 <div class="section level2">
 <h2 id="always-applicable-rules">Always-applicable rules<a class="anchor" aria-label="anchor" href="#always-applicable-rules"></a></h2>
@@ -63,7 +69,7 @@
 <li>Before feature implementation, establish and populate the project documentation, present the governing requirements for human acceptance, and work under those accepted documents. Conversation alone is not a substitute.</li>
 <li>After accepted decisions or discovered inconsistencies, and before handoff/completion, use <code>dev/workflows/maintain-specification-consistency.md</code> to update owners, retire resolved questions, and reconcile affected references during the loop.</li>
 <li>Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.</li>
-</ul></div>
+</ul><!-- reproducibleai:region:end id="base.agent.rules" --><!-- reproducibleai:region:start id="base.agent.routes" kind="framework" --></div>
 <div class="section level2">
 <h2 id="conditional-context-routes">Conditional context routes<a class="anchor" aria-label="anchor" href="#conditional-context-routes"></a></h2>
 <ul><li>Requirements elicitation, onboarding/pilots (even with a clear example task), joining existing work, or missing intent: <code>dev/workflows/conversational-onboarding.md</code>.</li>
@@ -90,14 +96,18 @@
 <li>Agentic-routing questions, experiments, scoring, or reports: <code>dev/features/agentic-routing-evaluation.md</code>, <code>dev/schemas/project-schemas.md</code>, and <code>dev/workflows/agentic-routing-evaluation.md</code>
 </li>
 </ul><p>Full session transcripts are not normal context sources. Use maintained durable artifacts and concise checkpoints.</p>
+<!-- reproducibleai:region:end id="base.agent.routes" -->
+<!-- reproducibleai:region:start id="base.agent.completion" kind="framework" -->
 </div>
 <div class="section level2">
 <h2 id="completion-governance">Completion governance<a class="anchor" aria-label="anchor" href="#completion-governance"></a></h2>
 <p>Establish the accepted governing specification before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.</p>
+<!-- reproducibleai:region:end id="base.agent.completion" -->
+<!-- reproducibleai:region:start id="base.agent.verification" kind="framework" -->
 </div>
 <div class="section level2">
 <h2 id="verification-and-information-governance">Verification and information governance<a class="anchor" aria-label="anchor" href="#verification-and-information-governance"></a></h2>
-<p>Run checks proportionate to the change, inspect Git status and diff, and confirm the change boundary. Never record secrets, credentials, PII, restricted data, or unnecessarily large logs in agentic-context artifacts.</p>
+<p>Run checks proportionate to the change, inspect Git status and diff, and confirm the change boundary. Never record secrets, credentials, PII, restricted data, or unnecessarily large logs in agentic-context artifacts. <!-- reproducibleai:region:end id="base.agent.verification" --></p>
 </div>
 </div>
 

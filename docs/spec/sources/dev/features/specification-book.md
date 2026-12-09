@@ -4,6 +4,9 @@ Status: the maintainer accepted the expanded first draft and authorized completi
 opt-in build/maintenance tooling and adopting it in existing scaffolded projects.
 The detailed reading approach is the accepted baseline for real-project use.
 Preserve source status, drafts, and unresolved work without implying completion.
+The maintainer approved the complete revised presentation and its exact adoption
+diff for this repository. Adopt presentation 3 with the accepted navigation
+polish below; adoption in other repositories still requires their own review.
 
 ## Purpose and users
 
@@ -253,8 +256,9 @@ Follow [the maintained workflow](../workflows/build-specification-book.md).
 Adoption order is RegionalCurve for a small pkgdown check, then the active
 reproducibleai-native `fgstudio` project. `fluvgeo` is deliberately later: its
 legacy requirements-population test is different from native-project adoption.
-Protect all existing working changes. Condensation/deduplication and a general
-version-aware updater for old instructions remain separate work.
+Protect all existing working changes. Condensation/deduplication remains separate
+source maintenance. Instruction upgrades follow the [scaffold updater](scaffold-updater.md);
+presentation adoption has the distinct boundary proposed below.
 
 Local adoption verifies the same reusable API on RegionalCurve (44 HTML pages)
 and fgstudio (109 HTML pages). The latter records 43 outside-repository
@@ -275,30 +279,440 @@ comes from ordinary use on these independent project books.
 The maintainer reviewed the books in all three repositories and accepted the
 initial result as sufficient to move on. They get the job done for the maker;
 substantial presentation streamlining and polish are still needed for broader
-reviewer usefulness. This feedback does not authorize a new polish increment
-or establish comprehension/agent-effectiveness results for other participants.
+reviewer usefulness. The refinement below addresses that feedback through its
+accepted bounded implementation and the later approved presentation-3 adoption.
+The earlier feedback does not establish comprehension or agent-effectiveness
+results for other participants.
 
 ## Proposed refinement: distinguish reader guidance from source content
 
-Status: accepted direction, queued separately; not implemented in the first draft
-or included in the scaffold-updater increment.
+Status: **implemented and verified; superseded locally by approved presentation-3 adoption**.
+The complete isolated previews and reviewed adoption diff established the local
+adoption boundary. Other repositories still require their own reviewed adoption.
 
-Place book-added explanations, reading instructions, chapter introductions,
-and provenance/role commentary in consistently labeled info boxes, separate
-from the reproduced owner text. Use a label such as "Book guidance" so locally
-customized presentation text is not mistaken for generic package authorship.
-Keep the source body intact, including any original callouts and status labels.
-Do not move actual dev-folder instructions into presentation-only guidance.
+### Intended outcome and boundaries
 
-Separately show framework provenance where evidence permits: verified unchanged
-seed, customized seeded artifact, or local artifact not recorded in the seed
-manifest. Unrecorded authorship or mixed content remains unknown/mixed; source
-status and project authority remain separate judgments. Do not infer provenance
-from prose style, directory, or an agent's guess. An info box or origin badge
-cannot establish that text is safe to replace.
+An expert should immediately distinguish what the book says about reading the
+specification from what the specification actually requires. Within the source,
+show framework relationships where the evidence supports them. Keep the full
+engineering detail, existing reading parts, and early-stage drafts accessible.
 
-The [updater design](scaffold-updater.md#assessment-framework-rules-and-evolving-project-instances)
-owns generation, baseline, and update-safety rules. Reuse that evidence for
-presentation rather than creating a separate book-owned provenance registry.
-This could improve source/presentation clarity and expose the evidence needed
-for more mechanical updates without changing the underlying storage format.
+Three different questions must remain separate:
+
+| Question | Presentation meaning | Authority |
+| --- | --- | --- |
+| Is this book-added guidance or owner source? | Presentation framing versus reproduced specification. Locally customized book introductions are still book guidance. | Owners remain AGENTS/dev; book guidance cannot create or override requirements. |
+| What framework relationship is recorded? | A recorded seed baseline, a declared framework/project region, or unclassified provenance. | All source remains project-owned; neither origin nor a matching hash grants overwrite permission. |
+| What is accepted, implemented, or verified? | The source's own status and evidence, including mixed states and unresolved drift. | Do not infer acceptance from origin, a configuration role label, successful rendering, or enrollment. |
+
+This increment improves framing, not the source specification. It does not
+summarize, deduplicate, rewrite, reorder, selectively hide, or accept source
+requirements. It does not redesign the engineering navigation, introduce a new
+search engine, classify authorship with a model, or enroll another repository.
+
+### Accepted requirements
+
+| ID | Required behavior |
+| --- | --- |
+| SBP-01 | Put book-added explanations, reading instructions, introductions, role commentary, and provenance explanations in consistently labeled **Book guidance** info boxes. Retain the useful existing prose. Navigation controls and document titles remain ordinary navigation. |
+| SBP-02 | Give reproduced source the main reading area. Keep all source headings, paragraphs, lists, tables, code examples, source callouts, and status wording in order. Keep source content expanded by default; suppress no content based on provenance or acceptance. Exact source downloads remain byte-identical. |
+| SBP-03 | Present framework relationships using current source bytes plus validated recorded evidence. Show declared maintenance kind, current baseline comparison, and recorded disposition as separate facts. A stale `adopted` record must not hide a later local edit. |
+| SBP-04 | For supported enrolled regions, label framework-derived and explicitly project-specific spans without changing their authority. Untagged spans are protected source with unclassified provenance; absence from a seed manifest does not prove project authorship. |
+| SBP-05 | Preserve a clear unknown state. Missing/legacy/unavailable provenance, unsupported metadata, malformed pairs, and uncertain placement never trigger guessed labels or repair. Expose the limitation in Book guidance and retain the full unsegmented source when framing is unavailable. |
+| SBP-06 | Keep source paths and exact-source links easy to find. Fold long hashes, generation IDs, and technical comparison details inside the guidance box, with keyboard access and readable text/print fallback. Essential limitations stay visible when details are collapsed. |
+| SBP-07 | Use explicit text labels and semantic containers, not color alone. Preserve heading/fragment links, source-relative references, footnotes, copyable code, and offline/archive use. Generated region labels must not become requirements headings or clutter the source table of contents. |
+| SBP-08 | Preserve source execution restrictions, safe path/output ownership, staged validation, failure recovery, and standalone books. No model, AI service, network lookup, sibling checkout, or updater application is required to build or read the book. |
+| SBP-09 | Make presentation adoption explicit and preserve repository customization. Existing version-1 books retain their layout when rebuilt with newer tooling until a concrete presentation change is reviewed. Setup remains create-only; no scaffold or region enrollment is implied. |
+| SBP-10 | Track technical correctness separately from human comprehension and observed agent behavior. A fresh render or DOM assertion cannot establish that readers correctly understand the source or that agents follow it. |
+
+### Accepted chapter layout
+
+Use the existing Quarto callout facility before adding custom styling. One
+expanded Book guidance box groups the existing orientation, declared reading
+role, source link, and provenance summary. Its technical details may collapse.
+Below it, render the source in the normal page flow, with restrained boundary
+labels only where supported. Avoid nested decorative cards around every paragraph.
+
+```text
+Chapter title
+
+[ Book guidance                                      ]
+[ Existing orientation and declared reading role      ]
+[ Source: AGENTS.md ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· exact snapshot link              ]
+[ Provenance summary and any unassessed limitation     ]
+[ > Source details: revision, hashes, recorded evidence]
+
+Source content
+  [Untagged source ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· provenance unclassified]
+  Existing governing purpose and requirements ...
+
+  [Framework-derived source ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· differs from baseline]
+  Existing rules, including their local customization ...
+```
+
+The example describes framing, not new source wording. "Source content" and
+region labels are presentation boundary labels, not additional source headings.
+The current `Role / authority` line becomes **Declared reading role** inside
+Book guidance; a configured description is not independent acceptance evidence.
+
+On landing, review, and part pages that contain only presentation prose, label
+the whole explanatory section as Book guidance once. Keep chapter lists and
+ordinary navigation usable without making every link a separate callout.
+Preserve the accepted introductions and engineering tables; rewriting them is
+not necessary to establish the distinction.
+
+Keep the source's own callouts and warnings within the source container. A
+source-authored note is not relabeled Book guidance just because it resembles
+one visually. Use a dedicated generated class/attribute so styling and tests
+can distinguish these containers without matching arbitrary words in the source.
+
+### Provenance display rules
+
+Reuse the [updater's evidence rules](scaffold-updater.md) and
+[region contract](markdown-regions.md). Do not run the updater to render a book
+or create a parallel provenance registry. Use the typed manifest reader, shared
+boundary parser, and hash/comparison primitives as read-only facilities.
+
+| Evidence available at build time | Proposed visible description |
+| --- | --- |
+| Recorded seeded file, current text matches its recorded upstream baseline | Framework seed record; text matches baseline. This does not establish source acceptance. |
+| Recorded seeded file, current text differs from that baseline | Framework-linked source; text differs from baseline. Keep the recorded disposition separate; do not call all later edits reviewed. |
+| A locally retained collision is recorded as `local_with_framework_baseline` | Source compared with a framework baseline; origin unclassified. Do not relabel the local procedure framework-authored. |
+| Valid registered `kind="framework"` region | Declared framework-derived source, plus current body comparison and recorded disposition. Local edits do not remove its identity or make it disposable. |
+| Valid registered `kind="project"` region | Declared project-specific source; no invented upstream baseline. |
+| Untagged span or artifact not recorded as seeded | Source provenance unclassified. Preserve its text and authority exactly. |
+| Missing/unsupported metadata, unavailable comparison evidence, malformed or mismatched registration | Provenance or region framing unassessed, with the reason. Render full source without speculative segmentation. |
+
+Canonical comparisons follow their recorded algorithm and rendering context;
+LF/CRLF differences alone must not become semantic drift claims. Unknown old
+seed text remains unknown. A current local variation is an expected valid state,
+not a red warning that pressures the owner to discard it.
+
+Recognized, registered boundary comments may become view-only structural labels
+instead of eight repetitive code boxes in an enrolled AGENTS chapter. Keep the
+comments in its exact snapshot. Literal examples in code, unregistered markers,
+and other raw HTML retain the current inert treatment. Never strip marker-like
+text by global search or execute owner HTML to produce the framing.
+
+A provenance problem may coexist with a technically fresh book. Record its
+assessment and reason in derived build evidence and show it to the reader;
+do not equate freshness with provenance validity. Ordinary unsafe paths, broken
+required local references, render failure, or inability to preserve source
+content still follow the existing hard failure/preserve-prior-output contract.
+
+### Implementation and adoption design
+
+Presentation 1 retains the original reading-role line, introduction, provenance
+note, and source container. Presentation 2 changes both the
+[renderer](../../R/spec-book-render.R) and its versioned project-owned filter:
+CSS alone cannot distinguish legitimate registered boundary comments from
+literal examples after that context has been lost. Version-1 assets remain
+unchanged; version-2 assets are under `inst/spec-book/2/`.
+
+1. **Version the opt-in presentation.** Add book configuration schema 2 and
+   matching installed presentation assets. Continue reading/rendering schema 1
+   with its existing layout. Older tools already refuse an unsupported book
+   schema; do not add ignored fields to schema 1 and claim the new layout applied.
+   Retain existing parts, path overrides, roles, exclusions, and external-reference
+   configuration. No new parallel content store or public build API is needed.
+2. **Keep setup non-destructive.** `use_spec_book(path, presentation = 1L)`
+   supports explicit `2L` for new setup. The default for new books remains 1;
+   omitting the argument on an existing book preserves that configured version,
+   including version 2. An explicit incompatible request returns a review/adoption
+   error before writes, not a silent upgrade or pretend success. No bulk asset
+   updater is included.
+3. **Stage the new framing.** For schema 2, assemble Book guidance from existing
+   presentation prose and compute source comparisons read-only. Pass validated
+   annotations to the presentation filter before raw-HTML inactivation. Reuse
+   the shared region parser; do not invent another interpretation of markers.
+   Preserve whole-document parsing, including references/footnotes that cross
+   regions, rather than independently parsing body fragments and losing context.
+   If safe annotation is unavailable, use unsegmented source and an explicit
+   unassessed finding. Exact snapshots remain untouched.
+4. **Record reproducible derived evidence.** Include presentation schema,
+   classification/assessment reasons, and relevant metadata/assets in existing
+   build evidence and freshness inputs. These are derivative records, not source
+   authority. Archived HTML and its bundled resources must retain the labels
+   without requiring an R installation, repository history, or sibling sources.
+5. **Review existing-book adoption.** Changes to project-owned configuration,
+   front matter, filters, or styles require an exact diff preserving local
+   customization. Initial adoption can use a reviewed manual patch. In particular,
+   never replace a locally modified filter with an upstream copy just to obtain
+   the new layout. Source/scaffold manifests and region enrollment stay untouched.
+
+The setup argument and schema-2 presentation are implemented. Exact typed
+records are documented in [project schemas](../schemas/project-schemas.md#specification-book-presentation-2).
+A small stylesheet distinguishes source boundaries; no new JavaScript framework,
+service integration, or requirement to edit AGENTS/dev for appearance is introduced.
+
+### Acceptance evidence and delivery sequence
+
+| Lane | Evidence to collect |
+| --- | --- |
+| Deterministic software | Generated explanatory prose is inside labeled guidance containers; source remains complete/in order; snapshots unchanged; own source callouts distinguished; literal/malformed markers remain inert; every provenance case above is truthful; current edits override stale disposition assumptions; registered marker labels preserve fragments, cross-region references, footnotes, tables, and code. Test legacy/absent metadata, unavailable catalogs, LF/CRLF, schema-1 preservation, explicit schema-2 setup/adoption, input freshness, and failure/output ownership. Reuse normal fixtures and the opt-in local Quarto check. |
+| Human comprehension | Review the complete real reproducibleai book, focusing on enrolled AGENTS.md, an unchanged seed/template, and an unrecorded requirements owner. The maintainer can distinguish book guidance, governing source, and provenance without mistaking any label for acceptance or overwrite permission. Record feedback separately; no new synthetic participant trial is required. |
+| Agent behavior | If actually assessed, an agent still recovers the owning specification and does not treat guidance, provenance, or a successful build as requirements acceptance. Leave this lane unassessed unless observed; package tests and maintainer visual review are not agent-trial results. |
+
+The maintainer reviewed complete isolated reproducibleai previews and approved
+the presentation-3 adoption diff. The previews retain all included real project
+sources and remain review evidence. This local authorization does not enroll
+another repository or authorize rollout to RegionalCurve/fgstudio.
+
+Read-only assessment and guidance generation are in
+[spec-book-presentation.R](../../R/spec-book-presentation.R). The filter parses
+the whole owner document once, then frames complete top-level marker blocks
+corresponding to validated registered IDs. An exact registered comment at the
+trailing edge of a top-level paragraph is lifted into a boundary without
+reparsing its text. Code examples are not marker blocks. Nested or otherwise
+uncertain placement retains unsegmented source with
+a visible reason; no partial segmentation is guessed. The exact snapshot keeps
+all comments. Builds with registered regions require a filter assessment and
+matching rendered IDs before promotion; a partial filter adoption cannot silently
+claim successful framing.
+
+The former freeze on local `spec-book/` assets and `docs/spec/` output ended with
+explicit maintainer approval of presentation 3. Maintain the actual book from
+current owners; keep the isolated previews intact as review evidence.
+
+
+
+Bounded software verification: package version `2026.12.8.9002` builds all eight
+vignettes and passes R CMD check with status OK. All 643 expectations pass with
+no test warnings or skips; the focused presentation/book suite has 145 passing
+expectations, including real Pandoc/Quarto checks. These establish technical
+behavior, not human-comprehension or observed-agent performance. The maintainer
+feedback below supplies bounded human-comprehension observations; agent behavior
+remains unassessed.
+
+The complete isolated preview is built from current nonignored repository source
+with a source-origin/hash ledger, using the checked package in a separate review
+library. It is an unversioned copy; it does not fabricate repository history.
+Its four-file candidate changes configuration schema/reading context, adds the
+stylesheet binding, updates the known version-1 filter to the version-2 filter,
+and adds the stylesheet. Custom index/review prose, reading parts, exclusions,
+external-reference declarations, all owner source, and scaffold provenance are
+preserved. The reviewed presentation-3 diff is approved for this project; broader
+rollout and layout-default changes remain outside this local adoption.
+
+## Next refinement: navigation and framework content
+
+Status: **approved for local adoption, including the navigation polish below**.
+The maintainer wholeheartedly approved the complete revised preview and its
+adoption diff. Preserve earlier isolated previews; broader rollout remains
+outside this local adoption. This refinement adds navigation and conspicuous
+framework framing to the first increment.
+
+### What the first preview established
+
+The maintainer reports a substantial readability improvement and can clearly
+distinguish Book guidance from reproduced source. Retain that box and its current
+label for this increment; the label can be revisited separately. Navigation still
+requires too much reading, and framework material remains difficult to distinguish
+from the project's own specification. These are actual maker observations, not
+an independent reader study or observed-agent result. Framework/source distinction
+was an unmet comprehension outcome of that first preview despite passing
+technical checks. The maintainer's subsequent approval of the revised preview
+is bounded positive maker feedback, not an independent reader or agent trial.
+
+The implementation explains part of that result: it frames registered regions
+but does not conspicuously box whole seeded framework documents. The preview has
+22 files with baseline records and 48 without. A baseline record alone is not
+necessarily framework origin: some retained local files were merely compared
+with a framework baseline. Only four regions in AGENTS.md are enrolled.
+
+### Meaning: document purpose is different from origin
+
+Status/date/decision/scope headers describe a record; they are not an authorship
+or framework classifier. They are not present on every project document, and
+templates can contain the same fields. Agent instructions can themselves be
+project-specific requirements. Do not divide the source into "agent-written"
+versus "user-written", or assume everything outside a header is framework text.
+
+Keep three facts independent: the document's declared reading purpose, its
+recorded framework relationship and current comparison, and its acceptance or
+implementation status. "Project documents" below describes a curated reading
+role, not proof of human authorship or a hash-derived origin claim. Framework
+material remains project-owned and may contain essential local requirements.
+
+### Accepted navigation
+
+Use four concise top-level destinations, preserving the existing engineering
+structure and all included source destinations:
+
+| Destination | Contents |
+| --- | --- |
+| **Start here** | Existing overview, review instructions, and artifact-framework introduction. |
+| **Specification** | Five groups: Purpose & requirements; Architecture & contracts; Decisions & rationale; Governance & workflows; Verification & evidence. |
+| **Reference** | Three groups: Historical designs; Work in progress; Templates & tools. Historical and proposed status remains explicit in the source and reading context. |
+| **Find** | Direct access to the existing artifact finder; no extra introductory page or click is needed. |
+
+Within each engineering group, collect **Project documents** separately from
+**Framework** where both occur. Use **Mixed documents** or
+**Other documents** when a reviewed role requires it; never force an unknown
+document into a misleading binary. Do not create empty groups or repeat an
+artifact in multiple branches. The contextual grouping is a reviewed presentation
+choice, not an automatic consequence of its filename or seed membership.
+Retain the existing destination identifiers and links; navigation grouping must
+not multiply source chapters or add another layer of explanatory chapter pages.
+Keep the distinction visible in the part's document list and artifact finder as
+well as the sidebar. Collapse navigation for scanning when useful, while leaving
+the actual source content expanded.
+
+Use **Overview** for each engineering topic's introductory navigation link,
+retaining its descriptive page title, existing destination and document lists.
+Do not repeat the enclosing topic name as a child link. This keeps the useful
+orientation page without the redundant subsection/chapter labels.
+
+Retain **Source content** as the neutral source-boundary label. It also applies
+to framework and unclassified source, so it cannot universally claim
+"user-derived specification". Project documents is the declared reading-purpose
+label; provenance and acceptance remain separate.
+
+### Accepted source framing
+
+The rendered page should have three readily distinguishable treatments: the
+existing Book guidance box, visibly framed framework material, and ordinary
+project-document source. Use concise text labels and semantic classes as well
+as restrained styling. Framework framing is source content, not another Book
+guidance box, a warning, or permission to replace the source.
+
+| Evidence and scope | Proposed treatment |
+| --- | --- |
+| Known framework-seeded file, current text matches its recorded baseline | Frame the whole source with **Framework content**. Keep exact provenance/comparison details in the existing guidance. |
+| Known framework-seeded file with local changes, without usable region boundaries | Frame the whole document with **Framework-derived document · contains local changes**. This is a mixed document boundary, not a claim that every sentence is framework boilerplate. Do not guess which passages were added locally. |
+| Valid registered framework region | Frame that region with **Framework content**, retaining the comparison/local-change qualifier. |
+| Valid registered project region | Keep it in normal source flow with a project-specific label. Do not enclose it inside an outer framework box. |
+| Untagged span in a region-aware document | Keep it in normal source flow with unclassified provenance; do not infer project origin from the absence of a tag. |
+| Retained local file with only a framework comparison, or no reliable origin evidence | Keep provenance unclassified. A declared reading role can organize it, but cannot turn it into framework-origin text. |
+| Invalid/unavailable region framing | Preserve the full unsegmented source and visible limitation. Do not fall back to a pure-framework whole-file box that conceals a potentially mixed source. |
+
+Validated region boundaries take precedence over whole-file framing. Avoid
+wrapping a framed framework region in a second framework box. Whole-file
+comparisons cannot locate local edits; finer separation requires independently
+reviewed region enrollment, outside this presentation increment. No source
+markers, installed manifests, requirements text, or project acceptance states
+are rewritten to make the page easier to style.
+
+### Concrete examples for the next full preview
+
+| Source | Reading role and expected distinction |
+| --- | --- |
+| `dev/goals/project-purpose.md` | Project requirements under Purpose & requirements. Its lack of a standard record header does not make it framework instructions; origin remains unclassified where no evidence exists. |
+| `dev/goals/README.md` | Framework/conventions in that same group, visibly marked as framework-derived with local changes. Its local requirements remain intact. |
+| `dev/schemas/checkpoint.md` | Installed framework schema under Architecture & contracts, with the whole-source framework frame when the baseline still matches. |
+| `dev/features/agentic-routing-evaluation.md` | This package's own feature specification, not an installed scaffold artifact merely because it concerns agents. |
+| `dev/workflows/agentic-routing-evaluation.md` | This package's project-specific procedure, illustrating that instructions are not synonymous with framework origin. |
+| `AGENTS.md` | A mixed document: framed registered framework regions alongside preserved untagged source. No whole-page pure-framework treatment. |
+
+### Bounded implementation and acceptance design
+
+The implementation uses existing Quarto navigation facilities and project-owned
+declarative presentation configuration, plus shared provenance/region readers. Keep
+reading-role declarations distinct from computed provenance. Inspect the local
+Quarto support for the proposed hierarchy before choosing its exact encoding;
+do not add a custom navigation/search application or infer roles from prose.
+Preserve version-1 behavior, explicit presentation adoption, local configuration,
+source-execution restrictions, staged validation, offline use and independent
+repository products. Propose any necessary configuration-contract change
+explicitly; do not silently reinterpret existing role descriptions as typed data.
+
+The maintainer accepted this navigation/framing amendment and authorized bounded
+implementation/testing followed by another **complete**
+isolated reproducibleai preview with its exact adoption diff. Retain the first
+preview as review evidence. The maintainer subsequently approved local adoption;
+other repositories remain separate owner decisions.
+
+The implementation uses **presentation schema 3**, preserving version-1 and
+version-2 assets and layouts. New setup can explicitly select `presentation = 3L`;
+the default remains 1 and setup cannot switch an existing configured version.
+Schema 3 adds a typed `navigation` declaration with ordered
+`specification_parts`, `reference_parts`, and `path_groups`. The part arrays
+partition all configured engineering parts exactly once. `path_groups` maps
+explicit source paths to `project`, `framework`, `mixed`, or `other`; absent
+paths remain `other`. These are declared reading purposes, never inferred
+authorship or provenance. The precise contract is in
+[project schemas](../schemas/project-schemas.md#specification-book-presentation-3).
+
+The local Quarto render test shows that book mode overwrites `sidebar.contents`
+and rejects the required nested part structure. Schema 3 therefore uses native
+**website** mode for this HTML specification product: the same source pages,
+native sidebar sections, previous/next navigation, and existing artifact finder.
+No PDF/EPUB capability is added or claimed. The project-owned `_quarto.yml`
+adoption diff explicitly changes the project type and moves site metadata into
+`website`; the prior subtitle is retained as the site description. Custom owner
+text and orientation remain unchanged. No custom navigation JavaScript or
+replacement search engine is introduced. One derived navigation structure drives
+sidebar contents, chapter sequencing, part lists and finder group labels.
+
+- **Software lane:** verify the four top-level destinations, complete one-to-one
+  coverage with no duplicates, preserved fragment/source links and reading order,
+  the declared-role/observed-origin distinction, whole-file and region framing,
+  locally modified and collision cases, and safe unknown/failure behavior. Keep
+  source bytes, headings, footnotes, tables and execution restrictions unchanged.
+- **Human lane:** ask the maintainer to locate a project requirement and its
+  framework convention without reading every chapter, and distinguish unchanged
+  framework, locally modified/mixed source and unknown provenance in the examples
+  above. Record observed successes/confusion separately from technical checks.
+- **Agent lane:** remains unassessed unless actual behavior is exercised. Neither
+  attractive labels nor a successful sidebar render supplies that evidence.
+
+### Implementation and verification
+
+[Navigation helpers](../../R/spec-book-navigation.R) validate typed declarations
+and derive the native hierarchy and sequencing. The
+[presentation reader](../../R/spec-book-presentation.R) distinguishes known seed
+origin from a local comparison baseline. Versioned assets are under
+`inst/spec-book/3/`; versions 1 and 2 remain byte-identical. The renderer checks
+framing reports and corresponding HTML for every included schema-3 owner before
+promotion, including owners that must have no framework frame. Partial filter
+adoption cannot silently claim the new framing.
+
+Package version `2026.12.8.9003` builds all eight vignettes and passes R CMD check
+with status OK. All **692 expectations pass**, with no test failures, warnings
+or skips. The [navigation/framing regressions](../../tests/testthat/test-spec-book-navigation.R)
+exercise native Quarto sidebar output, exact-source preservation, framework and
+mixed frames, collision/unknown cases, missing filter assessments, complete unique
+destinations, declared reading groups and matching navigation/render order.
+These are baseline software results for version 2026.12.8.9003. The maintainer
+approved the complete revised preview, with two small navigation amendments:
+Overview links and the Framework group label. Apply the four-file adoption diff
+and maintain the actual managed book from current source. Earlier previews stay
+preserved. Scaffold provenance, region enrollment and other repositories remain
+unchanged. Agent behavior remains unassessed; favorable maker review is not
+evidence about independent readers or a general effectiveness result.
+
+The navigation polish in version `2026.12.8.9004` passes all 50 focused navigation
+expectations, including native Quarto rendering, while retaining the previously
+verified framing logic. The actual repository now uses the approved schema-3
+presentation; maintain its managed book through the standard build/check workflow.
+
+### Package-site navigation and release integration
+
+The maintainer requests package-centric navigation: remove the redundant
+Documentation first top-level pkgdown item and derive Articles labels from the
+current vignette titles. Prefer pkgdown's native title-driven menu over a second
+manually maintained title list; retain the article groupings and the Specification
+book destination. Shortening is optional where a full title remains usable.
+
+For this repository, pair the specification book with the local pkgdown site.
+The book must show a visible **Package site** return link that works both from
+local files and under the published repository URL. Presentation 3 supports an
+optional `package_site` object in book.json: `path` is a repository-relative HTML
+index, and optional `label` defaults to Package site. Render the relative return
+link in the native sidebar header, preserving an existing text header. Require
+explicit reconciliation of other header structures rather than overwriting them.
+The configured target must exist inside the same repository, outside the owned
+book output. Validate that exact backlink against the real target during staging;
+do not permit arbitrary escaping links or copy the package site into the book.
+Record its hash as an input so a changed package homepage makes the paired book
+stale. Build pkgdown first, then the specification book. Without `package_site`,
+the existing independent-book behavior remains unchanged. No sibling repository,
+AI service, automatic publication or setup-default change is introduced.
+
+Release candidate `2026.12.8` has aligned metadata/news and a source archive that
+passes R CMD check with status OK: all 709 expectations pass, without test
+warnings or skips, and all eight vignettes build. Rebuild and verify pkgdown and
+the paired book in that order. This is software evidence; human feedback remains
+the maintainer's bounded preview/adoption review and agent behavior is unassessed.
+Release preparation does not publish, push or tag a release, or adopt the
+unrelated proposed SDD handoff.

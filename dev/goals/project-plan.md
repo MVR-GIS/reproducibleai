@@ -12,10 +12,23 @@ is implemented, with individually approved updates applied and verified on this
 package and fgstudio. The fgstudio scaffold commit is pushed with all unrelated
 work preserved. The accepted [Markdown-region extension](../features/markdown-regions.md)
 and the separately approved reproducibleai enrollment are applied and verified.
-This increment is complete for ordinary maintainer use and feedback. Keep the
-explicit region target while the installed default remains untagged; additional
-repository enrollments require their own reviewed plans.
-Spec-book presentation improvements remain separately queued.
+The region increment is complete for ordinary maintainer use and feedback. Keep
+the explicit region target while the installed default remains untagged;
+additional repository enrollments require their own reviewed plans. The current
+release candidate is `2026.12.8`, following local adoption of the [navigation and framework-content
+refinement](../features/specification-book.md#next-refinement-navigation-and-framework-content).
+The maintainer wholeheartedly approved the complete revised preview and its
+adoption diff, with Overview links and the shortened Framework label. The four
+presentation assets are adopted; rebuild and maintain the actual managed book
+from current owners. Earlier isolated previews remain review evidence. Other
+repositories and default activation remain outside this scope.
+
+Release scope includes title-driven pkgdown Articles navigation, removal of the
+redundant Documentation first top-level link, and a same-repository Package site
+return link in the specification sidebar. Metadata/news and the source archive
+are prepared; full package checking passes. Maintain and verify the local paired
+sites with pkgdown first and the specification book second. Release preparation does not
+publish, tag, commit or push, and does not accept the unrelated SDD handoff proposals.
 
 The governing sequence remains: establish the target project's documentation
 framework first, elicit durable
@@ -129,6 +142,28 @@ of the proposed implementation architecture.
    application changes no package code. Keep whole-file Git safeguards and the
    untagged default. Additional enrollment, template-wide/workspace rollout,
    default activation, synthetic trials, and book styling are not included.
+
+5. **Spec-book presentation (approved and adopted locally).** The
+   [owning proposal](../features/specification-book.md#proposed-refinement-distinguish-reader-guidance-from-source-content)
+   separates Book guidance from reproduced source, exposes framework/region
+   provenance without implying authority, and preserves full specification detail.
+   Version-2 setup/rendering is opt-in; version-1 layout and existing project
+   customization remain protected. The checked package passes all 643 expectations
+   without test warnings/skips and R CMD check is OK. The maintainer reports a
+   substantial readability improvement; the next
+   [accepted refinement](../features/specification-book.md#next-refinement-navigation-and-framework-content)
+   adds four navigation destinations and whole-file/region framework framing.
+   Status headers do not classify provenance, and project-specific instructions
+   remain project documents. Opt-in schema 3 uses native website navigation for
+   the HTML product, preserving layouts 1 and 2. All 692 expectations pass without
+   test warnings/skips; R CMD check is OK and all eight vignettes build for that
+   baseline. The maintainer approved the full revised preview and four-file
+   adoption diff. Local presentation 3 includes Overview navigation links and
+   the Framework label; retain neutral Source content wording. Maintain and
+   verify the actual book from current owners. Source condensation, default
+   activation and cross-repository rollout remain outside scope; agent behavior
+   remains unassessed. Positive maker feedback does not establish results for
+   independent readers.
 
 ## Readiness for ordinary project use
 

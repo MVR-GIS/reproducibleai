@@ -1,0 +1,18 @@
+.spec-source-label {
+  color: #495057;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 0 0 0.65rem;
+}
+.spec-source-region, .spec-source-unclassified {
+  border-left: 2px solid #adb5bd;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+}
+.spec-book-guidance { margin-bottom: 1.75rem; }
+.spec-book-details { margin-top: 0.8rem; overflow-wrap: anywhere; }
+.spec-book-details summary { cursor: pointer; font-weight: 600; }
+@media print {
+  details.spec-book-details > * { display: block !important; }
+  .spec-source-region, .spec-source-unclassified { break-inside: auto; }
+}

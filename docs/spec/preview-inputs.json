@@ -1,5 +1,5 @@
 {
-  "base_commit": "b4839a27bf030d8a7786c9f9c06a247b8c51d88e",
+  "base_commit": "c5e6bdcea0e604ee8dba4c375d9313e777aadc7a",
   "selected_sources": [
     "AGENTS.md",
     "dev/README.md",
@@ -16,6 +16,7 @@
     "dev/checkpoints/current/brainstorming-handoff.md",
     "dev/checkpoints/current/context-evidence-paused.md",
     "dev/checkpoints/current/onboarding-pilot-recovery.md",
+    "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md",
     "dev/checkpoints/current/telemetry_handoff.md",
     "dev/checkpoints/template.md",
     "dev/decisions/README.md",
@@ -74,23 +75,81 @@
   "scope": "Included dev artifacts plus AGENTS, with explicit exclusions",
   "acceptance": "Presentation only; source acceptance, implementation, and verification remain distinct",
   "dirty_tracked_files": [
-    "AGENTS.md",
     "DESCRIPTION",
     "NEWS.md",
-    "R/agentic-context.R",
-    "R/agentic-generations.R",
-    "R/agentic-update.R",
-    "dev/agentic-context.yml",
-    "dev/architecture/design.md",
+    "R/spec-book-render.R",
+    "R/spec-book.R",
+    "_pkgdown.yml",
     "dev/features/README.md",
     "dev/features/scaffold-updater.md",
+    "dev/features/specification-book.md",
     "dev/goals/project-plan.md",
     "dev/schemas/project-schemas.md",
-    "dev/workflows/update-agentic-context.md",
+    "dev/workflows/build-specification-book.md",
+    "docs/404.html",
+    "docs/AGENTS.html",
+    "docs/LICENSE.html",
+    "docs/articles/agentic-context.html",
+    "docs/articles/agentic-routing-evaluation.html",
+    "docs/articles/index.html",
+    "docs/articles/index.md",
+    "docs/articles/interpret-agentic-routing-health.html",
+    "docs/articles/rep-research-ai.html",
+    "docs/articles/review-agentic-routing-benchmarks.html",
+    "docs/articles/sbom.html",
     "docs/articles/scaffold-updates.html",
+    "docs/articles/scaffold-updates.md",
+    "docs/articles/specification-book.html",
+    "docs/articles/specification-book.md",
+    "docs/authors.html",
+    "docs/authors.md",
+    "docs/index.html",
+    "docs/llms.txt",
     "docs/news/index.html",
+    "docs/news/index.md",
+    "docs/pkgdown.yml",
+    "docs/reference/apply_agentic_context_migration.html",
+    "docs/reference/apply_agentic_context_update.html",
+    "docs/reference/apply_agentic_routing_review.html",
+    "docs/reference/as_agentic_routing_review.html",
+    "docs/reference/build_spec_book.html",
+    "docs/reference/build_spec_book.md",
+    "docs/reference/check_agentic_routing_prerequisites.html",
+    "docs/reference/check_context_evidence.html",
+    "docs/reference/check_spec_book.html",
+    "docs/reference/derive_agentic_routing_questions.html",
+    "docs/reference/detect_agentic_context_profiles.html",
+    "docs/reference/ensure_ignore_line.html",
     "docs/reference/index.html",
+    "docs/reference/instruction_test_criteria.html",
+    "docs/reference/lockfile_sha256.html",
+    "docs/reference/new_agentic_routing_question.html",
+    "docs/reference/plan_agentic_context_migration.html",
     "docs/reference/plan_agentic_context_update.html",
+    "docs/reference/plan_agentic_context_update.md",
+    "docs/reference/read_agentic_routing_benchmark.html",
+    "docs/reference/read_agentic_routing_questions.html",
+    "docs/reference/read_dcf_field.html",
+    "docs/reference/reproducibleai-package.html",
+    "docs/reference/review_agentic_routing_benchmark.html",
+    "docs/reference/run_agentic_routing_evaluation.html",
+    "docs/reference/sbom_workflow_template_r.html",
+    "docs/reference/score_agentic_routing_run.html",
+    "docs/reference/score_instruction_trials.html",
+    "docs/reference/summarize_agentic_routing.html",
+    "docs/reference/try_git_sha.html",
+    "docs/reference/use_agentic_context.html",
+    "docs/reference/use_sbom.html",
+    "docs/reference/use_spec_book.html",
+    "docs/reference/use_spec_book.md",
+    "docs/reference/validate_agentic_context.html",
+    "docs/reference/write_agentic_routing_benchmark.html",
+    "docs/reference/write_agentic_routing_questions.html",
+    "docs/reference/write_agentic_routing_report.html",
+    "docs/reference/write_agentic_routing_review.html",
+    "docs/reference/write_sbom_env.html",
+    "docs/search.json",
+    "docs/sitemap.xml",
     "docs/spec/artifact-agents-md-a54ff182c7e8.html",
     "docs/spec/artifact-dev-agentic-context-yml-d4d514f37240.html",
     "docs/spec/artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html",
@@ -125,6 +184,7 @@
     "docs/spec/artifact-dev-features-agentic-context-standard-md-45f5d3144523.html",
     "docs/spec/artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html",
     "docs/spec/artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html",
+    "docs/spec/artifact-dev-features-markdown-regions-md-ee4eab80608c.html",
     "docs/spec/artifact-dev-features-readme-md-45d4670c379d.html",
     "docs/spec/artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html",
     "docs/spec/artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html",
@@ -170,33 +230,140 @@
     "docs/spec/part-reference.html",
     "docs/spec/part-verification.html",
     "docs/spec/preview-inputs.json",
-    "docs/spec/references/R/agentic-context.R",
-    "docs/spec/references/R/agentic-generations.R",
-    "docs/spec/references/R/agentic-update.R",
-    "docs/spec/references/tests/testthat/test-agentic-update.R",
-    "docs/spec/references/vignettes/scaffold-updates.Rmd",
+    "docs/spec/references/R/spec-book-render.R",
+    "docs/spec/references/R/spec-book.R",
+    "docs/spec/references/tests/testthat/test-spec-book.R",
     "docs/spec/review.html",
     "docs/spec/search.json",
-    "docs/spec/sources/dev/architecture/design.md",
+    "docs/spec/site_libs/bootstrap/bootstrap-935c6021a20cabd97eab0a19f480e49c.min.css",
     "docs/spec/sources/dev/features/README.md",
     "docs/spec/sources/dev/features/scaffold-updater.md",
+    "docs/spec/sources/dev/features/specification-book.md",
     "docs/spec/sources/dev/goals/project-plan.md",
     "docs/spec/sources/dev/schemas/project-schemas.md",
-    "docs/spec/sources/dev/workflows/update-agentic-context.md",
+    "docs/spec/sources/dev/workflows/build-specification-book.md",
     "docs/spec/spec-book-manifest.json",
-    "man/plan_agentic_context_update.Rd",
+    "man/build_spec_book.Rd",
+    "man/use_spec_book.Rd",
+    "spec-book/_quarto.yml",
     "spec-book/book.json",
-    "tests/testthat/test-agentic-update.R",
-    "vignettes/scaffold-updates.Rmd",
-    "R/agentic-regions.R",
-    "dev/features/markdown-regions.md",
-    "docs/spec/artifact-dev-features-markdown-regions-md-ee4eab80608c.html",
-    "docs/spec/references/R/agentic-regions.R",
-    "docs/spec/references/tests/testthat/test-agentic-regions.R",
-    "docs/spec/sources/dev/features/markdown-regions.md",
-    "inst/seeds/201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195.json",
-    "tests/testthat/helper-agentic-update.R",
-    "tests/testthat/test-agentic-regions.R"
+    "spec-book/source-links.lua",
+    "tests/testthat/test-spec-book.R",
+    "vignettes/specification-book.Rmd",
+    "R/spec-book-navigation.R",
+    "R/spec-book-package-site.R",
+    "R/spec-book-presentation.R",
+    "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md",
+    "docs/spec/artifact-agents-md-a54ff182c7e8.md",
+    "docs/spec/artifact-dev-agentic-context-yml-d4d514f37240.md",
+    "docs/spec/artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.md",
+    "docs/spec/artifact-dev-architecture-design-md-fb707c67aa50.md",
+    "docs/spec/artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.md",
+    "docs/spec/artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.md",
+    "docs/spec/artifact-dev-architecture-readme-md-231d927c71d3.md",
+    "docs/spec/artifact-dev-checkpoints-archive-readme-md-e71897fa1783.md",
+    "docs/spec/artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.md",
+    "docs/spec/artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.md",
+    "docs/spec/artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.md",
+    "docs/spec/artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.md",
+    "docs/spec/artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.md",
+    "docs/spec/artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html",
+    "docs/spec/artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.md",
+    "docs/spec/artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.md",
+    "docs/spec/artifact-dev-checkpoints-readme-md-15edbe0b5757.md",
+    "docs/spec/artifact-dev-checkpoints-template-md-ce7760ab80c5.md",
+    "docs/spec/artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.md",
+    "docs/spec/artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.md",
+    "docs/spec/artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.md",
+    "docs/spec/artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.md",
+    "docs/spec/artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.md",
+    "docs/spec/artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.md",
+    "docs/spec/artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.md",
+    "docs/spec/artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.md",
+    "docs/spec/artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.md",
+    "docs/spec/artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.md",
+    "docs/spec/artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.md",
+    "docs/spec/artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.md",
+    "docs/spec/artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.md",
+    "docs/spec/artifact-dev-decisions-readme-md-7b9b778edd39.md",
+    "docs/spec/artifact-dev-decisions-template-md-6fa85850446a.md",
+    "docs/spec/artifact-dev-features-agentic-context-standard-md-45f5d3144523.md",
+    "docs/spec/artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.md",
+    "docs/spec/artifact-dev-features-invisible-onboarding-md-8083dd20aa05.md",
+    "docs/spec/artifact-dev-features-markdown-regions-md-ee4eab80608c.md",
+    "docs/spec/artifact-dev-features-readme-md-45d4670c379d.md",
+    "docs/spec/artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.md",
+    "docs/spec/artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.md",
+    "docs/spec/artifact-dev-features-scaffold-updater-md-6b6b761fd327.md",
+    "docs/spec/artifact-dev-features-specification-book-md-5db231a6a120.md",
+    "docs/spec/artifact-dev-goals-project-plan-md-56f9d4e9d7c1.md",
+    "docs/spec/artifact-dev-goals-project-purpose-md-3bf502bb0895.md",
+    "docs/spec/artifact-dev-goals-readme-md-5c92c8f0c939.md",
+    "docs/spec/artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.md",
+    "docs/spec/artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.md",
+    "docs/spec/artifact-dev-governance-context-evidence-csv-aa3562430629.md",
+    "docs/spec/artifact-dev-governance-documentation-first-review-md-fc7638eaa108.md",
+    "docs/spec/artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.md",
+    "docs/spec/artifact-dev-governance-migration-0-1-md-01f77dee4b0d.md",
+    "docs/spec/artifact-dev-governance-readme-md-9459f8a4e75b.md",
+    "docs/spec/artifact-dev-readme-md-e14025c0fa40.md",
+    "docs/spec/artifact-dev-schemas-checkpoint-md-121f6ecbca53.md",
+    "docs/spec/artifact-dev-schemas-context-evidence-md-a619631ea588.md",
+    "docs/spec/artifact-dev-schemas-project-schemas-md-5051450040e8.md",
+    "docs/spec/artifact-dev-schemas-readme-md-443593e1f6cc.md",
+    "docs/spec/artifact-dev-scripts-development-r-951c6ed979fd.md",
+    "docs/spec/artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.md",
+    "docs/spec/artifact-dev-scripts-readme-md-8a962f64929a.md",
+    "docs/spec/artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.md",
+    "docs/spec/artifact-dev-workflows-build-specification-book-md-53820801e778.md",
+    "docs/spec/artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.md",
+    "docs/spec/artifact-dev-workflows-complete-development-task-md-7ca505f3f194.md",
+    "docs/spec/artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.md",
+    "docs/spec/artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.md",
+    "docs/spec/artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.md",
+    "docs/spec/artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.md",
+    "docs/spec/artifact-dev-workflows-readme-md-2d675b8734f3.md",
+    "docs/spec/artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.md",
+    "docs/spec/artifact-dev-working-readme-md-193da91d0db3.md",
+    "docs/spec/catalogue.md",
+    "docs/spec/index.md",
+    "docs/spec/part-architecture.md",
+    "docs/spec/part-continuity.md",
+    "docs/spec/part-decisions.md",
+    "docs/spec/part-experiments.md",
+    "docs/spec/part-governance.md",
+    "docs/spec/part-intent.md",
+    "docs/spec/part-reference.md",
+    "docs/spec/part-verification.md",
+    "docs/spec/presentation.css",
+    "docs/spec/references/R/spec-book-navigation.R",
+    "docs/spec/references/R/spec-book-presentation.R",
+    "docs/spec/references/tests/testthat/test-spec-book-navigation.R",
+    "docs/spec/review.md",
+    "docs/spec/site_libs/bootstrap/bootstrap-f37043fca5f9b6498928b04d5d352ac5.min.css",
+    "docs/spec/sources/dev/checkpoints/current/spec-driven-dev-sdd-handoff.md",
+    "inst/spec-book/2/README.md",
+    "inst/spec-book/2/_quarto.yml",
+    "inst/spec-book/2/book.json",
+    "inst/spec-book/2/catalogue-filter.html",
+    "inst/spec-book/2/index.qmd",
+    "inst/spec-book/2/presentation.css",
+    "inst/spec-book/2/review.qmd",
+    "inst/spec-book/2/source-links.lua",
+    "inst/spec-book/3/README.md",
+    "inst/spec-book/3/_quarto.yml",
+    "inst/spec-book/3/book.json",
+    "inst/spec-book/3/catalogue-filter.html",
+    "inst/spec-book/3/index.qmd",
+    "inst/spec-book/3/presentation.css",
+    "inst/spec-book/3/review.qmd",
+    "inst/spec-book/3/source-links.lua",
+    "spec-book/presentation.css",
+    "tests/testthat/helper-spec-book-presentation.R",
+    "tests/testthat/helper-spec-book.R",
+    "tests/testthat/test-spec-book-navigation.R",
+    "tests/testthat/test-spec-book-package-site.R",
+    "tests/testthat/test-spec-book-presentation.R"
   ],
   "quarto_version": "1.11.9",
   "source_and_presentation_sha256": {
@@ -215,6 +382,7 @@
     "dev/checkpoints/current/brainstorming-handoff.md": "385559f6902c25a48e4f21d56f52807deb1cb55d1873d8dcdf4181551ff4f3ff",
     "dev/checkpoints/current/context-evidence-paused.md": "35f65e032be937738534a81eb43288f8dfdfc142ad485150023fc28a2e122c6e",
     "dev/checkpoints/current/onboarding-pilot-recovery.md": "d30802971989482e6096cad9dd9960d7a9f9e3e56c51f8155befd1a9c24dcec1",
+    "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md": "dda4795740d27f1a6190cd0ddc0ae25c40c3da948145c7007ddb0251a7a76b59",
     "dev/checkpoints/current/telemetry_handoff.md": "46c082d88787c6328b1963f58cf2126ddd05df1b0193c651ff83a9f1eee26d4c",
     "dev/checkpoints/template.md": "2592e75635e3d9d79636965737dd26048e13cf6d2def42252642b884330a16b5",
     "dev/decisions/README.md": "5af5522f66e95a2e1b083626523ff1c576e54608e011cd08c78f99d84be0ebaa",
@@ -232,17 +400,17 @@
     "dev/decisions/adr-0012-offline-evidence-link-diagnostics.md": "33adfffd23f8bb03bdf44f0fc16bcdd9cc5d229c197502fba857f41f1967c829",
     "dev/decisions/adr-0013-conversational-onboarding.md": "dac57200f3748ef4e3540c6f12d4cd486d75c413304a19ec4c788ab6be9124a6",
     "dev/decisions/template.md": "1b0b56a6ac7857483e51eb8042b8dd6561c18fb8d585cc7a27cb436f3599e721",
-    "dev/features/README.md": "7a954d77bf824ad080c5a631788d7d775ad2d651e081d61f262916d43726f694",
+    "dev/features/README.md": "b5cf36ecdf4933f9cee9e7ceec04d733da7f9da5094c4af8d86618fe0efac1e0",
     "dev/features/agentic-context-standard.md": "9e451674cf1d185c6d0ea35d68c7065f1903bfabfd95350a31506b842d344ff3",
     "dev/features/agentic-routing-evaluation.md": "dca7e6ca801dd60405d71b0f38d310eabc186776d6b0d15bf84549f27fc2c10a",
     "dev/features/invisible-onboarding.md": "1aad395cb5bd9c485a70c27296a34b9cae0ba85dd81fce29343b3b65d08c9604",
     "dev/features/markdown-regions.md": "46b64c80d7af965ce075f003c41d720882d7c4d5f666c1640919696281ab1ddc",
     "dev/features/regional-curve-source-traceability.md": "2f8eb1b820954dcfb5035fedeaafb65fdf65a4b1f5f15a78204b22d17eed83c6",
     "dev/features/requirements-and-domain-context.md": "3630f08860aef477ea8159dd9004ec484676c00be14cc1cc3c7f26dbfb920292",
-    "dev/features/scaffold-updater.md": "76afc36fc12a75e1d0f7e5b03bb24bdd3324858083e7534b7c40987c56f7cace",
-    "dev/features/specification-book.md": "07a911e09241b4b144dbeba8b0faff9e63c43c1e0b0a49a32da93415065983c7",
+    "dev/features/scaffold-updater.md": "c965e5d42fa1145c2968964f11cd11a3f0f0d040cb5aceb14f24dfada81c76b0",
+    "dev/features/specification-book.md": "fb315f9d08d88a2413ea31999960838717a257dde2433bc2ca2856134ead5f05",
     "dev/goals/README.md": "64bc1a4201dc178a56acabe8d1b3308e66a249569aed307e4f08db9126bcc60a",
-    "dev/goals/project-plan.md": "5eb0ae562502f21bfc3bebec71a34f2504fc98184fd2bde4b50bde45b3d6e9b3",
+    "dev/goals/project-plan.md": "d492d255011ed15e1058713d6ad145f6abf30c6688b2c12404b8dbbaf423a528",
     "dev/goals/project-purpose.md": "7630e627294d01576cf0244b102ef57f2d2d8274fbd15a5a418b44226df0b095",
     "dev/governance/README.md": "296034ec4e5dcc07678c2bd96481cbd664f51908e5c553523d3e33ef451ffcc4",
     "dev/governance/agentic-routing-health.md": "7559561e2581c0139aa98ca69e7d1bac079875ddbf3b39ab6124c9f1abb3f605",
@@ -254,13 +422,13 @@
     "dev/schemas/README.md": "33326fd7019c645dd55c1ae57a1925b5463a8350267f3e1c1f8ddb4e56657962",
     "dev/schemas/checkpoint.md": "bdeb2801ca62adbf05c52fcd146145186438dbe36ad3274a6dec72f46b389211",
     "dev/schemas/context-evidence.md": "fdfb4b0943af5f1fe8c5f928e43c86ec24eacee63ffeeb0f2956b912716fc1c2",
-    "dev/schemas/project-schemas.md": "a0cabf2353579284f1a322f6024088c2369ae8e95f00a3dbd4a09e355a272ef0",
+    "dev/schemas/project-schemas.md": "73e71f888c50c32761fbd3ab7983a05fb56b72900256a1c864e73d909ccb6f70",
     "dev/scripts/README.md": "298d509b241efee9abc5f279da56d9f4f8ed2921b223ebc92fc915651198f92b",
     "dev/scripts/development.R": "24db0075e372c7f077dfa8e912047a192a204d0203bc290c7d77f4502de70d80",
     "dev/scripts/package-bootstrap.R": "7cc75bb958d6b5791cc7c6500acea33938f038dcdcb1eb4ccbe2373c2e2241a7",
     "dev/workflows/README.md": "0647e78c16cb74c6ccdf33b9109b04e93daf26fa337bf33d316a726f98b5b259",
     "dev/workflows/agentic-routing-evaluation.md": "3e5bdfe90c20bb0963f8d292055148244a925ee1b19e262a38234e0a560fd438",
-    "dev/workflows/build-specification-book.md": "3851f8036c116b13d622798970e71ab5fbc0e4aba8b55a7c55a807b033bc1034",
+    "dev/workflows/build-specification-book.md": "5aa5f9d0d443a6783bbf01bff1a16346a5eb1b3a44701a704a6f5761ce8c9987",
     "dev/workflows/check-context-evidence.md": "a86372ec0dc5b8b7d0071d83f18399a3d869a5254db6d399bfe4065038c2609c",
     "dev/workflows/complete-development-task.md": "64435ba5a55f1aefed9c3ff6dac668fd4071d3f6c45452fcad4801315f2a94c8",
     "dev/workflows/conversational-onboarding.md": "e3ae84deaecc6b8efafe37ed6d5485620cfc61d54accc9e389b163d3c1e93d3a",
@@ -270,13 +438,15 @@
     "dev/workflows/update-agentic-context.md": "4b3b11f2a75eaef8f4cae0cf93d950bd76829af00d7a3a54db045e696d3145a5",
     "dev/working/README.md": "a5ae87057c38090d1ec6fd6f62d1e7e27bffdaf6a7018a5d89a658df118ece1a",
     "spec-book/README.md": "9a5a1968a93ec9ecbf454a02fdc40421e29616f918fb87bbf75e485e6f55d99a",
-    "spec-book/_quarto.yml": "3341caf49a90a25827a8d65babfede1dc0476bf85d69cee43a36fc20aa5bc141",
-    "spec-book/book.json": "9f706d0608cec41ee8d1b4b0440b8e223ae6ee662418630cca08057192a664ad",
+    "spec-book/_quarto.yml": "26f44d7da58b441c2e56b11234036dd9a3832919a6e485eb62f5338ec547e6d3",
+    "spec-book/book.json": "eb496833ca880049b4904bd73804e5dd0803a3d21e1c36430313bcb17334a716",
     "spec-book/catalogue-filter.html": "65faf4566f2b366e7ac2b1746eace7c2062965959605a919be10924d511f69bc",
     "spec-book/index.qmd": "3fad080ea65f24d9368fc3a6c437dfa4b0f8747faa0766392f763a3a05fe549f",
+    "spec-book/presentation.css": "411da77f222f0b947d82a02f32d8932258dd3da49928b749a86401073a03626b",
     "spec-book/review.qmd": "3cbd5f786ed1b77fce8cfd3eb84ffc264f85a2db2f5c3164b540e0f3b1a7ee4e",
-    "spec-book/source-links.lua": "a2f385a8e0fb29f713f5b51b1b6b4669cd59c570ed1b0c3525ca973170ec4d09",
-    "DESCRIPTION": "036145f63a58c4dd6daf82965b6ef2c97d8decc7e8a72722a90bf05e71e0086b",
+    "spec-book/source-links.lua": "fd29d564128b8bd6eea082e96f9e0682e451f444bc90f44c1fb22af87606c514",
+    "docs/index.html": "b3e2ecdbb4f8c2dcf0da9d12b6adda86d13b5c756bd9547079af6d9d482dd0d4",
+    "DESCRIPTION": "30c2ccb4316916c4166373c1c2b082c57a6a0a395993c2ab1829f0b847ddda1b",
     "R/agentic-context.R": "2800a93c60d6728576f2d49e05ed81833cf2b243bbf6b6f4348b38e24e904552",
     "tests/testthat/test-agentic-context.R": "475e82335615138a3842a0862bbe3449a149e14fe153f1063248374a297b24e1",
     "R/context-evidence.R": "2c7f218d699e78a53a410f167b14586b5a1095f1520930158d5ee115c4ecefb3",
@@ -288,9 +458,12 @@
     "tests/testthat/test-agentic-update.R": "e43a83d7fd2a49e0a00ba5c7a631568755dc6ea44c9b0c89c09309ec25288e1b",
     "vignettes/scaffold-updates.Rmd": "52d1be7d8aa3371f1d7c482246d01e169b5f2f4bc0828222ead81b4ebb4adac2",
     "vignettes/rep-research-ai.Rmd": "75b008f227f238fc5840d94250a989de0a420376d3cc7cbeff64e3ea4d407903",
-    "R/spec-book.R": "cec9a9fc6f1d7e6cb60dd945ee69844cab41c98f791582d00706d44808f102f5",
-    "R/spec-book-render.R": "762a295c21bca531c7491add970da92094d592754eeb621d70d9abbcb718dc41",
-    "tests/testthat/test-spec-book.R": "8d405636ef7e0252965f58004587aa3fba0165af18fb7ce9099c14d311ac2970"
+    "R/spec-book.R": "acfed2eca3b665234fad5e360e6796a3b384f3832e1f1f1753de798c43b0f57d",
+    "R/spec-book-render.R": "106ef19b9bb3b955188a405096c5c0cad28e70b9dcec1dc395ca9ab92605aabe",
+    "tests/testthat/test-spec-book.R": "c793d6140e33602bfa7b46377b90e328a1004eb262ed4614bbfc0ad98d9e2533",
+    "R/spec-book-presentation.R": "0b91e82f57b08e2c5d8f9241896b40db76f9514424d5503e4e1b4cfa7f030a1d",
+    "R/spec-book-navigation.R": "e4ce63e87699679ea745cc1e25b00a1efbbed510fb88d3cab44ab62cdf119a8f",
+    "tests/testthat/test-spec-book-navigation.R": "bbb2ea39b0c8c4bb1cff330c953c154580835a422e27f3032a51f7b8ee5b393b"
   },
   "coverage": [
     {
@@ -301,6 +474,7 @@
       "rendered": true,
       "page": "artifact-agents-md-a54ff182c7e8.html",
       "sha256": "1bbcec6a49a7484155bdd0fc5f79738e459bb991619012c5a2c4e52b457e1b8e",
+      "reading_group": "mixed",
       "_row": "AGENTS.md"
     },
     {
@@ -311,6 +485,7 @@
       "rendered": true,
       "page": "artifact-dev-readme-md-e14025c0fa40.html",
       "sha256": "04bc6ab07dff59818106f8fbc62ba9815bf5dc7b9d44fc02ba31a3ebc44667c5",
+      "reading_group": "framework",
       "_row": "dev/README.md"
     },
     {
@@ -321,6 +496,7 @@
       "rendered": true,
       "page": "artifact-dev-agentic-context-yml-d4d514f37240.html",
       "sha256": "f4b5f37a5b0dde7a62d48acf71b2ad6cabba8387d485b76622106712f39a8d0e",
+      "reading_group": "framework",
       "_row": "dev/agentic-context.yml"
     },
     {
@@ -331,6 +507,7 @@
       "rendered": true,
       "page": "artifact-dev-architecture-readme-md-231d927c71d3.html",
       "sha256": "130ed7644ac545961c077844d6e8a2d6c570015ad66b093fd22bee7436eddc77",
+      "reading_group": "framework",
       "_row": "dev/architecture/README.md"
     },
     {
@@ -341,6 +518,7 @@
       "rendered": true,
       "page": "artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.html",
       "sha256": "ce410bd106cec6348a0e8f0d565d2f766a364b1cdf895ea68fedeba28c40287a",
+      "reading_group": "project",
       "_row": "dev/architecture/ai-workstation-spec.md"
     },
     {
@@ -351,6 +529,7 @@
       "rendered": true,
       "page": "artifact-dev-architecture-design-md-fb707c67aa50.html",
       "sha256": "94c1c307952c8d4afb6494beef99092696d6422038d1747a306f452a4bef551f",
+      "reading_group": "project",
       "_row": "dev/architecture/design.md"
     },
     {
@@ -361,6 +540,7 @@
       "rendered": true,
       "page": "artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.html",
       "sha256": "29e2795d10d79171c2ee36471f09567312bdaa1711b1473403da66a54d046252",
+      "reading_group": "project",
       "_row": "dev/architecture/local-ai-architecture.md"
     },
     {
@@ -371,6 +551,7 @@
       "rendered": true,
       "page": "artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.html",
       "sha256": "dc36da5c655e435d318c50919c79f1535865b6ed65a0b7837d2e14012419f746",
+      "reading_group": "project",
       "_row": "dev/architecture/local-first-experiment.md"
     },
     {
@@ -381,6 +562,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-readme-md-15edbe0b5757.html",
       "sha256": "211e6c32ff55612a7a2293cf1b4a415ba5bb32060d43fe0ab527490839aaab76",
+      "reading_group": "framework",
       "_row": "dev/checkpoints/README.md"
     },
     {
@@ -391,6 +573,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html",
       "sha256": "fc7cb5ed918101673dc2a83beb46880dc6cecbf899f6e0faa9aa39a8e864e565",
+      "reading_group": "framework",
       "_row": "dev/checkpoints/archive/README.md"
     },
     {
@@ -401,6 +584,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html",
       "sha256": "603d58fd7587e4e44e37f392086782fc923c114c43bdbbb6d0d6d1c763073e06",
+      "reading_group": "framework",
       "_row": "dev/checkpoints/current/README.md"
     },
     {
@@ -411,6 +595,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html",
       "sha256": "e765f7a413c3ea2cbcf3aa7168ba9587603cfec75ced4548c4ec5097dd1cf7c0",
+      "reading_group": "project",
       "_row": "dev/checkpoints/current/agentic-routing-evaluation-paused.md"
     },
     {
@@ -421,6 +606,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.html",
       "sha256": "385559f6902c25a48e4f21d56f52807deb1cb55d1873d8dcdf4181551ff4f3ff",
+      "reading_group": "project",
       "_row": "dev/checkpoints/current/brainstorming-handoff.md"
     },
     {
@@ -431,6 +617,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html",
       "sha256": "35f65e032be937738534a81eb43288f8dfdfc142ad485150023fc28a2e122c6e",
+      "reading_group": "project",
       "_row": "dev/checkpoints/current/context-evidence-paused.md"
     },
     {
@@ -441,7 +628,19 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html",
       "sha256": "d30802971989482e6096cad9dd9960d7a9f9e3e56c51f8155befd1a9c24dcec1",
+      "reading_group": "project",
       "_row": "dev/checkpoints/current/onboarding-pilot-recovery.md"
+    },
+    {
+      "path": "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md",
+      "title": "Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions",
+      "part": "continuity",
+      "role": "Resumable/historical context; follow current owners",
+      "rendered": true,
+      "page": "artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html",
+      "sha256": "dda4795740d27f1a6190cd0ddc0ae25c40c3da948145c7007ddb0251a7a76b59",
+      "reading_group": "project",
+      "_row": "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md"
     },
     {
       "path": "dev/checkpoints/current/telemetry_handoff.md",
@@ -451,6 +650,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html",
       "sha256": "46c082d88787c6328b1963f58cf2126ddd05df1b0193c651ff83a9f1eee26d4c",
+      "reading_group": "project",
       "_row": "dev/checkpoints/current/telemetry_handoff.md"
     },
     {
@@ -461,6 +661,7 @@
       "rendered": true,
       "page": "artifact-dev-checkpoints-template-md-ce7760ab80c5.html",
       "sha256": "2592e75635e3d9d79636965737dd26048e13cf6d2def42252642b884330a16b5",
+      "reading_group": "framework",
       "_row": "dev/checkpoints/template.md"
     },
     {
@@ -471,6 +672,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-readme-md-7b9b778edd39.html",
       "sha256": "5af5522f66e95a2e1b083626523ff1c576e54608e011cd08c78f99d84be0ebaa",
+      "reading_group": "framework",
       "_row": "dev/decisions/README.md"
     },
     {
@@ -481,6 +683,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.html",
       "sha256": "5c20bc7476b18ad26654d2777bbeb4e90716fa402c8a82836c055527a6e21771",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0001-development-governance.md"
     },
     {
@@ -491,6 +694,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.html",
       "sha256": "e076350139d03d1fe6f8a433691168538bdd35ef4a3371d43ef1b0b6c7b11b8a",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0002-parameterized-help.md"
     },
     {
@@ -501,6 +705,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.html",
       "sha256": "42295e964b74fb829a3d5a0af05719959d04532103c42dcbea264182091a959a",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0003-handler-based-instruction-installations.md"
     },
     {
@@ -511,6 +716,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.html",
       "sha256": "44fe9ec7d5aba16a820b8a7b1b326b307b8c429f5c85caaafcf74864816c88c8",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md"
     },
     {
@@ -521,6 +727,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.html",
       "sha256": "01c5197889b9a4abc32990bedf0b45b45074dd91814a35bcf5421cc3a5506734",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0005-local-agentic-dev.md"
     },
     {
@@ -531,6 +738,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.html",
       "sha256": "409d94a9c515208b7810a7217617a5595f172a022e957642f40f4bcf753d414c",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0006-agentic-context-standard.md"
     },
     {
@@ -541,6 +749,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.html",
       "sha256": "a8fed7425b31b50dc180594bcbd39cabfd6470b4be28154866885ec510c1170a",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0007-agentic-routing-evaluation.md"
     },
     {
@@ -551,6 +760,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.html",
       "sha256": "0825164586479e0f79a50f332828964735d3ef89ce26bef9a472fbdf46a4db1d",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0008-deterministic-competency-derivation.md"
     },
     {
@@ -561,6 +771,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.html",
       "sha256": "172f3601eacfd188fdf545f18d66cffdc828f253e77da76f58cf2e06948a1f42",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0009-human-agent-decision-governance.md"
     },
     {
@@ -571,6 +782,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.html",
       "sha256": "2f3a17d44e91ef6cc8afb5d08cc3ee8252b1d7ea2c3a7fcb51f8dba1554db273",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0010-lean-human-agent-collaboration.md"
     },
     {
@@ -581,6 +793,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html",
       "sha256": "4b88a8b8281dae7c079c16a9022e87821745fa71406e37c6d5f225a6adfece84",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md"
     },
     {
@@ -591,6 +804,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.html",
       "sha256": "33adfffd23f8bb03bdf44f0fc16bcdd9cc5d229c197502fba857f41f1967c829",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0012-offline-evidence-link-diagnostics.md"
     },
     {
@@ -601,6 +815,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.html",
       "sha256": "dac57200f3748ef4e3540c6f12d4cd486d75c413304a19ec4c788ab6be9124a6",
+      "reading_group": "project",
       "_row": "dev/decisions/adr-0013-conversational-onboarding.md"
     },
     {
@@ -611,6 +826,7 @@
       "rendered": true,
       "page": "artifact-dev-decisions-template-md-6fa85850446a.html",
       "sha256": "1b0b56a6ac7857483e51eb8042b8dd6561c18fb8d585cc7a27cb436f3599e721",
+      "reading_group": "framework",
       "_row": "dev/decisions/template.md"
     },
     {
@@ -620,7 +836,8 @@
       "role": "Artifact convention or directory index",
       "rendered": true,
       "page": "artifact-dev-features-readme-md-45d4670c379d.html",
-      "sha256": "7a954d77bf824ad080c5a631788d7d775ad2d651e081d61f262916d43726f694",
+      "sha256": "b5cf36ecdf4933f9cee9e7ceec04d733da7f9da5094c4af8d86618fe0efac1e0",
+      "reading_group": "framework",
       "_row": "dev/features/README.md"
     },
     {
@@ -631,6 +848,7 @@
       "rendered": true,
       "page": "artifact-dev-features-agentic-context-standard-md-45f5d3144523.html",
       "sha256": "9e451674cf1d185c6d0ea35d68c7065f1903bfabfd95350a31506b842d344ff3",
+      "reading_group": "project",
       "_row": "dev/features/agentic-context-standard.md"
     },
     {
@@ -641,6 +859,7 @@
       "rendered": true,
       "page": "artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html",
       "sha256": "dca7e6ca801dd60405d71b0f38d310eabc186776d6b0d15bf84549f27fc2c10a",
+      "reading_group": "project",
       "_row": "dev/features/agentic-routing-evaluation.md"
     },
     {
@@ -651,6 +870,7 @@
       "rendered": true,
       "page": "artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html",
       "sha256": "1aad395cb5bd9c485a70c27296a34b9cae0ba85dd81fce29343b3b65d08c9604",
+      "reading_group": "project",
       "_row": "dev/features/invisible-onboarding.md"
     },
     {
@@ -661,6 +881,7 @@
       "rendered": true,
       "page": "artifact-dev-features-markdown-regions-md-ee4eab80608c.html",
       "sha256": "46b64c80d7af965ce075f003c41d720882d7c4d5f666c1640919696281ab1ddc",
+      "reading_group": "project",
       "_row": "dev/features/markdown-regions.md"
     },
     {
@@ -671,6 +892,7 @@
       "rendered": true,
       "page": "artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.html",
       "sha256": "2f8eb1b820954dcfb5035fedeaafb65fdf65a4b1f5f15a78204b22d17eed83c6",
+      "reading_group": "project",
       "_row": "dev/features/regional-curve-source-traceability.md"
     },
     {
@@ -681,6 +903,7 @@
       "rendered": true,
       "page": "artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html",
       "sha256": "3630f08860aef477ea8159dd9004ec484676c00be14cc1cc3c7f26dbfb920292",
+      "reading_group": "project",
       "_row": "dev/features/requirements-and-domain-context.md"
     },
     {
@@ -690,17 +913,19 @@
       "role": "Implemented file-level updater with scoped real-project adoption evidence",
       "rendered": true,
       "page": "artifact-dev-features-scaffold-updater-md-6b6b761fd327.html",
-      "sha256": "76afc36fc12a75e1d0f7e5b03bb24bdd3324858083e7534b7c40987c56f7cace",
+      "sha256": "c965e5d42fa1145c2968964f11cd11a3f0f0d040cb5aceb14f24dfada81c76b0",
+      "reading_group": "project",
       "_row": "dev/features/scaffold-updater.md"
     },
     {
       "path": "dev/features/specification-book.md",
       "title": "Human-readable narrative specification book",
       "part": "intent",
-      "role": "Accepted design, clarified detailed audience; expanded presentation under review",
+      "role": "Accepted requirements/design and verified tooling; presentation 3 adopted locally",
       "rendered": true,
       "page": "artifact-dev-features-specification-book-md-5db231a6a120.html",
-      "sha256": "07a911e09241b4b144dbeba8b0faff9e63c43c1e0b0a49a32da93415065983c7",
+      "sha256": "fb315f9d08d88a2413ea31999960838717a257dde2433bc2ca2856134ead5f05",
+      "reading_group": "project",
       "_row": "dev/features/specification-book.md"
     },
     {
@@ -711,6 +936,7 @@
       "rendered": true,
       "page": "artifact-dev-goals-readme-md-5c92c8f0c939.html",
       "sha256": "64bc1a4201dc178a56acabe8d1b3308e66a249569aed307e4f08db9126bcc60a",
+      "reading_group": "framework",
       "_row": "dev/goals/README.md"
     },
     {
@@ -720,7 +946,8 @@
       "role": "Current plan and mixed implementation/readiness states",
       "rendered": true,
       "page": "artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html",
-      "sha256": "5eb0ae562502f21bfc3bebec71a34f2504fc98184fd2bde4b50bde45b3d6e9b3",
+      "sha256": "d492d255011ed15e1058713d6ad145f6abf30c6688b2c12404b8dbbaf423a528",
+      "reading_group": "project",
       "_row": "dev/goals/project-plan.md"
     },
     {
@@ -731,6 +958,7 @@
       "rendered": true,
       "page": "artifact-dev-goals-project-purpose-md-3bf502bb0895.html",
       "sha256": "7630e627294d01576cf0244b102ef57f2d2d8274fbd15a5a418b44226df0b095",
+      "reading_group": "project",
       "_row": "dev/goals/project-purpose.md"
     },
     {
@@ -741,6 +969,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-readme-md-9459f8a4e75b.html",
       "sha256": "296034ec4e5dcc07678c2bd96481cbd664f51908e5c553523d3e33ef451ffcc4",
+      "reading_group": "framework",
       "_row": "dev/governance/README.md"
     },
     {
@@ -751,6 +980,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.html",
       "sha256": "7559561e2581c0139aa98ca69e7d1bac079875ddbf3b39ab6124c9f1abb3f605",
+      "reading_group": "project",
       "_row": "dev/governance/agentic-routing-health.md"
     },
     {
@@ -761,6 +991,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html",
       "sha256": "67f449cdc70bdd6b43f3eee92307542f5136efadb4311ce96dc223a364274c4b",
+      "reading_group": "framework",
       "_row": "dev/governance/artifact-lifecycle.md"
     },
     {
@@ -771,6 +1002,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-context-evidence-csv-aa3562430629.html",
       "sha256": "315025a5fa481aa9bcf0a983e0590f4e75a306051db76f1ea636a5ffb4ad367f",
+      "reading_group": "project",
       "_row": "dev/governance/context-evidence.csv"
     },
     {
@@ -781,6 +1013,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-documentation-first-review-md-fc7638eaa108.html",
       "sha256": "b818137b3980b82c2853a87033a46a598344f8baafd72b16768405f7facf0e55",
+      "reading_group": "project",
       "_row": "dev/governance/documentation-first-review.md"
     },
     {
@@ -791,6 +1024,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.html",
       "sha256": "17f8d10ad72e5cda8231508f547d901a067cfa431d9dfc4727a1f5120ea48b75",
+      "reading_group": "project",
       "_row": "dev/governance/human-agent-decision-governance.md"
     },
     {
@@ -801,6 +1035,7 @@
       "rendered": true,
       "page": "artifact-dev-governance-migration-0-1-md-01f77dee4b0d.html",
       "sha256": "dab4ca907f3b49967b6d1b5708df8a3e31b035d2c0e1f8d21637e1a1f8ea5e50",
+      "reading_group": "project",
       "_row": "dev/governance/migration-0.1.md"
     },
     {
@@ -811,6 +1046,7 @@
       "rendered": true,
       "page": "artifact-dev-schemas-readme-md-443593e1f6cc.html",
       "sha256": "33326fd7019c645dd55c1ae57a1925b5463a8350267f3e1c1f8ddb4e56657962",
+      "reading_group": "framework",
       "_row": "dev/schemas/README.md"
     },
     {
@@ -821,6 +1057,7 @@
       "rendered": true,
       "page": "artifact-dev-schemas-checkpoint-md-121f6ecbca53.html",
       "sha256": "bdeb2801ca62adbf05c52fcd146145186438dbe36ad3274a6dec72f46b389211",
+      "reading_group": "framework",
       "_row": "dev/schemas/checkpoint.md"
     },
     {
@@ -831,6 +1068,7 @@
       "rendered": true,
       "page": "artifact-dev-schemas-context-evidence-md-a619631ea588.html",
       "sha256": "fdfb4b0943af5f1fe8c5f928e43c86ec24eacee63ffeeb0f2956b912716fc1c2",
+      "reading_group": "project",
       "_row": "dev/schemas/context-evidence.md"
     },
     {
@@ -840,7 +1078,8 @@
       "role": "Consult the source's explicit status; inclusion implies no acceptance or conformance",
       "rendered": true,
       "page": "artifact-dev-schemas-project-schemas-md-5051450040e8.html",
-      "sha256": "a0cabf2353579284f1a322f6024088c2369ae8e95f00a3dbd4a09e355a272ef0",
+      "sha256": "73e71f888c50c32761fbd3ab7983a05fb56b72900256a1c864e73d909ccb6f70",
+      "reading_group": "project",
       "_row": "dev/schemas/project-schemas.md"
     },
     {
@@ -851,6 +1090,7 @@
       "rendered": true,
       "page": "artifact-dev-scripts-readme-md-8a962f64929a.html",
       "sha256": "298d509b241efee9abc5f279da56d9f4f8ed2921b223ebc92fc915651198f92b",
+      "reading_group": "framework",
       "_row": "dev/scripts/README.md"
     },
     {
@@ -861,6 +1101,7 @@
       "rendered": true,
       "page": "artifact-dev-scripts-development-r-951c6ed979fd.html",
       "sha256": "24db0075e372c7f077dfa8e912047a192a204d0203bc290c7d77f4502de70d80",
+      "reading_group": "project",
       "_row": "dev/scripts/development.R"
     },
     {
@@ -871,6 +1112,7 @@
       "rendered": true,
       "page": "artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.html",
       "sha256": "7cc75bb958d6b5791cc7c6500acea33938f038dcdcb1eb4ccbe2373c2e2241a7",
+      "reading_group": "project",
       "_row": "dev/scripts/package-bootstrap.R"
     },
     {
@@ -881,6 +1123,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-readme-md-2d675b8734f3.html",
       "sha256": "0647e78c16cb74c6ccdf33b9109b04e93daf26fa337bf33d316a726f98b5b259",
+      "reading_group": "framework",
       "_row": "dev/workflows/README.md"
     },
     {
@@ -891,6 +1134,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.html",
       "sha256": "3e5bdfe90c20bb0963f8d292055148244a925ee1b19e262a38234e0a560fd438",
+      "reading_group": "project",
       "_row": "dev/workflows/agentic-routing-evaluation.md"
     },
     {
@@ -900,7 +1144,8 @@
       "role": "Consult the source's explicit status; inclusion implies no acceptance or conformance",
       "rendered": true,
       "page": "artifact-dev-workflows-build-specification-book-md-53820801e778.html",
-      "sha256": "3851f8036c116b13d622798970e71ab5fbc0e4aba8b55a7c55a807b033bc1034",
+      "sha256": "5aa5f9d0d443a6783bbf01bff1a16346a5eb1b3a44701a704a6f5761ce8c9987",
+      "reading_group": "project",
       "_row": "dev/workflows/build-specification-book.md"
     },
     {
@@ -911,6 +1156,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.html",
       "sha256": "a86372ec0dc5b8b7d0071d83f18399a3d869a5254db6d399bfe4065038c2609c",
+      "reading_group": "project",
       "_row": "dev/workflows/check-context-evidence.md"
     },
     {
@@ -921,6 +1167,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html",
       "sha256": "64435ba5a55f1aefed9c3ff6dac668fd4071d3f6c45452fcad4801315f2a94c8",
+      "reading_group": "framework",
       "_row": "dev/workflows/complete-development-task.md"
     },
     {
@@ -931,6 +1178,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html",
       "sha256": "e3ae84deaecc6b8efafe37ed6d5485620cfc61d54accc9e389b163d3c1e93d3a",
+      "reading_group": "framework",
       "_row": "dev/workflows/conversational-onboarding.md"
     },
     {
@@ -941,6 +1189,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.html",
       "sha256": "6449cab700f5e8ba1945e03cd07ee7a19afa70be8945e31038545978f47e6e29",
+      "reading_group": "project",
       "_row": "dev/workflows/investigate-decide-implement.md"
     },
     {
@@ -951,6 +1200,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html",
       "sha256": "13f0b8fe4e4306adc29f2fea9cfb87b4822275589c1c40e4387862ce8efda3db",
+      "reading_group": "framework",
       "_row": "dev/workflows/maintain-specification-consistency.md"
     },
     {
@@ -961,6 +1211,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html",
       "sha256": "3c1cdabcd188d650ee1b8ccc2dca23236ad9f01406789b0db520a16bd103efd5",
+      "reading_group": "framework",
       "_row": "dev/workflows/r-package-development.md"
     },
     {
@@ -971,6 +1222,7 @@
       "rendered": true,
       "page": "artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html",
       "sha256": "4b3b11f2a75eaef8f4cae0cf93d950bd76829af00d7a3a54db045e696d3145a5",
+      "reading_group": "framework",
       "_row": "dev/workflows/update-agentic-context.md"
     },
     {
@@ -981,10 +1233,1415 @@
       "rendered": true,
       "page": "artifact-dev-working-readme-md-193da91d0db3.html",
       "sha256": "a5ae87057c38090d1ec6fd6f62d1e7e27bffdaf6a7018a5d89a658df118ece1a",
+      "reading_group": "framework",
       "_row": "dev/working/README.md"
     }
   ],
   "external_links": "Not fetched or validated; local references bundled as exact snapshots",
+  "presentation_schema": 3,
+  "source_provenance": {
+    "AGENTS.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "none",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": {
+        "base.agent.rules": {
+          "id": "base.agent.rules",
+          "kind": "framework",
+          "comparison": "differs",
+          "recorded_disposition": "local_variation",
+          "current_body_sha256": "00745caa71bc88232860dba03dc06aee5529ef297ce12c327b7ace9b115561cb",
+          "label": "Declared framework-derived source; text differs from baseline"
+        },
+        "base.agent.routes": {
+          "id": "base.agent.routes",
+          "kind": "framework",
+          "comparison": "differs",
+          "recorded_disposition": "local_variation",
+          "current_body_sha256": "d1cce99f2928def289fb8bf7b952393e730411ebd8d6dca56b09df64da65bdc2",
+          "label": "Declared framework-derived source; text differs from baseline"
+        },
+        "base.agent.completion": {
+          "id": "base.agent.completion",
+          "kind": "framework",
+          "comparison": "matches",
+          "recorded_disposition": "adopted",
+          "current_body_sha256": "842c8d62b8cf7bab51a741ab28d5f4856895e204db19d22f167829bee583aa1e",
+          "label": "Declared framework-derived source; text matches baseline"
+        },
+        "base.agent.verification": {
+          "id": "base.agent.verification",
+          "kind": "framework",
+          "comparison": "matches",
+          "recorded_disposition": "adopted",
+          "current_body_sha256": "0077f611d6911d34271b833bf9da52dc6d1ded598bcd4e03e1c686cfcd46d884",
+          "label": "Declared framework-derived source; text matches baseline"
+        }
+      },
+      "markers": [
+        {
+          "id": "base.agent.rules",
+          "event": "start"
+        },
+        {
+          "id": "base.agent.rules",
+          "event": "end"
+        },
+        {
+          "id": "base.agent.routes",
+          "event": "start"
+        },
+        {
+          "id": "base.agent.routes",
+          "event": "end"
+        },
+        {
+          "id": "base.agent.completion",
+          "event": "start"
+        },
+        {
+          "id": "base.agent.completion",
+          "event": "end"
+        },
+        {
+          "id": "base.agent.verification",
+          "event": "start"
+        },
+        {
+          "id": "base.agent.verification",
+          "event": "end"
+        }
+      ],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/agentic-context.yml": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/architecture/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/architecture/ai-workstation-spec.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/architecture/design.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/architecture/local-ai-architecture.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/architecture/local-first-experiment.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/checkpoints/archive/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/checkpoints/current/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/checkpoints/current/agentic-routing-evaluation-paused.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/current/brainstorming-handoff.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/current/context-evidence-paused.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/current/onboarding-pilot-recovery.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/current/telemetry_handoff.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/checkpoints/template.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/decisions/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/decisions/adr-0001-development-governance.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0002-parameterized-help.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0003-handler-based-instruction-installations.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0005-local-agentic-dev.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0006-agentic-context-standard.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0007-agentic-routing-evaluation.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0008-deterministic-competency-derivation.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0009-human-agent-decision-governance.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0010-lean-human-agent-collaboration.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0012-offline-evidence-link-diagnostics.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/adr-0013-conversational-onboarding.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/decisions/template.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/features/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/features/agentic-context-standard.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/agentic-routing-evaluation.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/invisible-onboarding.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/markdown-regions.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/regional-curve-source-traceability.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/requirements-and-domain-context.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/scaffold-updater.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/features/specification-book.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/goals/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/goals/project-plan.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/goals/project-purpose.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/governance/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/governance/agentic-routing-health.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/governance/artifact-lifecycle.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/governance/context-evidence.csv": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/governance/documentation-first-review.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/governance/human-agent-decision-governance.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/governance/migration-0.1.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/schemas/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/schemas/checkpoint.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/schemas/context-evidence.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/schemas/project-schemas.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/scripts/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/scripts/development.R": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/scripts/package-bootstrap.R": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/workflows/README.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/workflows/agentic-routing-evaluation.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/workflows/build-specification-book.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/workflows/check-context-evidence.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/workflows/complete-development-task.md": {
+      "assessment": "recorded",
+      "summary": "Framework-linked source; text differs from baseline.",
+      "comparison": "differs",
+      "origin": "framework_seed",
+      "whole_frame": "local_changes",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "framework_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/workflows/conversational-onboarding.md": {
+      "assessment": "recorded",
+      "summary": "Source compared with a framework baseline; origin unclassified.",
+      "comparison": "matches",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "local_with_framework_baseline",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/workflows/investigate-decide-implement.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    },
+    "dev/workflows/maintain-specification-consistency.md": {
+      "assessment": "recorded",
+      "summary": "Source compared with a framework baseline; origin unclassified.",
+      "comparison": "matches",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "local_with_framework_baseline",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/workflows/r-package-development.md": {
+      "assessment": "recorded",
+      "summary": "Framework seed record; text matches baseline.",
+      "comparison": "matches",
+      "origin": "framework_seed",
+      "whole_frame": "matches",
+      "recorded_disposition": "adopted",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "recorded_seed",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/workflows/update-agentic-context.md": {
+      "assessment": "recorded",
+      "summary": "Source compared with a framework baseline; origin unclassified.",
+      "comparison": "differs",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": "local_variation",
+      "reason": "Current text compared with the recorded upstream hash; this is not acceptance evidence.",
+      "regions": [],
+      "markers": [],
+      "recorded_origin": "local_with_framework_baseline",
+      "baseline_generation": "sha256-201a564b061a9ec82d7c1610a6d33f45b54770a6c5c26227b07335f0bf4a6195"
+    },
+    "dev/working/README.md": {
+      "assessment": "unclassified",
+      "summary": "Source provenance unclassified; not recorded as seeded.",
+      "comparison": "unassessed",
+      "origin": "unclassified",
+      "whole_frame": "none",
+      "recorded_disposition": {},
+      "reason": "No seed record.",
+      "regions": [],
+      "markers": []
+    }
+  },
+  "navigation": {
+    "groups": [
+      "mixed",
+      "framework",
+      "framework",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "framework",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "project",
+      "project",
+      "framework",
+      "project",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "framework",
+      "project",
+      "project",
+      "framework",
+      "project",
+      "project",
+      "framework",
+      "project",
+      "project",
+      "project",
+      "framework",
+      "framework",
+      "project",
+      "framework",
+      "framework",
+      "framework",
+      "framework"
+    ],
+    "ordered": {
+      "intent": [
+        45,
+        44,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        34
+      ],
+      "architecture": [
+        6,
+        55,
+        56,
+        4,
+        3,
+        53,
+        54
+      ],
+      "decisions": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        19
+      ],
+      "governance": [
+        51,
+        61,
+        62,
+        63,
+        66,
+        1,
+        46,
+        48,
+        60,
+        64,
+        65,
+        67,
+        68,
+        69
+      ],
+      "verification": [
+        39,
+        47,
+        49,
+        50,
+        52
+      ],
+      "experiments": [
+        5,
+        7,
+        8
+      ],
+      "continuity": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        9,
+        10,
+        11
+      ],
+      "reference": [
+        58,
+        59,
+        18,
+        33,
+        57,
+        70
+      ]
+    },
+    "chapters": [
+      "index.qmd",
+      "review.qmd",
+      "artifact-dev-readme-md-e14025c0fa40.qmd",
+      {
+        "part": "part-intent.qmd",
+        "chapters": [
+          "artifact-dev-goals-project-purpose-md-3bf502bb0895.qmd",
+          "artifact-dev-goals-project-plan-md-56f9d4e9d7c1.qmd",
+          "artifact-dev-features-agentic-context-standard-md-45f5d3144523.qmd",
+          "artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.qmd",
+          "artifact-dev-features-invisible-onboarding-md-8083dd20aa05.qmd",
+          "artifact-dev-features-markdown-regions-md-ee4eab80608c.qmd",
+          "artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.qmd",
+          "artifact-dev-features-scaffold-updater-md-6b6b761fd327.qmd",
+          "artifact-dev-features-specification-book-md-5db231a6a120.qmd",
+          "artifact-dev-goals-readme-md-5c92c8f0c939.qmd",
+          "artifact-dev-features-readme-md-45d4670c379d.qmd"
+        ]
+      },
+      {
+        "part": "part-architecture.qmd",
+        "chapters": [
+          "artifact-dev-architecture-design-md-fb707c67aa50.qmd",
+          "artifact-dev-schemas-context-evidence-md-a619631ea588.qmd",
+          "artifact-dev-schemas-project-schemas-md-5051450040e8.qmd",
+          "artifact-dev-architecture-readme-md-231d927c71d3.qmd",
+          "artifact-dev-agentic-context-yml-d4d514f37240.qmd",
+          "artifact-dev-schemas-readme-md-443593e1f6cc.qmd",
+          "artifact-dev-schemas-checkpoint-md-121f6ecbca53.qmd"
+        ]
+      },
+      {
+        "part": "part-decisions.qmd",
+        "chapters": [
+          "artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.qmd",
+          "artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.qmd",
+          "artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.qmd",
+          "artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.qmd",
+          "artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.qmd",
+          "artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.qmd",
+          "artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.qmd",
+          "artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.qmd",
+          "artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.qmd",
+          "artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.qmd",
+          "artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.qmd",
+          "artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.qmd",
+          "artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.qmd",
+          "artifact-dev-decisions-readme-md-7b9b778edd39.qmd"
+        ]
+      },
+      {
+        "part": "part-governance.qmd",
+        "chapters": [
+          "artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.qmd",
+          "artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.qmd",
+          "artifact-dev-workflows-build-specification-book-md-53820801e778.qmd",
+          "artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.qmd",
+          "artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.qmd",
+          "artifact-agents-md-a54ff182c7e8.qmd",
+          "artifact-dev-governance-readme-md-9459f8a4e75b.qmd",
+          "artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.qmd",
+          "artifact-dev-workflows-readme-md-2d675b8734f3.qmd",
+          "artifact-dev-workflows-complete-development-task-md-7ca505f3f194.qmd",
+          "artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.qmd",
+          "artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.qmd",
+          "artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.qmd",
+          "artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.qmd"
+        ]
+      },
+      {
+        "part": "part-verification.qmd",
+        "chapters": [
+          "artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.qmd",
+          "artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.qmd",
+          "artifact-dev-governance-context-evidence-csv-aa3562430629.qmd",
+          "artifact-dev-governance-documentation-first-review-md-fc7638eaa108.qmd",
+          "artifact-dev-governance-migration-0-1-md-01f77dee4b0d.qmd"
+        ]
+      },
+      {
+        "part": "part-experiments.qmd",
+        "chapters": [
+          "artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.qmd",
+          "artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.qmd",
+          "artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.qmd"
+        ]
+      },
+      {
+        "part": "part-continuity.qmd",
+        "chapters": [
+          "artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.qmd",
+          "artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.qmd",
+          "artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.qmd",
+          "artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.qmd",
+          "artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.qmd",
+          "artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.qmd",
+          "artifact-dev-checkpoints-readme-md-15edbe0b5757.qmd",
+          "artifact-dev-checkpoints-archive-readme-md-e71897fa1783.qmd",
+          "artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.qmd"
+        ]
+      },
+      {
+        "part": "part-reference.qmd",
+        "chapters": [
+          "artifact-dev-scripts-development-r-951c6ed979fd.qmd",
+          "artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.qmd",
+          "artifact-dev-checkpoints-template-md-ce7760ab80c5.qmd",
+          "artifact-dev-decisions-template-md-6fa85850446a.qmd",
+          "artifact-dev-scripts-readme-md-8a962f64929a.qmd",
+          "artifact-dev-working-readme-md-193da91d0db3.qmd"
+        ]
+      },
+      "catalogue.qmd"
+    ],
+    "contents": [
+      {
+        "section": "Start here",
+        "contents": [
+          "index.qmd",
+          "review.qmd",
+          "artifact-dev-readme-md-e14025c0fa40.qmd"
+        ]
+      },
+      {
+        "section": "Specification",
+        "contents": [
+          {
+            "section": "Purpose & requirements",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-intent.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-goals-project-purpose-md-3bf502bb0895.qmd",
+                  "artifact-dev-goals-project-plan-md-56f9d4e9d7c1.qmd",
+                  "artifact-dev-features-agentic-context-standard-md-45f5d3144523.qmd",
+                  "artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.qmd",
+                  "artifact-dev-features-invisible-onboarding-md-8083dd20aa05.qmd",
+                  "artifact-dev-features-markdown-regions-md-ee4eab80608c.qmd",
+                  "artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.qmd",
+                  "artifact-dev-features-scaffold-updater-md-6b6b761fd327.qmd",
+                  "artifact-dev-features-specification-book-md-5db231a6a120.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-goals-readme-md-5c92c8f0c939.qmd",
+                  "artifact-dev-features-readme-md-45d4670c379d.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Architecture & contracts",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-architecture.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-architecture-design-md-fb707c67aa50.qmd",
+                  "artifact-dev-schemas-context-evidence-md-a619631ea588.qmd",
+                  "artifact-dev-schemas-project-schemas-md-5051450040e8.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-architecture-readme-md-231d927c71d3.qmd",
+                  "artifact-dev-agentic-context-yml-d4d514f37240.qmd",
+                  "artifact-dev-schemas-readme-md-443593e1f6cc.qmd",
+                  "artifact-dev-schemas-checkpoint-md-121f6ecbca53.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Decisions & rationale",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-decisions.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-decisions-adr-0001-development-governance-md-ec69748e141f.qmd",
+                  "artifact-dev-decisions-adr-0002-parameterized-help-md-7cec6229461b.qmd",
+                  "artifact-dev-decisions-adr-0003-handler-based-instruction-installations-md-b2ed362dce59.qmd",
+                  "artifact-dev-decisions-adr-0004-hybrid-ai-methodology-and-mcp-aware-integration-md-07231e86abcd.qmd",
+                  "artifact-dev-decisions-adr-0005-local-agentic-dev-md-c498b22f606a.qmd",
+                  "artifact-dev-decisions-adr-0006-agentic-context-standard-md-f7f266267fe2.qmd",
+                  "artifact-dev-decisions-adr-0007-agentic-routing-evaluation-md-15db748222fe.qmd",
+                  "artifact-dev-decisions-adr-0008-deterministic-competency-derivation-md-88cc87fcd42d.qmd",
+                  "artifact-dev-decisions-adr-0009-human-agent-decision-governance-md-47df680d41b0.qmd",
+                  "artifact-dev-decisions-adr-0010-lean-human-agent-collaboration-md-1b0f76286ac5.qmd",
+                  "artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.qmd",
+                  "artifact-dev-decisions-adr-0012-offline-evidence-link-diagnostics-md-977285d9935c.qmd",
+                  "artifact-dev-decisions-adr-0013-conversational-onboarding-md-3243947f5ec2.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-decisions-readme-md-7b9b778edd39.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Governance & workflows",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-governance.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-governance-human-agent-decision-governance-md-fa5cccb8278a.qmd",
+                  "artifact-dev-workflows-agentic-routing-evaluation-md-f06ef930220b.qmd",
+                  "artifact-dev-workflows-build-specification-book-md-53820801e778.qmd",
+                  "artifact-dev-workflows-check-context-evidence-md-b75cdeeda75c.qmd",
+                  "artifact-dev-workflows-investigate-decide-implement-md-cfb3fd28a9f0.qmd"
+                ]
+              },
+              {
+                "section": "Mixed documents",
+                "contents": [
+                  "artifact-agents-md-a54ff182c7e8.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-governance-readme-md-9459f8a4e75b.qmd",
+                  "artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.qmd",
+                  "artifact-dev-workflows-readme-md-2d675b8734f3.qmd",
+                  "artifact-dev-workflows-complete-development-task-md-7ca505f3f194.qmd",
+                  "artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.qmd",
+                  "artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.qmd",
+                  "artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.qmd",
+                  "artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Verification & evidence",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-verification.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-features-regional-curve-source-traceability-md-5f8fb691b0da.qmd",
+                  "artifact-dev-governance-agentic-routing-health-md-0e0e1833a45e.qmd",
+                  "artifact-dev-governance-context-evidence-csv-aa3562430629.qmd",
+                  "artifact-dev-governance-documentation-first-review-md-fc7638eaa108.qmd",
+                  "artifact-dev-governance-migration-0-1-md-01f77dee4b0d.qmd"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "section": "Reference",
+        "contents": [
+          {
+            "section": "Historical designs",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-experiments.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-architecture-ai-workstation-spec-md-387e5db05c82.qmd",
+                  "artifact-dev-architecture-local-ai-architecture-md-b113428b9ab1.qmd",
+                  "artifact-dev-architecture-local-first-experiment-md-7d1023701c0c.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Work in progress",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-continuity.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.qmd",
+                  "artifact-dev-checkpoints-current-brainstorming-handoff-md-edb2d425bb2d.qmd",
+                  "artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.qmd",
+                  "artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.qmd",
+                  "artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.qmd",
+                  "artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-checkpoints-readme-md-15edbe0b5757.qmd",
+                  "artifact-dev-checkpoints-archive-readme-md-e71897fa1783.qmd",
+                  "artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.qmd"
+                ]
+              }
+            ]
+          },
+          {
+            "section": "Templates & tools",
+            "contents": [
+              {
+                "text": "Overview",
+                "href": "part-reference.qmd"
+              },
+              {
+                "section": "Project documents",
+                "contents": [
+                  "artifact-dev-scripts-development-r-951c6ed979fd.qmd",
+                  "artifact-dev-scripts-package-bootstrap-r-8c2e64f626f1.qmd"
+                ]
+              },
+              {
+                "section": "Framework",
+                "contents": [
+                  "artifact-dev-checkpoints-template-md-ce7760ab80c5.qmd",
+                  "artifact-dev-decisions-template-md-6fa85850446a.qmd",
+                  "artifact-dev-scripts-readme-md-8a962f64929a.qmd",
+                  "artifact-dev-working-readme-md-193da91d0db3.qmd"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "Find",
+        "href": "catalogue.qmd"
+      }
+    ]
+  },
+  "package_site": {
+    "path": "docs/index.html",
+    "label": "Package site",
+    "href": "../index.html"
+  },
   "references": [
     {
       "path": "R/agentic-context.R",
@@ -1129,7 +2786,384 @@
     {
       "kind": "source",
       "locator": "",
+      "path": "R/spec-book-render.R"
+    },
+    {
+      "kind": "source",
+      "locator": "",
+      "path": "R/spec-book-presentation.R"
+    },
+    {
+      "kind": "source",
+      "locator": "",
+      "path": "R/spec-book-navigation.R"
+    },
+    {
+      "kind": "source",
+      "locator": "",
+      "path": "R/spec-book-presentation.R"
+    },
+    {
+      "kind": "source",
+      "locator": "",
+      "path": "tests/testthat/test-spec-book-navigation.R"
+    },
+    {
+      "kind": "source",
+      "locator": "",
       "path": "R/agentic-context.R"
+    }
+  ],
+  "presentation_assessments": [
+    {
+      "path": "AGENTS.md",
+      "region_framing": "framed",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/agentic-context.yml",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/architecture/ai-workstation-spec.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/architecture/design.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/architecture/local-ai-architecture.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/architecture/local-first-experiment.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/architecture/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/checkpoints/archive/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/checkpoints/current/agentic-routing-evaluation-paused.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/current/brainstorming-handoff.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/current/context-evidence-paused.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/current/onboarding-pilot-recovery.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/current/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/checkpoints/current/spec-driven-dev-sdd-handoff.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/current/telemetry_handoff.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/checkpoints/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/checkpoints/template.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/decisions/adr-0001-development-governance.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0002-parameterized-help.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0003-handler-based-instruction-installations.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0004-hybrid-ai-methodology-and-mcp-aware-integration.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0005-local-agentic-dev.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0006-agentic-context-standard.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0007-agentic-routing-evaluation.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0008-deterministic-competency-derivation.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0009-human-agent-decision-governance.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0010-lean-human-agent-collaboration.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0012-offline-evidence-link-diagnostics.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/adr-0013-conversational-onboarding.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/decisions/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/decisions/template.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/features/agentic-context-standard.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/agentic-routing-evaluation.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/invisible-onboarding.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/markdown-regions.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/features/regional-curve-source-traceability.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/requirements-and-domain-context.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/scaffold-updater.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/features/specification-book.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/goals/project-plan.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/goals/project-purpose.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/goals/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/governance/agentic-routing-health.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/governance/artifact-lifecycle.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/governance/context-evidence.csv",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/governance/documentation-first-review.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/governance/human-agent-decision-governance.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/governance/migration-0.1.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/governance/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/schemas/checkpoint.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/schemas/context-evidence.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/schemas/project-schemas.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/schemas/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/scripts/development.R",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/scripts/package-bootstrap.R",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/scripts/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/workflows/agentic-routing-evaluation.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/build-specification-book.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/check-context-evidence.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/complete-development-task.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/workflows/conversational-onboarding.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/investigate-decide-implement.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/maintain-specification-consistency.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/workflows/r-package-development.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "matches"
+    },
+    {
+      "path": "dev/workflows/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "local_changes"
+    },
+    {
+      "path": "dev/workflows/update-agentic-context.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
+    },
+    {
+      "path": "dev/working/README.md",
+      "region_framing": "unsegmented",
+      "whole_framing": "none"
     }
   ]
 }

@@ -5,9 +5,12 @@
 #' are accepted and no document content is rewritten by setup.
 #' @param path Repository root.
 #' @param quiet Suppress progress messages.
+#' @param presentation Presentation version (1, 2 or 3) for new setup. When omitted,
+#'   preserve an existing configured version; new books default to version 1.
+#'   An explicit different version requires reviewed adoption, never overwrite.
 #' @return A list of created and preserved paths and a pkgdown navigation hint.
 #' @export
-use_spec_book <- function(path = ".", quiet = FALSE) {
+use_spec_book <- function(path = ".", quiet = FALSE, presentation = 1L) {
   root <- agentic_context_root(path)
   quiet <- validate_flag(quiet, "quiet")
   if (!validate_agentic_context(root)$valid) stop("A valid agentic-context scaffold is required.", call. = FALSE)
@@ -16,8 +19,15 @@ use_spec_book <- function(path = ".", quiet = FALSE) {
   spec_book_within(root, folder)
   if (dir.exists(folder) && length(list.files(folder, all.files = TRUE, no.. = TRUE)) && !file.exists(config))
     stop("Existing spec-book directory has no book.json; review/migrate it before setup.", call. = FALSE)
-  if (file.exists(config)) spec_book_config(root)
-  assets <- system.file("spec-book", "1", package = "reproducibleai")
+  explicit <- !missing(presentation)
+  if (!is.numeric(presentation) || length(presentation) != 1L || is.na(presentation) || !presentation %in% c(1,2,3))
+    stop("presentation must be 1, 2 or 3.",call.=FALSE)
+  if (file.exists(config)) {
+    existing <- spec_book_config(root)$schema_version
+    if (explicit && presentation != existing) stop("Existing presentation differs; review/adopt an exact asset diff before changing it.",call.=FALSE)
+    presentation <- existing
+  }
+  assets <- system.file("spec-book", as.character(presentation), package = "reproducibleai")
   if (!nzchar(assets)) stop("Specification book assets are unavailable.", call. = FALSE)
   files <- list.files(assets, recursive = TRUE, full.names = FALSE)
   targets <- file.path(folder, files)
@@ -63,6 +73,14 @@ use_spec_book <- function(path = ".", quiet = FALSE) {
 #'   local code/assets referenced outside the book are bundled as snapshots.
 #'   Each repository's book is standalone. Outside-repository references are
 #'   recorded without reading sibling checkouts or requiring their books.
+#'   Presentation schema 2 adds Book guidance and read-only source-provenance
+#'   framing. Schema 1 retains its prior layout. Rendering an unavailable or
+#'   malformed provenance record reports unassessed context, not acceptance.
+#'   Schema 3 adds grouped native navigation and whole-file framework framing.
+#'   Declared navigation groups do not establish source origin or acceptance.
+#'   An optional schema-3 `package_site` declaration adds a same-repository
+#'   package-homepage backlink. Build that site first; its hash participates in
+#'   book freshness. Without this declaration, no package site is required.
 #' @export
 build_spec_book <- function(path = ".", output = "docs/spec", quarto = NULL, quiet = FALSE) {
   root <- agentic_context_root(path)
@@ -74,7 +92,7 @@ build_spec_book <- function(path = ".", output = "docs/spec", quarto = NULL, qui
   quarto <- spec_book_quarto(quarto)
   version <- spec_book_quarto_version(quarto)
   stage <- tempfile("spec-book-stage-"); dir.create(stage)
-  prepared <- spec_book_prepare(root, stage, config, version)
+  prepared <- spec_book_prepare(root, stage, config, version, output=output)
   if (!quiet) message("Rendering ", nrow(prepared$coverage), " specification artifacts...")
   spec_book_render(stage, quarto)
   prepared <- spec_book_references(root, stage, prepared)
@@ -85,7 +103,7 @@ build_spec_book <- function(path = ".", output = "docs/spec", quarto = NULL, qui
   if (!identical(prepared$presentation_inventory, spec_book_tree(file.path(root,"spec-book"))))
     stop("Presentation inventory changed during rendering; previous output was preserved.",call.=FALSE)
   site <- file.path(stage, "_site")
-  checks <- spec_book_validate_links(site)
+  checks <- spec_book_validate_links(site,prepared$package_site)
   checks$unbundled_external_references <- sum(vapply(prepared$references,
     function(x) identical(x$kind,"external"),logical(1)))
   manifest <- list(tool = "reproducibleai-spec-book", schema_version = 1L,
@@ -94,6 +112,10 @@ build_spec_book <- function(path = ".", output = "docs/spec", quarto = NULL, qui
     inventory = as.list(prepared$inventory), excluded = prepared$excluded,
     input_hashes = as.list(prepared$input_hashes), references = prepared$references,
     coverage = prepared$coverage, checks = checks,
+    presentation_schema = config$schema_version, source_provenance = prepared$source_provenance,
+    presentation_assessments = prepared$presentation_assessments,
+    navigation = prepared$navigation,
+    package_site = prepared$package_site[c("path","label","href")],
     output_hashes = as.list(spec_book_hashes(site, spec_book_tree(site))))
   jsonlite::write_json(manifest, file.path(site, "spec-book-manifest.json"), auto_unbox = TRUE, pretty = TRUE)
   spec_book_promote(site, target, root)
@@ -133,6 +155,7 @@ check_spec_book <- function(path = ".", output = "docs/spec", strict = FALSE) {
     if (!is.null(cfg)) {
       required <- c(spec_book_inventory(root,cfg)$included,
         file.path("spec-book",spec_book_tree(file.path(root,"spec-book"))),
+        if(!is.null(cfg$package_site)) cfg$package_site$path,
         if (file.exists(file.path(root,"DESCRIPTION"))) "DESCRIPTION")
       if (!all(required %in% names(m$input_hashes)))
         add("manifest_coverage", "spec-book-manifest.json", "Input hash coverage is incomplete.")
@@ -236,13 +259,15 @@ spec_book_git <- function(root, args) {
 spec_book_config <- function(root) {
   p <- spec_book_within(root,file.path(root,"spec-book","book.json"))
   cfg <- tryCatch(jsonlite::read_json(p),error=function(e) NULL)
-  if (!is.list(cfg) || !identical(cfg$schema_version,1L) || !is.list(cfg$parts) || !length(cfg$parts))
+  if (!is.list(cfg) || !agentic_supported_version(cfg$schema_version,c(1L,2L,3L)) || !is.list(cfg$parts) || !length(cfg$parts))
     stop("Missing or incompatible spec-book/book.json.",call.=FALSE)
   for (id in names(cfg$parts)) {
     part <- cfg$parts[[id]]
     if (!grepl("^[a-z][a-z0-9-]*$",id) || !is.character(part$title) || !length(part$why) || !is.character(part$review))
       stop("Invalid book reading part: ",id,call.=FALSE)
   }
+  if(identical(cfg$schema_version,3L)) spec_book_validate_navigation(cfg)
+  spec_book_package_site_config(cfg)
   cfg
 }
 spec_book_inventory <- function(root, config) {
