@@ -1,7 +1,7 @@
 # Checkpoint: Context evidence and reference integration paused
 
 - Updated: 2026-12-04
-- Status: paused by maintainer; invisible onboarding is the current priority
+- Status: paused by maintainer; current priorities are in `dev/goals/project-plan.md`
 
 ## Objective
 
@@ -54,6 +54,6 @@ experiment remains separately governed by its existing checkpoint.
 
 ## Next safe action
 
-Continue invisible onboarding. Resume this evidence/reference work only when the
+Follow the current project plan; conversational onboarding is delivered. Resume this evidence/reference work only when the
 maintainer brings it back into scope; read the maintained feature, schema, and
 workflow before using the integration details above.

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -835,8 +870,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: 4b50be4d3874dedc26da028bf8ea0f70edfa60be. Working-tree change: no.</p>
-<p>Source SHA-256: <code>3630f08860aef477ea8159dd9004ec484676c00be14cc1cc3c7f26dbfb920292</code>.</p>
+<p>Base commit: c6f1737e0368fea2eb5e6b5315752704c0c881bd. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>a25d05b7715e3656ec9f211d673def21ce511eac346fd9bd2a769aa73a60a4d7</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -987,7 +1022,80 @@ Source details
 </tr>
 </tbody>
 </table>
-<p>Next, review and bound a first capability increment in this specification before implementing a checker, adapter, fix command, or schema. The requirements-first onboarding pilot and the drift-tooling specification remain distinct work; this clarification does not authorize resuming RegionalCurve edits.</p>
+<p>The bounded proposal below awaits requirements/design acceptance before any checker or API implementation. The requirements-first onboarding pilot and drift tooling remain distinct; this draft does not authorize RegionalCurve edits.</p>
+</section>
+<section id="draft-first-tooling-increment-linked-change-review" class="level4">
+<h4 class="anchored" data-anchor-id="draft-first-tooling-increment-linked-change-review">Draft first tooling increment: linked change review</h4>
+<p><strong>Status: requirements and design proposed for maintainer review, 2026-12-09; not accepted or implemented.</strong> This is an optional diagnostic supporting the existing reconciliation workflow. It introduces no mandatory agent-loop step, new approval gate, AI dependency, or automatic fix.</p>
+<p><strong>Outcome.</strong> Given selected links between written requirements/claims and their local implementation or verification artifacts, show which relationships need review because either side changed since a caller-selected Git revision. A changed requirement with unchanged code/tests is a useful review trigger; it does not by itself prove that the code needs changing. A comment-only code edit can also trigger review without indicating scientific disagreement.</p>
+<p><strong>Why this adds value.</strong> <code>check_context_evidence()</code> checks declared source checksums and metadata; it does not compare changes in both the owning written requirement and its linked artifacts. <code>check_spec_book()</code> checks derived output freshness, and the updater compares framework seeds. This increment groups project-change observations around their declared owners, making impact review actionable without attempting general semantic conformance or a second registry.</p>
+<section id="proposed-requirements" class="level5">
+<h5 class="anchored" data-anchor-id="proposed-requirements">Proposed requirements</h5>
+<ol type="1">
+<li>Accept an ordinary data frame using the existing <code>claim_id</code>, <code>claim_path</code>, <code>source_kind</code>, and <code>source</code> columns. Each row declares one owner/artifact link; an artifact can be code, a test, or another contract. Reuse existing selected evidence records when useful. No persistent CSV, complete evidence ledger, Markdown tags, or reference-manager setup is required. Associations and their completeness are caller-declared, not inferred from prose.</li>
+<li>Require a comparison Git revision and resolve it once to an immutable commit ID. Compare the selected baseline files with current on-disk files, including selected modified/untracked files. Record the actual comparison scope. The revision is a comparison baseline, not proof of human acceptance. The Git index is not a separate comparison target in this first increment.</li>
+<li>For each local link, distinguish unchanged, changed, added, removed/missing, and unassessed owner/artifact states. Any observed change or missing declared file requires review of that relationship. Both sides changing does not establish reconciliation. A declared <code>reviewed</code> citation status must not clear a new change observation.</li>
+<li>Return explicit unknown scope: external sources remain unchecked; unsupported content and undeclared relationships remain unassessed. Empty input reports unknown coverage. An unchanged pair means only no change observed within this comparison, never that the requirement is complete or satisfied.</li>
+<li>Read only. Do not edit requirements, implementation, metadata, baselines, manifests, staging, branches, or files; do not run source code, model calls, renderers, Git hooks, external diff/text-conversion programs, or network requests. Git is a documented optional prerequisite for this diagnostic, not a new prerequisite for ordinary package/scaffold/book use.</li>
+<li>Keep resolution in the existing owning artifacts and <a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">consistency workflow</a>. Review evidence/meaning, implement under existing authority, and verify the scoped outcome. Rerunning the report or choosing a newer baseline does not certify closure. No workflow behavior or automatic execution changes here.</li>
+</ol>
+</section>
+<section id="proposed-interface-and-comparison-design" class="level5">
+<h5 class="anchored" data-anchor-id="proposed-interface-and-comparison-design">Proposed interface and comparison design</h5>
+<p>Illustrative API, subject to this design review:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">subset</span>(evidence, claim_id <span class="sc">==</span> <span class="st">"migration-source-safety"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_spec_changes</span>(links, <span class="at">path =</span> <span class="st">"."</span>, <span class="at">baseline =</span> <span class="st">"4b50be4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first exercise can reuse this repository’s existing selected migration links; the example is not an instruction to create a ledger in every project. Implementation would live in a focused R module and use existing safe-path and canonical-text helpers where their contracts fit. No new core dependency is expected; use the existing Git/JSON/hash facilities as appropriate.</p>
+<p>Preflight validates the input, repository, baseline, and root-relative paths. Reject traversal, escaping links, invalid revisions, and ambiguous/unsafe paths without reading outside the selected repository. Read baseline objects and current files without modifying the index or fetching missing objects. Fail with a clear prerequisite error when Git/repository/baseline evidence is unavailable.</p>
+<p>Bound the initial comparison to UTF-8 text, normalizing CRLF/LF consistently and preserving other text changes. Record this normalization. Binary/non-UTF-8 content is unassessed in this first version. This differs deliberately from the existing evidence checker’s exact-byte MD5 comparison; report which baseline and comparison rule produced each observation.</p>
+<p>Return a list with comparison scope, per-link records, and attributed findings. Records retain row/claim identity, owner/source paths, both change states, and <code>review_required</code>, <code>no_change_observed</code>, or <code>unassessed</code> review state. An observed change can require review while a linked external/binary source stays unassessed. Findings explain the observed change and remaining uncertainty with direct owner and artifact paths. Return no aggregate conformance/completeness pass flag and no automatically generated requirement or implementation recommendation.</p>
+</section>
+<section id="acceptance-scenarios-and-delivery-boundary" class="level5">
+<h5 class="anchored" data-anchor-id="acceptance-scenarios-and-delivery-boundary">Acceptance scenarios and delivery boundary</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Required observation/outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Selected owner changes; linked code and tests do not.</td>
+<td>Identify the owner change and affected declared links for impact review; do not assert the implementation is wrong.</td>
+</tr>
+<tr class="even">
+<td>Linked code changes; owner does not.</td>
+<td>Attribute the change to its declared owner for conformance/amendment review.</td>
+</tr>
+<tr class="odd">
+<td>Both sides change, or an old record says reviewed.</td>
+<td>Keep the changed relationship review-required; do not infer closure.</td>
+</tr>
+<tr class="even">
+<td>Both sides are unchanged.</td>
+<td>Report no change observed for that pair, with semantic and undeclared coverage still unassessed.</td>
+</tr>
+<tr class="odd">
+<td>A local file is added, removed, or missing.</td>
+<td>Retain the link and precise presence/change facts; do not silently drop it.</td>
+</tr>
+<tr class="even">
+<td>Only CRLF/LF differs; or a source is binary/external.</td>
+<td>Honor the declared text normalization; preserve unsupported/external assessment limits instead of reporting a contradiction or a pass.</td>
+</tr>
+<tr class="odd">
+<td>Baseline/path is invalid or an input changes during observation.</td>
+<td>Fail or report an incomplete/unassessed comparison; preserve all project bytes and Git staging.</td>
+</tr>
+</tbody>
+</table>
+<p>After acceptance, implement only this read-only increment with meaningful temporary-fixture regressions and one opt-in exercise on the existing local links. Check read-only behavior and failure cases, and review whether the report actually helps locate the next decision. That is software and maintainer-use evidence, not an agent-effectiveness trial. No synthetic human study, live AI run, semantic judge, call graph, new mandatory artifact, or automatic reconciliation engine is part of the proposed first delivery.</p>
+</section>
 </section>
 </section>
 <section id="accepted-first-increment" class="level3">

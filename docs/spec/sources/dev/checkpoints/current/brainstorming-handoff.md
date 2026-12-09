@@ -12,7 +12,8 @@ reviewable engineering requirements with rapid prototypes and working increments
 It does not revive comprehensive up-front specifications or claim documentation
 has no cost. Specify/review the next increment, build and learn, then reconcile.
 
-Current priority: `dev/features/invisible-onboarding.md`. Evidence/reference work
+Current priorities are in `dev/goals/project-plan.md`. Conversational onboarding
+is delivered and usable; this handoff does not place it back in development. Evidence/reference work
 is paused by maintainer direction and saved in
 `dev/checkpoints/current/context-evidence-paused.md`, including the selected
 Zotero group. The source-traceability progress below is background, not a request

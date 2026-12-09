@@ -119,10 +119,118 @@ implementation sequence are not yet accepted designs.
 | Links or review baselines are absent. | Report the unassessed scope rather than claiming absence of drift. |
 | A mismatch is deferred or a checksum refreshed without adjudication. | Preserve unresolved status; do not declare spec conformance. |
 
-Next, review and bound a first capability increment in this specification before
-implementing a checker, adapter, fix command, or schema. The requirements-first
-onboarding pilot and the drift-tooling specification remain distinct work; this
-clarification does not authorize resuming RegionalCurve edits.
+The bounded proposal below awaits requirements/design acceptance before any
+checker or API implementation. The requirements-first onboarding pilot and
+drift tooling remain distinct; this draft does not authorize RegionalCurve edits.
+
+### Draft first tooling increment: linked change review
+
+**Status: requirements and design proposed for maintainer review, 2026-12-09;
+not accepted or implemented.** This is an optional diagnostic supporting the
+existing reconciliation workflow. It introduces no mandatory agent-loop step,
+new approval gate, AI dependency, or automatic fix.
+
+**Outcome.** Given selected links between written requirements/claims and their
+local implementation or verification artifacts, show which relationships need
+review because either side changed since a caller-selected Git revision. A
+changed requirement with unchanged code/tests is a useful review trigger; it
+does not by itself prove that the code needs changing. A comment-only code edit
+can also trigger review without indicating scientific disagreement.
+
+**Why this adds value.** `check_context_evidence()` checks declared source
+checksums and metadata; it does not compare changes in both the owning written
+requirement and its linked artifacts. `check_spec_book()` checks derived output
+freshness, and the updater compares framework seeds. This increment groups
+project-change observations around their declared owners, making impact review
+actionable without attempting general semantic conformance or a second registry.
+
+#### Proposed requirements
+
+1. Accept an ordinary data frame using the existing `claim_id`, `claim_path`,
+   `source_kind`, and `source` columns. Each row declares one owner/artifact link;
+   an artifact can be code, a test, or another contract. Reuse existing selected
+   evidence records when useful. No persistent CSV, complete evidence ledger,
+   Markdown tags, or reference-manager setup is required. Associations and
+   their completeness are caller-declared, not inferred from prose.
+2. Require a comparison Git revision and resolve it once to an immutable commit
+   ID. Compare the selected baseline files with current on-disk files, including
+   selected modified/untracked files. Record the actual comparison scope. The
+   revision is a comparison baseline, not proof of human acceptance. The Git
+   index is not a separate comparison target in this first increment.
+3. For each local link, distinguish unchanged, changed, added, removed/missing,
+   and unassessed owner/artifact states. Any observed change or missing declared
+   file requires review of that relationship. Both sides changing does not
+   establish reconciliation. A declared `reviewed` citation status must not
+   clear a new change observation.
+4. Return explicit unknown scope: external sources remain unchecked; unsupported
+   content and undeclared relationships remain unassessed. Empty input reports
+   unknown coverage. An unchanged pair means only no change observed within this
+   comparison, never that the requirement is complete or satisfied.
+5. Read only. Do not edit requirements, implementation, metadata, baselines,
+   manifests, staging, branches, or files; do not run source code, model calls,
+   renderers, Git hooks, external diff/text-conversion programs, or network
+   requests. Git is a documented optional prerequisite for this diagnostic,
+   not a new prerequisite for ordinary package/scaffold/book use.
+6. Keep resolution in the existing owning artifacts and
+   [consistency workflow](../workflows/maintain-specification-consistency.md).
+   Review evidence/meaning, implement under existing authority, and verify the
+   scoped outcome. Rerunning the report or choosing a newer baseline does not
+   certify closure. No workflow behavior or automatic execution changes here.
+
+#### Proposed interface and comparison design
+
+Illustrative API, subject to this design review:
+
+```r
+links <- subset(evidence, claim_id == "migration-source-safety")
+check_spec_changes(links, path = ".", baseline = "4b50be4")
+```
+
+The first exercise can reuse this repository's existing selected migration links;
+the example is not an instruction to create a ledger in every project.
+Implementation would live in a focused R module and use existing safe-path and
+canonical-text helpers where their contracts fit. No new core dependency is
+expected; use the existing Git/JSON/hash facilities as appropriate.
+
+Preflight validates the input, repository, baseline, and root-relative paths.
+Reject traversal, escaping links, invalid revisions, and ambiguous/unsafe paths
+without reading outside the selected repository. Read baseline objects and
+current files without modifying the index or fetching missing objects. Fail with
+a clear prerequisite error when Git/repository/baseline evidence is unavailable.
+
+Bound the initial comparison to UTF-8 text, normalizing CRLF/LF consistently
+and preserving other text changes. Record this normalization. Binary/non-UTF-8
+content is unassessed in this first version. This differs deliberately from the
+existing evidence checker's exact-byte MD5 comparison; report which baseline
+and comparison rule produced each observation.
+
+Return a list with comparison scope, per-link records, and attributed findings.
+Records retain row/claim identity, owner/source paths, both change states, and
+`review_required`, `no_change_observed`, or `unassessed` review state. An observed
+change can require review while a linked external/binary source stays unassessed.
+Findings explain the observed change and remaining uncertainty with direct owner
+and artifact paths. Return no aggregate conformance/completeness pass flag and
+no automatically generated requirement or implementation recommendation.
+
+#### Acceptance scenarios and delivery boundary
+
+| Case | Required observation/outcome |
+| --- | --- |
+| Selected owner changes; linked code and tests do not. | Identify the owner change and affected declared links for impact review; do not assert the implementation is wrong. |
+| Linked code changes; owner does not. | Attribute the change to its declared owner for conformance/amendment review. |
+| Both sides change, or an old record says reviewed. | Keep the changed relationship review-required; do not infer closure. |
+| Both sides are unchanged. | Report no change observed for that pair, with semantic and undeclared coverage still unassessed. |
+| A local file is added, removed, or missing. | Retain the link and precise presence/change facts; do not silently drop it. |
+| Only CRLF/LF differs; or a source is binary/external. | Honor the declared text normalization; preserve unsupported/external assessment limits instead of reporting a contradiction or a pass. |
+| Baseline/path is invalid or an input changes during observation. | Fail or report an incomplete/unassessed comparison; preserve all project bytes and Git staging. |
+
+After acceptance, implement only this read-only increment with meaningful
+temporary-fixture regressions and one opt-in exercise on the existing local
+links. Check read-only behavior and failure cases, and review whether the report
+actually helps locate the next decision. That is software and maintainer-use
+evidence, not an agent-effectiveness trial. No synthetic human study, live AI run,
+semantic judge, call graph, new mandatory artifact, or automatic reconciliation
+engine is part of the proposed first delivery.
 
 ## Accepted first increment
 

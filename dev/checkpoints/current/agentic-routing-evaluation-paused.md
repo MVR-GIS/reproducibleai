@@ -9,11 +9,14 @@ Preserve the completed `{reproducibleai}` agentic-context evaluation feature,
 self-review benchmark, pilot evidence, and next experimental question so a
 later session can resume without reconstructing this development history.
 
-## Current state
+## Paused scope and historical checkout evidence
 
 - The feature was merged to remote `main` by PR #3 at merge commit `6a0fc26`.
-- The current checkout is `feat/agentic-routing-evaluation` at `b25472a`; that
+- The checkout recorded when paused was `feat/agentic-routing-evaluation` at `b25472a`; that
   commit is an ancestor of `origin/main`.
+- This is historical evidence, not a branch-switch instruction. Current project
+  priorities are maintained in `dev/goals/project-plan.md`; refresh Git evidence
+  before any later work.
 - The reviewed baseline evaluates target commit `202172f`.
 - No further evaluation development or live model runs are authorized while
   this checkpoint is paused.

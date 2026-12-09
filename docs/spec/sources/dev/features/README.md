@@ -18,7 +18,7 @@ source authority where relevant. Mark proposals and present the governing draft
 for human acceptance; a feature description inferred from code is not approval.
 After implementation, link verification and keep remaining drift explicit.
 
-Current implementation: [version-aware scaffold updates](scaffold-updater.md).
+Delivered tooling includes [version-aware scaffold updates](scaffold-updater.md).
 The accepted [Markdown-region extension](markdown-regions.md) adds opt-in
 body comparisons and protected text; real enrollment still requires a reviewed
 per-repository candidate. It does not change the untagged default.
@@ -33,3 +33,8 @@ package checking. The maintainer approved the complete revised preview and
 local adoption, with Overview navigation links and the Framework group label.
 Maintain the actual book from the owners; other repositories require separate
 review. Agent behavior remains unassessed.
+
+The [current project plan](../goals/project-plan.md#current-and-next-increments)
+records the completed RegionalCurve/fgstudio book refresh. The
+[first linked change-review proposal](requirements-and-domain-context.md#draft-first-tooling-increment-linked-change-review)
+is requirements/design for review only; no drift checker is implemented yet.

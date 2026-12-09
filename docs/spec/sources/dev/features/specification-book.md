@@ -249,6 +249,28 @@ restrictions remain; technical checks do not claim new visual inspection.
 
 ## Implementation and ongoing use
 
+Current selected adoption: presentation 3 is installed in reproducibleai,
+RegionalCurve, and fgstudio. The maintainer selected the two-project refresh
+and requested pushes before subsequent project-book review. Exact six-file
+presentation diffs and isolated committed-source previews were checked before
+application; existing book introductions/configuration were checked against their
+generic source assets rather than overwriting project requirements. RegionalCurve
+is pushed at `d3accbe`, fgstudio at `ff6af81`. No scaffold upgrade or instruction
+change was needed for this presentation adoption.
+
+The actual local builds are fresh: RegionalCurve has 35 sources/44 HTML pages
+and 3,401 checked local references; fgstudio has 102 sources/112 HTML pages and
+20,328 checked references. The latter includes its current local working content.
+All 41 pre-existing fgstudio changes retain their original file hashes and
+staging; only six presentation-source files were committed per repository.
+Generated `docs/` output is ignored in both projects, so no unfinished source
+snapshots were published by these pushes. No new CI/hosting was enabled. The
+full RegionalCurve pkgdown render encountered missing optional `kableExtra`;
+its generated homepage supports the local book backlink, while completing the
+legacy article build remains separate. Legacy provenance stays unclassified
+where its old manifest cannot establish source origin; reading groups do not
+invent that evidence. Initial adoption/verification below is historical context.
+
 The public API and ownership/path/freshness contracts are implemented in
 [spec-book.R](../../R/spec-book.R), with source snapshots, native Pandoc reading,
 reference records, and HTML checks in [render helpers](../../R/spec-book-render.R).

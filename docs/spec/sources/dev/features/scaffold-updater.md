@@ -2,8 +2,8 @@
 
 Status: accepted requirements/design; initial tooling implemented and verified.
 The maintainer accepted the per-repository planning/review/application approach,
-framework/instance refinements, and AI-independent execution. Spec-book visual
-improvements are queued separately. Acceptance authorizes tooling implementation,
+framework/instance refinements, and AI-independent execution. The separately
+delivered spec-book presentation has scoped project adoptions. Acceptance authorizes tooling implementation,
 not an unreviewed update of any project or a workspace-wide rollout.
 
 ## Purpose and intended outcome
