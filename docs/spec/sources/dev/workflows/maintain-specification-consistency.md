@@ -47,6 +47,15 @@ required. Expand the search when a finding reveals another affected owner.
 
 ## Completion evidence
 
+For a requested drift review, present consequential inconsistencies and open
+questions with the governing requirement, observed behavior, cited evidence,
+consequence, recommended disposition, and specific expert decision if needed.
+Keep consistent maintenance and unassessed scope distinct. A compact table may
+help; no permanent report, ledger, detector, or additional routine gate is
+required. Let the agent choose investigative methods within the existing
+authority and read-only/editing scope. Existing deterministic checks support
+the judgment; file changes alone do not establish a discrepancy.
+
 Briefly report the consolidated decision, affected owners/routes, checks, and
 remaining conflicts or implementation gaps. Update existing owners; no parallel
 requirements registry, routine consolidation report, or new execution engine is

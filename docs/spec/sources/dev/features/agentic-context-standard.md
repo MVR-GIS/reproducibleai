@@ -101,6 +101,19 @@ eligibility. A temporary-fixture reproducer confirmed deletion after
 `git rm --cached` for both move and remove operations; refreshed application
 preflight and the named regressions now reject that state before scaffold writes.
 
+Read-only planning also preserves Git's index cache. A lightweight drift review
+found that ordinary `git status` could refresh it after a timestamp-only change,
+while the filename-inventory regression still passed. Git inventory now disables
+optional locks/cache writes; a dedicated timestamp-only regression checks source
+and index bytes and includes an ordinary-status positive control. The focused
+suite passes 76 expectations; the full source-package check passes with zero
+errors, warnings, or notes, including 715 expectations, all eight vignettes, and
+opt-in local Quarto checks with no skips. Only the two reviewed migration
+code/test evidence records received updated hashes and review locators.
+The historical tracking defect remains resolved, and consistent
+documentation/help edits require no further reconciliation. This small correction
+does not introduce a drift-checking subsystem.
+
 ## SDD alignment and interoperability
 
 **Status: priorities 1–2 accepted and implemented as documentation, 2026-12-09.**
@@ -131,7 +144,7 @@ Changes to `vignettes/rep-research-ai.Rmd` and
   live agent evaluation and optional book rendering with external prerequisites.
 - Describe declared-link/checksum checks, instruction-behavior observations,
   book freshness, and semantic conformance as different evidence. Route the
-  remaining drift-tooling gap to its existing owner.
+  lightweight drift-review requirements and limits to their existing owner.
 
 **Acceptance:** a reader can identify who accepts requirements, what happens
 when they change, what works without an AI service, and what current checks
@@ -203,12 +216,14 @@ silently bypass the updater by leaving generated artifacts unmanaged.
 
 These two accepted priorities are a small documentation increment, not new package
 capabilities. They do not displace the active
-[drift requirement and draft](requirements-and-domain-context.md#drift-detection-and-resolution),
+[drift requirement](requirements-and-domain-context.md#drift-detection-and-resolution),
 resume paused citation/ontology expansion, or reopen the completed
 [specification-book adoption](specification-book.md). Single-file export,
 additional presentation work, task/skill architectures, and a new runtime remain
-outside this increment. Drift tooling needs its own bounded requirements/design
-review; standing instructions do not satisfy that requirement by themselves.
+outside this increment. The accepted
+[lightweight drift-review direction](requirements-and-domain-context.md#drift-detection-and-resolution)
+uses existing agents/human reviewers and supporting tools. Review must expose
+evidence and uncertainty; bespoke drift-checker development is stopped.
 
 Edit the named public owners, check local links and vignette
 rendering, and refresh affected derived sites using the existing workflows.

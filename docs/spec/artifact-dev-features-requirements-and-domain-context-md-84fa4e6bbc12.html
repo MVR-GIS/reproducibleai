@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -870,8 +835,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Source details
 </summary>
-<p>Base commit: c6f1737e0368fea2eb5e6b5315752704c0c881bd. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>a25d05b7715e3656ec9f211d673def21ce511eac346fd9bd2a769aa73a60a4d7</code>.</p>
+<p>Base commit: 0552ac22f011251e10658e75ce6632564494de3b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>87a1169c08433513b437a49240e08346994a31e8438141d2600f508a1f0d2dc5</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -883,11 +848,11 @@ Source details
 <section id="requirements-and-domain-context" class="level2">
 <h2 class="anchored" data-anchor-id="requirements-and-domain-context">Requirements and domain context</h2>
 <ul>
-<li>Status: requirements development remains core; specialized evidence/reference expansion is paused by maintainer on 2026-12-04; resume state in <code>dev/checkpoints/current/context-evidence-paused.md</code>. Completed: local guidance and migration verification implemented; regional-curve source example exercised; one independent fresh-context recovery review completed; opt-in offline evidence-link diagnostic implemented under ADR-0012</li>
+<li>Status: requirements development remains core; specialized evidence/reference expansion is paused by maintainer on 2026-12-04; resume state in <code>dev/checkpoints/current/context-evidence-paused.md</code>. Completed: local guidance and migration verification implemented; regional-curve source example exercised; one independent fresh-context recovery review completed; opt-in offline evidence-link diagnostic implemented under ADR-0012; lightweight agent-driven drift review accepted below; bespoke drift-checker development stopped</li>
 <li>Governing purpose: <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html">project purpose and requirements</a></li>
 <li>Governing decision: <a href="artifact-dev-decisions-adr-0011-requirements-and-source-traceability-pilot-md-6d38ff0e6023.html">ADR-0011</a>, within ADR-0006 and ADR-0010 boundaries</li>
 </ul>
-<p>Current adoption priority is <a href="artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html">invisible onboarding</a>. The <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html#purpose">governing project requirements</a> apply to both features. Pausing evidence connectors/diagnostics does not pause the core requirements-development purpose or permit implementation before document review. The implemented evidence tooling remains available; a Zotero or ontology integration is not a prerequisite for practitioners to get started.</p>
+<p>Requirements development remains central; the <a href="artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">current plan</a> records the completed <a href="artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html">onboarding</a> improvements and ordinary-project adoption priorities. The <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html#purpose">governing project requirements</a> apply to both features. Pausing evidence connectors/diagnostics does not pause the core requirements-development purpose or permit implementation before document review. The implemented evidence tooling remains available; a Zotero or ontology integration is not a prerequisite for practitioners to get started.</p>
 <section id="user-outcome" class="level3">
 <h3 class="anchored" data-anchor-id="user-outcome">User outcome</h3>
 <p>A practitioner can explain an engineering problem in ordinary language, retain the consequential expertise in the repository’s existing artifacts, and give a fresh repository-aware agent enough authoritative context to implement a bounded change and verify its result. Specialized terms, assumptions, missing decisions, and acceptance evidence are discoverable without replaying the conversation.</p>
@@ -946,8 +911,8 @@ Source details
 </tr>
 <tr class="even">
 <td>Traceability and drift</td>
-<td>Seed MD5 hashes yield <code>repository_owned_change</code> warnings. Derived routing questions carry source hashes; review import protects locked provenance against the supplied benchmark.</td>
-<td>These do not establish code/document consistency or compare a reviewed benchmark with all current sources. Start with explicit links and review; consider narrowly scoped offline checks after a pilot.</td>
+<td>Existing agent/human review assesses requirements against implementation and verification. Optional scaffold/evidence/book checks supply bounded structural, source, or freshness facts.</td>
+<td>Keep consequential findings and uncertainty inspectable in the existing owners. Bespoke drift-checker development is stopped; semantic agreement and completeness cannot be inferred from hashes or passing tests.</td>
 </tr>
 <tr class="odd">
 <td>Reuse across repositories</td>
@@ -960,146 +925,59 @@ Source details
 </section>
 <section id="drift-detection-and-resolution" class="level3">
 <h3 class="anchored" data-anchor-id="drift-detection-and-resolution">Drift detection and resolution</h3>
-<p><strong>Confirmed core requirement, 2026-12-04:</strong> package tooling must help detect and resolve drift so the accepted written specification continues to govern the work. This requirement remains active while specialized citation/ontology integration is paused. It is not satisfied by creating documentation or warning that a file changed.</p>
-<section id="current-capability-and-gap" class="level4">
-<h4 class="anchored" data-anchor-id="current-capability-and-gap">Current capability and gap</h4>
+<p><strong>Accepted direction, 2026-12-09: lightweight agent-driven review.</strong> Keeping the accepted written specification and implementation aligned remains a core goal. Review is performed by the existing repository-aware agent or a human, using ordinary repository evidence and existing tools. Bespoke drift-checking machinery is stopped; there is no active implementation backlog for a separate detector.</p>
+<p>Drift checking and prevention remain active core goals. The first whole-file experiment was an inefficient approach to them; retiring that mechanism does not retire the goals. The existing consistency loop acts when accepted intent or implementation changes: recover the governing requirement, assess affected artifacts, and verify scoped alignment before completion. This preventive emphasis uses the current workflow and adds no routine gate. Further refinement should follow useful findings or missed obligations in ordinary project work.</p>
+<section id="required-outcomes-and-boundaries" class="level4">
+<h4 class="anchored" data-anchor-id="required-outcomes-and-boundaries">Required outcomes and boundaries</h4>
 <ul>
-<li>Scaffold validation detects selected structural problems and changes from seeded bytes (<code>repository_owned_change</code>). A legitimate repository-owned edit is not necessarily drift from the project’s accepted specification.</li>
-<li><code>check_context_evidence()</code> checks declared links, local checksums, bounded citation metadata, and declared review status. Its source explicitly excludes prose interpretation, source-support judgments, and undeclared-claim coverage. Matching checksums do not establish spec/code agreement.</li>
-<li>Routing derivation/review retains selected source provenance; it does not provide continuous conformance review across all current project artifacts.</li>
-<li>There is no implemented general spec-to-code reconciliation capability. Existing diagnostic success cannot certify requirements completeness, semantic consistency, human acceptance, or resolution of the failed pilot.</li>
+<li>Review a bounded feature or question against its accepted requirements, implementation, tests, workflows, and relevant authorities. Follow meaning and consequence; a changed file alone is not a discrepancy, and unchanged files can still contain an existing mismatch. No link ledger is prerequisite.</li>
+<li>Present consequential cases with the governing requirement, observed behavior, precise evidence, consequence, uncertainty, recommended disposition, and any specific expert decision needed. A compact table is useful when several cases need comparison; no mandatory report schema or permanent registry is introduced.</li>
+<li>Distinguish supported discrepancies, unresolved questions, consistent changes, and unassessed scope. Summarize routine aligned changes without sending each one to the expert for adjudication. Finding no discrepancy is a valid outcome.</li>
+<li>Reconcile under the existing authority and <a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">consistency workflow</a>. Bring implementation into line with an accepted requirement; obtain expert review before materially changing the specification. Preserve open mismatches and verify the scoped resolution. A read-only review does not authorize edits.</li>
+<li>Delegate investigative methods to the agent platform. Define outcomes, authority, evidence, and stopping boundaries without prescribing its reasoning algorithm, creating an orchestration layer, or adding a routine approval gate. An agent is useful, not required; core R functions remain AI-service independent.</li>
+<li>Keep review proportional to consequence. Existing Git, package tests, scaffold validation, evidence diagnostics, and book freshness checks supply bounded facts. They do not establish semantic agreement, scientific validity, or complete coverage. Human comprehension and observed agent behavior remain separate evidence, and model review remains fallible.</li>
 </ul>
 </section>
-<section id="draft-operational-requirements-for-review" class="level4">
-<h4 class="anchored" data-anchor-id="draft-operational-requirements-for-review">Draft operational requirements for review</h4>
-<p>These elaborate the confirmed goal; detector scope, representation, API, and implementation sequence are not yet accepted designs.</p>
-<ol type="1">
-<li><strong>Detect in both directions.</strong> Help find affected implementation when an accepted requirement changes, and identify potentially unsupported behavior when code/data change. Also support review of narrower workflows against governing goals; disagreement among written artifacts can cause execution drift before code changes. Changed external authority can reopen a claim’s review, without assuming live reference/ontology connectors.</li>
-<li><strong>Make the evidence inspectable.</strong> Relate a finding to the owning written requirement and compared revisions, affected artifacts and verification, observed change or contradiction, and remaining uncertainty. Distinguish confirmed mismatch, a review trigger, and scope not assessed. Missing links or baselines must not produce a false clean result.</li>
-<li><strong>Support resolution, not just warning counts.</strong> Help the expert/agent locate the governing requirement, assess impact, identify needed decisions, and establish a scoped reconciliation action with acceptance evidence. Use the existing owning artifacts; do not duplicate requirements in a new registry.</li>
-<li><strong>Preserve specification authority.</strong> For a valid accepted spec, bring the affected code, data, tests, workflows, or derived documentation into line. If new evidence shows the spec itself needs correction, obtain expert review of that amendment first. Do not change intent, baseline hashes, or acceptance criteria merely to clear findings or bless existing code.</li>
-<li><strong>Verify closure and preserve unresolved work.</strong> Reassess the affected scope against the accepted current spec and its acceptance criteria. Retain the reason and verification for resolved discrepancies in the owning artifacts; keep outstanding/deferred mismatches explicit. An acknowledged warning or successful rerun after refreshing a checksum does not by itself prove closure.</li>
-<li><strong>Keep execution delegated and claims bounded.</strong> Deterministic package checks can establish structural/change facts; semantic judgments may require the existing agent platform and expert review. Tooling must make those limits and coverage visible. It must support a useful resolution process without an automatic semantic rewrite, new agent runtime, or mandatory live service.</li>
-</ol>
-</section>
-<section id="draft-acceptance-scenarios" class="level4">
-<h4 class="anchored" data-anchor-id="draft-acceptance-scenarios">Draft acceptance scenarios</h4>
+<section id="prototype-findings-and-disposition" class="level4">
+<h4 class="anchored" data-anchor-id="prototype-findings-and-disposition">Prototype findings and disposition</h4>
+<p>The maintainer accepted the end-to-end read-only review as grounds for simplifying this approach. It reviewed migration safety against the owning feature, ADR-0006, schema, code, help, and tests using the existing agent environment.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Scenario</th>
-<th>Required outcome</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>An accepted unit requirement changes while the linked formula and tests retain old units.</td>
-<td>Identify affected implementation and verification for reconciliation; keep the mismatch open until the revised requirement is met and verified.</td>
-</tr>
-<tr class="even">
-<td>Code changes while the spec remains unchanged.</td>
-<td>Surface the affected requirement and evidence for deciding whether the change conforms; do not automatically rewrite the spec to match code.</td>
-</tr>
-<tr class="odd">
-<td>A workflow permits implementation before documentation review, contrary to the governing purpose.</td>
-<td>The review process exposes the conflict with references to both authorities even if Markdown structure validates. An agent/expert semantic review is distinct from deterministic detection.</td>
-</tr>
-<tr class="even">
-<td>A local source changes only in line endings.</td>
-<td>Report the actual change signal without claiming a scientific contradiction; scoped review can establish that no semantic reconciliation is needed.</td>
-</tr>
-<tr class="odd">
-<td>Links or review baselines are absent.</td>
-<td>Report the unassessed scope rather than claiming absence of drift.</td>
-</tr>
-<tr class="even">
-<td>A mismatch is deferred or a checksum refreshed without adjudication.</td>
-<td>Preserve unresolved status; do not declare spec conformance.</td>
-</tr>
-</tbody>
-</table>
-<p>The bounded proposal below awaits requirements/design acceptance before any checker or API implementation. The requirements-first onboarding pilot and drift tooling remain distinct; this draft does not authorize RegionalCurve edits.</p>
-</section>
-<section id="draft-first-tooling-increment-linked-change-review" class="level4">
-<h4 class="anchored" data-anchor-id="draft-first-tooling-increment-linked-change-review">Draft first tooling increment: linked change review</h4>
-<p><strong>Status: requirements and design proposed for maintainer review, 2026-12-09; not accepted or implemented.</strong> This is an optional diagnostic supporting the existing reconciliation workflow. It introduces no mandatory agent-loop step, new approval gate, AI dependency, or automatic fix.</p>
-<p><strong>Outcome.</strong> Given selected links between written requirements/claims and their local implementation or verification artifacts, show which relationships need review because either side changed since a caller-selected Git revision. A changed requirement with unchanged code/tests is a useful review trigger; it does not by itself prove that the code needs changing. A comment-only code edit can also trigger review without indicating scientific disagreement.</p>
-<p><strong>Why this adds value.</strong> <code>check_context_evidence()</code> checks declared source checksums and metadata; it does not compare changes in both the owning written requirement and its linked artifacts. <code>check_spec_book()</code> checks derived output freshness, and the updater compares framework seeds. This increment groups project-change observations around their declared owners, making impact review actionable without attempting general semantic conformance or a second registry.</p>
-<section id="proposed-requirements" class="level5">
-<h5 class="anchored" data-anchor-id="proposed-requirements">Proposed requirements</h5>
-<ol type="1">
-<li>Accept an ordinary data frame using the existing <code>claim_id</code>, <code>claim_path</code>, <code>source_kind</code>, and <code>source</code> columns. Each row declares one owner/artifact link; an artifact can be code, a test, or another contract. Reuse existing selected evidence records when useful. No persistent CSV, complete evidence ledger, Markdown tags, or reference-manager setup is required. Associations and their completeness are caller-declared, not inferred from prose.</li>
-<li>Require a comparison Git revision and resolve it once to an immutable commit ID. Compare the selected baseline files with current on-disk files, including selected modified/untracked files. Record the actual comparison scope. The revision is a comparison baseline, not proof of human acceptance. The Git index is not a separate comparison target in this first increment.</li>
-<li>For each local link, distinguish unchanged, changed, added, removed/missing, and unassessed owner/artifact states. Any observed change or missing declared file requires review of that relationship. Both sides changing does not establish reconciliation. A declared <code>reviewed</code> citation status must not clear a new change observation.</li>
-<li>Return explicit unknown scope: external sources remain unchecked; unsupported content and undeclared relationships remain unassessed. Empty input reports unknown coverage. An unchanged pair means only no change observed within this comparison, never that the requirement is complete or satisfied.</li>
-<li>Read only. Do not edit requirements, implementation, metadata, baselines, manifests, staging, branches, or files; do not run source code, model calls, renderers, Git hooks, external diff/text-conversion programs, or network requests. Git is a documented optional prerequisite for this diagnostic, not a new prerequisite for ordinary package/scaffold/book use.</li>
-<li>Keep resolution in the existing owning artifacts and <a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">consistency workflow</a>. Review evidence/meaning, implement under existing authority, and verify the scoped outcome. Rerunning the report or choosing a newer baseline does not certify closure. No workflow behavior or automatic execution changes here.</li>
-</ol>
-</section>
-<section id="proposed-interface-and-comparison-design" class="level5">
-<h5 class="anchored" data-anchor-id="proposed-interface-and-comparison-design">Proposed interface and comparison design</h5>
-<p>Illustrative API, subject to this design review:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">subset</span>(evidence, claim_id <span class="sc">==</span> <span class="st">"migration-source-safety"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_spec_changes</span>(links, <span class="at">path =</span> <span class="st">"."</span>, <span class="at">baseline =</span> <span class="st">"4b50be4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The first exercise can reuse this repository’s existing selected migration links; the example is not an instruction to create a ledger in every project. Implementation would live in a focused R module and use existing safe-path and canonical-text helpers where their contracts fit. No new core dependency is expected; use the existing Git/JSON/hash facilities as appropriate.</p>
-<p>Preflight validates the input, repository, baseline, and root-relative paths. Reject traversal, escaping links, invalid revisions, and ambiguous/unsafe paths without reading outside the selected repository. Read baseline objects and current files without modifying the index or fetching missing objects. Fail with a clear prerequisite error when Git/repository/baseline evidence is unavailable.</p>
-<p>Bound the initial comparison to UTF-8 text, normalizing CRLF/LF consistently and preserving other text changes. Record this normalization. Binary/non-UTF-8 content is unassessed in this first version. This differs deliberately from the existing evidence checker’s exact-byte MD5 comparison; report which baseline and comparison rule produced each observation.</p>
-<p>Return a list with comparison scope, per-link records, and attributed findings. Records retain row/claim identity, owner/source paths, both change states, and <code>review_required</code>, <code>no_change_observed</code>, or <code>unassessed</code> review state. An observed change can require review while a linked external/binary source stays unassessed. Findings explain the observed change and remaining uncertainty with direct owner and artifact paths. Return no aggregate conformance/completeness pass flag and no automatically generated requirement or implementation recommendation.</p>
-</section>
-<section id="acceptance-scenarios-and-delivery-boundary" class="level5">
-<h5 class="anchored" data-anchor-id="acceptance-scenarios-and-delivery-boundary">Acceptance scenarios and delivery boundary</h5>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Case</th>
-<th>Required observation/outcome</th>
+<th>Evidence and assessment</th>
+<th>Disposition</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Selected owner changes; linked code and tests do not.</td>
-<td>Identify the owner change and affected declared links for impact review; do not assert the implementation is wrong.</td>
+<td>Planning can refresh Git’s index cache despite the read-only promise.</td>
+<td>A timestamp-only fixture preserved source bytes and filenames while planning changed index bytes. The existing filename-inventory test missed the side effect.</td>
+<td>Corrected and verified; evidence belongs to the <a href="artifact-dev-features-agentic-context-standard-md-45f5d3144523.html#migration-safety-claims-and-verification">migration owner</a>.</td>
 </tr>
 <tr class="even">
-<td>Linked code changes; owner does not.</td>
-<td>Attribute the change to its declared owner for conformance/amendment review.</td>
+<td>A destructive source becomes untracked after planning.</td>
+<td>Replaying the known historical application function from <code>4d8c4bb</code> with current fixture/planning helpers reproduced removal/move; current code refused both and preserved the source.</td>
+<td>Already resolved. Keep the existing preflight checks and regressions. The known replay is not independent discovery evidence.</td>
 </tr>
 <tr class="odd">
-<td>Both sides change, or an old record says reviewed.</td>
-<td>Keep the changed relationship review-required; do not infer closure.</td>
-</tr>
-<tr class="even">
-<td>Both sides are unchanged.</td>
-<td>Report no change observed for that pair, with semantic and undeclared coverage still unassessed.</td>
-</tr>
-<tr class="odd">
-<td>A local file is added, removed, or missing.</td>
-<td>Retain the link and precise presence/change facts; do not silently drop it.</td>
-</tr>
-<tr class="even">
-<td>Only CRLF/LF differs; or a source is binary/external.</td>
-<td>Honor the declared text normalization; preserve unsupported/external assessment limits instead of reporting a contradiction or a pass.</td>
-</tr>
-<tr class="odd">
-<td>Baseline/path is invalid or an input changes during observation.</td>
-<td>Fail or report an incomplete/unassessed comparison; preserve all project bytes and Git staging.</td>
+<td>Explanatory text changes in the requirement document and function help.</td>
+<td>The migration-safety obligation and executable R expressions were unchanged.</td>
+<td>Consistent maintenance; no reconciliation or expert decision needed.</td>
 </tr>
 </tbody>
 </table>
-<p>After acceptance, implement only this read-only increment with meaningful temporary-fixture regressions and one opt-in exercise on the existing local links. Check read-only behavior and failure cases, and review whether the report actually helps locate the next decision. That is software and maintainer-use evidence, not an agent-effectiveness trial. No synthetic human study, live AI run, semantic judge, call graph, new mandatory artifact, or automatic reconciliation engine is part of the proposed first delivery.</p>
+<p>The read-only prototype preserved 567 tracked/untracked repository files, Git index, refs, branch, and status. Its current feature suite passed 70 expectations. These are bounded repository-review and software observations, not a demonstration that new instructions outperform native agent review or guarantee scientific conformance. Ordinary project use is the appropriate source of further feedback.</p>
+</section>
+<section id="retired-experiment-and-current-capability" class="level4">
+<h4 class="anchored" data-anchor-id="retired-experiment-and-current-capability">Retired experiment and current capability</h4>
+<p>The uncommitted <code>check_spec_changes()</code> experiment is retired. Whole-file change flags added review noise without establishing a meaningful discrepancy; passing its tests did not justify the review burden. Its source prototype is preserved outside the package for recovery, not offered as a package API or prerequisite. Do not continue this machinery or replace it with a new detector, mandatory ledger, model client, or elaborate prompt framework.</p>
+<p>The existing <code>check_context_evidence()</code> diagnostic, scaffold updater/validator, book freshness checks, and routing evaluation retain their original bounded purposes. They remain useful optional evidence facilities. Native agent/human review supplies semantic interpretation; it introduces no package AI dependency. The framework earns its place by preserving expert intent and making substantive findings reviewable, rather than by duplicating capabilities of the agent platform.</p>
 </section>
 </section>
-</section>
-<section id="accepted-first-increment" class="level3">
-<h3 class="anchored" data-anchor-id="accepted-first-increment">Accepted first increment</h3>
+<section id="accepted-requirements-and-domain-context-pilot" class="level3">
+<h3 class="anchored" data-anchor-id="accepted-requirements-and-domain-context-pilot">Accepted requirements and domain-context pilot</h3>
+<p>The following conventions and evidence describe the earlier accepted pilot. Specialized expansion remains paused; this is not an instruction to resume trials. The <a href="artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">current plan</a> owns priorities, and the accepted lightweight drift-review direction above governs specification consistency work.</p>
 <p>Use a manual, repository-local pilot to discover the smallest useful convention. The agent platform conducts the conversation and implementation. The R package continues to provide deterministic context tooling and optional, separate routing evaluation.</p>
 <section id="readiness-questions" class="level4">
 <h4 class="anchored" data-anchor-id="readiness-questions">Readiness questions</h4>
@@ -1139,8 +1017,8 @@ Source details
 <p>This example can establish usability of the convention; it cannot validate a USACE domain ontology. A later domain example needs practitioner-provided terms and authority. No live evaluation runs are authorized by this proposal.</p>
 </section>
 </section>
-<section id="implementation-sequence-and-acceptance" class="level3">
-<h3 class="anchored" data-anchor-id="implementation-sequence-and-acceptance">Implementation sequence and acceptance</h3>
+<section id="pilot-implementation-sequence-and-acceptance" class="level3">
+<h3 class="anchored" data-anchor-id="pilot-implementation-sequence-and-acceptance">Pilot implementation sequence and acceptance</h3>
 <ol type="1">
 <li><strong>Review this specification (complete for the local pilot).</strong> The maintainer accepted the pilot and added organization-neutral ontology alignment and authoritative source traceability as explicit goals. ADR-0011 records the boundary; it does not approve every later automation candidate.</li>
 <li><strong>Pilot in maintained local artifacts.</strong> Extend the existing investigation workflow with the bounded readiness review and link the selected feature, schema, code, and tests. Acceptance: a fresh session can recover scope, authority, failure behavior, and acceptance evidence without the handoff or an earlier conversation, and asks only material unresolved questions.</li>
@@ -1157,7 +1035,7 @@ Source details
 <li>Existing derivation rules select artifacts by path and heading and do not filter feature proposal status. Human review must exclude proposed content from questions about implemented behavior. Do not rerun or silently alter a frozen baseline to incorporate this proposal.</li>
 <li>The separate telemetry handoff does not define prerequisites for this work. Routing experiments remain paused under their existing checkpoint.</li>
 <li>No chat interception, autonomous scientific approval, heavyweight ontology framework, model-provider integration, repository synchronization service, or additional package dependency is proposed for the first increment.</li>
-<li>Promotion into reusable scaffolding and any semantic diagnostic require subsequent evidence and review under ADR-0010. The local pilot is authorized; generalization follows observed use.</li>
+<li>Further promotion of specialized pilot conventions into reusable scaffolding requires evidence and review under ADR-0010. No dedicated semantic diagnostic is planned; use the accepted lightweight review direction above.</li>
 </ul>
 </section>
 <section id="organization-ontology-alignment" class="level3">

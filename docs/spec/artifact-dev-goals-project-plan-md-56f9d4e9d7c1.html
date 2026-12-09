@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: c6f1737e0368fea2eb5e6b5315752704c0c881bd. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>c90ab50195ce43dbf1609725d0640ce399d5a8d95e8bc935c849f7c5ecb7ac41</code>.</p>
+<p>Base commit: 0552ac22f011251e10658e75ce6632564494de3b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>a0e516a39e242f7aa4423206432ca1b9e7cdf3cf86838774141351d565b35828</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -851,16 +851,20 @@ Source details
 <section id="current-objective" class="level3">
 <h3 class="anchored" data-anchor-id="current-objective">Current objective</h3>
 <p>Use the completed tooling on real projects before adding more machinery. “Documentation first” describes the existing iterative Agile approach: specify/review the next useful increment, build or prototype, verify and learn, then reconcile. The recent wording clarification introduced no new workflow, prototype procedure, review gate, or scaffold-generation default.</p>
-<p>The latest completed documentation increment is pushed on main at <code>c6f1737</code>. It includes accurate SDD positioning, AGENTS.md-first guidance, explanatory Agile framing, and refreshed package/specification sites. Version <code>2026.12.8</code> is the current package source version. Commit/site publication and a formal tagged package release are separate; no matching release tag was found in the 2026-12-09 remote-tag check.</p>
+<p>The SDD/Agile documentation increment is pushed on main at <code>c6f1737</code>. It includes accurate SDD positioning, AGENTS.md-first guidance, explanatory Agile framing, and refreshed package/specification sites. Version <code>2026.12.8</code> is the current package source version. Commit/site publication and a formal tagged package release are separate; no matching release tag was found in the 2026-12-09 remote-tag check.</p>
 </section>
 <section id="current-and-next-increments" class="level3">
 <h3 class="anchored" data-anchor-id="current-and-next-increments">Current and next increments</h3>
 <ol type="1">
 <li><strong>Refresh existing project books first — complete and pushed.</strong> The maintainer selected RegionalCurve and fgstudio and requested the refresh before reviewing their books. Both received the accepted presentation-3 improvements after checking exact six-file diffs and complete isolated previews. RegionalCurve is pushed at <code>d3accbe</code>; fgstudio at <code>ff6af81</code>. The <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#implementation-and-ongoing-use">book owner</a> records build/preservation evidence. Generated outputs remain Git-ignored; only presentation sources were pushed. Local books show current working content, including fgstudio’s preserved unfinished work. No hosting/CI changes or publication of those unfinished sources were included.</li>
-<li><strong>Evaluate through ordinary project use.</strong> The maker will inspect the refreshed independent books, with fgstudio the active native-project priority. Further condensation, deduplication, and presentation work follow concrete feedback. Synthetic trials are not a prerequisite.</li>
-<li><strong>First bounded drift proposal — requirements/design ready for review.</strong> The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#draft-first-tooling-increment-linked-change-review">linked change-review draft</a> proposes an opt-in read-only comparison of selected requirement/artifact links against an explicit Git baseline. It exposes owner and linked-file changes for review, with semantic and undeclared coverage left unassessed. No drift API, schema, checker, agent integration, or automatic resolution implementation is authorized yet.</li>
+<li><strong>Evaluate through ordinary project use.</strong> The maker reviewed both refreshed books and found the format extremely helpful for drilling into existing specs. Continue with fgstudio as the active native-project priority. Further condensation, deduplication, and presentation work follow concrete feedback. Synthetic trials are not a prerequisite.</li>
+<li><strong>Lightweight agent-driven drift review — accepted; bespoke machinery stopped.</strong> The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">owning requirements and prototype findings</a> focus on meaningful inconsistencies, cited evidence, uncertainty, and decisions for the expert. Native agent/human review supplies semantic interpretation; existing deterministic tools support it. The unreleased file-change checker is retired and preserved outside the package. No new runtime, mandatory ledger/report, approval stage, or detector is planned. The prototype identified a small read-only migration-planning side effect; its correction and regression are verified. Full package checking passes with zero errors, warnings, or notes, including 715 expectations, all eight vignettes, and opt-in local Quarto checks with no skips. Further feedback comes from ordinary project work.</li>
 </ol>
-<p>This sequence does not resume paused scientific/reference work, change agent behavior, enable adapters, or authorize updates to every workspace repository.</p>
+<p>This sequence does not resume paused scientific/reference work, add a new agent runtime, enable adapters, or authorize updates to every workspace repository.</p>
+<section id="recommended-next-small-increment-prevent-drift-during-a-real-change" class="level4">
+<h4 class="anchored" data-anchor-id="recommended-next-small-increment-prevent-drift-during-a-real-change">Recommended next small increment: prevent drift during a real change</h4>
+<p><strong>Proposed for maintainer review; not authorization to change fgstudio.</strong> Use the existing consistency loop on one already-scoped fgstudio development change. Before implementation, recover the governing accepted intent and assess impact; before completion, show whether affected requirements, code, tests, and derived documentation agree, with evidence and remaining consequential questions. Evaluate whether that short assessment catches a meaningful omission without routine false alarms or unnecessary expert effort. Change reusable guidance only if this real use exposes a specific gap. No new package API, review engine, mandatory record, synthetic trial, or additional approval stage is proposed.</p>
+</section>
 </section>
 <section id="delivered-capabilities" class="level3">
 <h3 class="anchored" data-anchor-id="delivered-capabilities">Delivered capabilities</h3>
@@ -890,7 +894,7 @@ Source details
 </tr>
 <tr class="odd">
 <td>Specification book</td>
-<td>Setup/build/check, source snapshots, independent archives, freshness, grouped presentation 3, provenance framing, and pkgdown pairing are implemented. Presentation 3 is adopted in reproducibleai, RegionalCurve, and fgstudio; real-project review is next. <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">Book</a>.</td>
+<td>Setup/build/check, source snapshots, independent archives, freshness, grouped presentation 3, provenance framing, and pkgdown pairing are implemented. Presentation 3 is adopted in reproducibleai, RegionalCurve, and fgstudio, with positive maker-use feedback on the refreshed project books. <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">Book</a>.</td>
 </tr>
 <tr class="even">
 <td>SDD positioning and platform strategy</td>
@@ -901,6 +905,10 @@ Source details
 <td>Optional offline checks cover declared links, local source hashes, bounded metadata, and review states. Manual source/module/parent conventions and bibliography interchange have scoped pilot evidence. Further integrations remain paused. <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html">Requirements/domain context</a>.</td>
 </tr>
 <tr class="even">
+<td>Lightweight drift review</td>
+<td>Existing agents/human reviewers assess accepted requirements against code, tests, and workflows, presenting consequential evidence-backed cases. The prototype found one minor current contract mismatch and confirmed a known historical fix. No general effectiveness claim or dedicated checker. <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">Owner and limits</a>.</td>
+</tr>
+<tr class="odd">
 <td>Evaluation facilities</td>
 <td>Read-only routing evaluation and deterministic criterion/scoring tools exist. Human comprehension and observed agent behavior remain separate lanes; unassessed results are not passes. <a href="artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html">Evaluation</a>.</td>
 </tr>
@@ -927,13 +935,13 @@ Source details
 <tbody>
 <tr class="odd">
 <td>reproducibleai</td>
-<td>Presentation 3 adopted; file-level updater and region enrollment applied. Main is pushed.</td>
-<td>Maintain the plan and book; draft drift requirements/design after the selected rollout.</td>
+<td>Presentation 3 adopted; file-level updater and region enrollment applied. Lightweight drift-review consolidation and the small migration correction are verified.</td>
+<td>Use existing tools and native agent review in ordinary project work. Bespoke drift-checker development is stopped.</td>
 </tr>
 <tr class="even">
 <td>RegionalCurve</td>
-<td>Presentation 3 adopted and pushed; local book is fresh. Its older scaffold manifest is unchanged; an updater plan has eight manual-review items and one new file, outside this book refresh.</td>
-<td>Review the local book. Domain/data gaps remain unchanged. A full legacy pkgdown build needs the missing optional kableExtra dependency; the package homepage and book are available locally.</td>
+<td>Presentation 3 adopted and pushed; local book is fresh and positively reviewed. Its older scaffold manifest is unchanged; an updater plan has eight manual-review items and one new file, outside this book refresh.</td>
+<td>Domain/data gaps remain unchanged. kableExtra is now installed and locally verified; the full legacy pkgdown article build has not been rerun. The package homepage and book are available locally.</td>
 </tr>
 <tr class="odd">
 <td>fgstudio</td>
@@ -954,16 +962,18 @@ Source details
 </table>
 <p>Each repository and book must function independently. Cross-repository links preserve relationships without importing sibling source or adding coordinated build, freshness, or publication dependencies. Customer deployments are outside this task.</p>
 </section>
-<section id="remaining-core-capability-drift-and-completeness" class="level3">
-<h3 class="anchored" data-anchor-id="remaining-core-capability-drift-and-completeness">Remaining core capability: drift and completeness</h3>
-<p>Tooling must help detect and resolve divergence between accepted requirements and implementation. This remains an active unmet goal with <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">draft operational requirements</a>.</p>
-<p>Current scaffold checks, evidence diagnostics, and book freshness provide useful bounded signals. They do not establish general semantic consistency, requirements completeness, source support, or scientific validity. Manual expert/agent review and consolidation already support impact analysis and reconciliation; the next tooling increment must complement those procedures and preserve their authority. Keep confirmed mismatches, review triggers, and unassessed scope distinct.</p>
+<section id="drift-review-in-ordinary-development" class="level3">
+<h3 class="anchored" data-anchor-id="drift-review-in-ordinary-development">Drift review in ordinary development</h3>
+<p>Keeping accepted requirements and implementation aligned remains a core goal. Drift prevention and checking are active; the first deterministic file-change approach was inefficient. Retiring it does not remove the goal or foreclose better lightweight approaches supported by actual project experience. The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">accepted lightweight approach</a> uses native agent/human review and the existing consistency workflow. Define authority, evidence, outcomes, and consequential decisions; delegate investigative methods to the agent. Changed files alone do not justify an expert decision.</p>
+<p>Existing scaffold checks, evidence diagnostics, book freshness, Git, and package tests retain their bounded roles. They do not establish requirements completeness, source support, semantic consistency, or scientific validity. Interpret findings in the owning artifacts and verify authorized reconciliation. Bespoke drift machinery is stopped, not an unfinished implementation increment to resume.</p>
 </section>
 <section id="evaluation-and-feedback" class="level3">
 <h3 class="anchored" data-anchor-id="evaluation-and-feedback">Evaluation and feedback</h3>
 <ul>
 <li>The maintainer-led RegionalCurve documentation session was useful with reasonable effort. Early paired questions were the reported friction; stale open questions prompted the implemented consolidation improvement. Its <a href="artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html#maintainer-led-regionalcurve-documentation-pilot">assessment</a> records the outcome and limits.</li>
 <li>Human comprehension and observed agent behavior remain separate evidence. Neither passing software tests, positive maker feedback, nor an agent’s stated understanding proves general instruction effectiveness.</li>
+<li>The read-only migration review found an index-cache side effect, confirmed the existing fix for a known tracking defect, and dismissed consistent documentation/help edits. This supports a small correction, not a claim that new machinery or elaborate prompts outperform native review. The maintainer accepted simplification and stopped dedicated drift-checker development.</li>
+<li>The maker found the refreshed RegionalCurve and fgstudio books extremely helpful for inspecting existing specifications. This is bounded maker-use feedback; no additional human or agent trial ran.</li>
 <li>The <a href="artifact-dev-features-agentic-routing-evaluation-md-fe564ca9d4dc.html#small-pilot-comprehension-and-consolidation-behavior">synthetic pilot</a> is deferred by maintainer direction. Materials and the byte-verified preserved archive remain under workspace <code>.agents/evaluations/</code>; no trials ran. Resume only on explicit request justified by observed project failures.</li>
 <li>Earlier routing scores are a historical baseline, not evidence about current instructions. Optional follow-up belongs to the <a href="artifact-dev-checkpoints-current-agentic-routing-evaluation-paused-md-087565ca0564.html">paused evaluation checkpoint</a>; no live model runs are authorized by this plan.</li>
 </ul>
@@ -979,34 +989,38 @@ Source details
 </thead>
 <tbody>
 <tr class="odd">
+<td>Bespoke drift-checking machinery</td>
+<td>Stopped. The unreleased prototype is retired; no active detector, ledger, runtime, or elaborate prompt-framework backlog. Preserve the core alignment goal through lightweight review and ordinary-use feedback.</td>
+</tr>
+<tr class="even">
 <td>Zotero/source-traceability expansion and organizational ontology alignment</td>
 <td>Paused. Resume with a selected source/export or parent-policy snapshot, intended access scope, and responsible review. USACE remains a configurable example. <a href="artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html">Checkpoint</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>RegionalCurve feature implementation</td>
 <td>Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. <a href="artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html">Recovery state</a>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Telemetry, route ablation, leakage, and model-sensitivity experiments</td>
 <td>Research proposals, not accepted requirements for the current runtime or an AI-service dependency. Reconcile a demonstrated need before proposing implementation; original input is in <a href="artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html">the telemetry handoff</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Automatic platform adapters</td>
 <td>Deferred; favor native AGENTS.md convergence. A thin reference for a compatible platform is an exceptional, specifically reviewed integration.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Additional book polish, source condensation, and single-file export</td>
 <td>Wait for ordinary-use feedback and a concrete need. Do not reopen the delivered book increment or silently alter source requirements.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Workspace-wide scaffold updates, region enrollment, or default activation</td>
 <td>Individual reviewed plans only; neither package installation nor book refresh authorizes them.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>SBOM GitHub Action repair</td>
 <td>Deferred behind higher-value features. The workflow is paused and retains manual-only triggers. Diagnose/verify the failure before explicitly re-enabling automation; package SBOM functions are preserved.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>New orchestration, automatic semantic migration/fixes, model-judge scoring, multi-turn SDK execution, and tuning grids</td>
 <td>Not accepted implementation scope. Core deterministic package functions must remain usable without an AI service.</td>
 </tr>

@@ -130,9 +130,11 @@ remaining legacy context.
 
 Validation evaluates structure, not expert acceptance, requirements completeness,
 implementation conformance, scientific correctness, or semantic quality. Helping
-detect and resolve drift is a core tooling requirement; current seed/checksum
-signals are partial capabilities. The detailed capability draft belongs in
-`../features/requirements-and-domain-context.md`, not in the structural validator.
+detect and resolve drift is a core requirement, addressed through lightweight
+agent/human review with cited evidence and existing supporting tools. Bespoke
+drift-checker development is stopped. The accepted direction and prototype limits
+belong in `../features/requirements-and-domain-context.md`; structural validation
+does not perform the semantic review or introduce an AI-service dependency.
 
 ## Routing-evaluation layer
 

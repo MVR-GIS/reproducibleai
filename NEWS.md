@@ -1,5 +1,13 @@
 # reproducibleai 2026.12.8
 
+* Consolidated drift prevention around lightweight agent/human review of the
+  accepted specification, implementation, and verification. Findings require
+  evidence and consequential decisions; bespoke drift-checker development is
+  stopped. Core R tooling remains independent of AI services.
+
+* Prevented migration planning from refreshing Git's index cache during inventory.
+  A timestamp-only regression checks index preservation as well as source bytes.
+
 * Clarified documentation-first practice throughout public guidance, governing
   requirements, help, and book introductions: specify and review
   the next useful Agile increment, build/prototype, verify and learn, then

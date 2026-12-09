@@ -4,8 +4,9 @@ Describe cohesive user-visible or cross-cutting capabilities here when their beh
 
 The accepted [SDD alignment and interoperability increment](agentic-context-standard.md#sdd-alignment-and-interoperability)
 adds accurate public positioning and AGENTS.md-first collaborator guidance.
-Automatic adapter generation remains deferred; drift tooling retains its separate
-core requirement and draft scope.
+Automatic adapter generation remains deferred. Drift prevention remains a core
+goal, addressed through lightweight agent/human review and existing tools.
+Bespoke drift-checker development is stopped.
 
 Specify one useful increment at a time; this is not a demand to finish every
 feature or document before coding. Reuse accepted requirements, and let working
@@ -36,5 +37,7 @@ review. Agent behavior remains unassessed.
 
 The [current project plan](../goals/project-plan.md#current-and-next-increments)
 records the completed RegionalCurve/fgstudio book refresh. The
-[first linked change-review proposal](requirements-and-domain-context.md#draft-first-tooling-increment-linked-change-review)
-is requirements/design for review only; no drift checker is implemented yet.
+[accepted drift-review direction](requirements-and-domain-context.md#drift-detection-and-resolution)
+delegates semantic assessment to the existing agent platform or human reviewer,
+with evidence-backed findings and consequential expert decisions. The unreleased
+file-change checker is retired; no new runtime or mandatory review stage is added.

@@ -265,11 +265,17 @@ All 41 pre-existing fgstudio changes retain their original file hashes and
 staging; only six presentation-source files were committed per repository.
 Generated `docs/` output is ignored in both projects, so no unfinished source
 snapshots were published by these pushes. No new CI/hosting was enabled. The
-full RegionalCurve pkgdown render encountered missing optional `kableExtra`;
-its generated homepage supports the local book backlink, while completing the
-legacy article build remains separate. Legacy provenance stays unclassified
+earlier full RegionalCurve pkgdown render stopped at missing optional
+`kableExtra`. The maintainer has since installed it, and local availability was
+verified on 2026-12-09. Its generated homepage supports the local book backlink;
+the complete legacy article build has not been rerun. Legacy provenance stays unclassified
 where its old manifest cannot establish source origin; reading groups do not
 invent that evidence. Initial adoption/verification below is historical context.
+
+After reviewing both refreshed project books, the maintainer reported that the
+format is extremely helpful for drilling into each project's existing
+specification. This is positive maker-use feedback for presentation 3, distinct
+from human-comprehension results for other readers or observed agent behavior.
 
 The public API and ownership/path/freshness contracts are implemented in
 [spec-book.R](../../R/spec-book.R), with source snapshots, native Pandoc reading,

@@ -35,7 +35,7 @@ compliance, or scientific validity require evidence beyond market resemblance.
 | Everything runs locally with no external requirements. | Core deterministic scaffold/update/validation tools require no AI service. [Package metadata](../../../DESCRIPTION) separately declares optional Quarto/rendering, Git updater-application, and live Codex-evaluation requirements. An authorized AI platform remains necessary for live agent work. Workstation permission and productivity are not guaranteed. |
 | A human-readable specification renderer is still in progress. | [Specification-book tooling and local presentation adoption](../../features/specification-book.md) are delivered. Reader navigation, provenance distinctions, framework framing, source snapshots, and pkgdown integration already exist. Maintain those owners rather than opening a second renderer project. |
 | An embedded-resource setting creates a single-file book. | The current book is an offline multipage product. Embedding page resources does not merge all chapters, references, and downloads into one artifact. A single-file deliverable needs a demonstrated sharing need and separate requirements. |
-| Instructions make drift tooling unnecessary. | This contradicts the accepted [core drift requirement](../../features/requirements-and-domain-context.md#drift-detection-and-resolution). Current checks provide partial signals, not general semantic conformance. Keep the gap and draft resolution requirements active. |
+| Instructions alone establish conformance. | Instructions express obligations; agent/human review must assess meaning and evidence. The accepted [lightweight drift-review direction](../../features/requirements-and-domain-context.md#drift-detection-and-resolution) preserves the alignment goal while stopping bespoke checker development. Existing deterministic tools supply bounded facts. |
 | Two one-line pointer files are a trivial safe extension. | Current scaffold profiles, immutable generations, manifest ownership, and updater path restrictions must be reconciled first. Native tool discovery may make files unnecessary. The draft explains why automation is conditional. |
 
 ## Primary-source crosswalk
@@ -67,8 +67,9 @@ change later depends on them; avoid a broad competitor audit without that need.
    adapters for every vendor. An exceptional thin reference for an already
    compatible platform, such as Kiro, requires a demonstrated integration need
    and review; no adapter files or settings changes are applied by this increment.
-4. **Preserve separately:** the active drift-tooling draft. Do not dismiss it
-   because agents are instructed to maintain documentation.
+4. **Current disposition:** preserve the core drift-prevention goal through
+   lightweight agent/human review. Bespoke checker development is stopped;
+   the owning feature records the accepted simplification and prototype evidence.
 5. **Defer:** single-file export, further presentation redesign, parallel change
    directories, or additional task/skill structures until ordinary project use
    demonstrates a requirement. Do not duplicate the current specification or

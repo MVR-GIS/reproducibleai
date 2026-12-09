@@ -44,7 +44,7 @@ owning feature/contract. A feature workflow must not weaken those goals.
 - Repeatable development procedures: `dev/workflows/`
 - Exact structural contracts: `dev/schemas/`
 - Claim/source review and offline evidence checks: `dev/workflows/check-context-evidence.md`, then the linked evidence contract and owning claim artifacts.
-- Specification/code/workflow drift and reconciliation tooling: `dev/features/requirements-and-domain-context.md`, under Drift detection and resolution; distinguish the core requirement, draft behavior, and current checker limits.
+- Specification/code/workflow drift review: `dev/features/requirements-and-domain-context.md`, under Drift detection and resolution, and `dev/workflows/maintain-specification-consistency.md`. Use lightweight agent/human review with cited evidence; bespoke drift-checker development is stopped.
 - Cohesive user-visible capabilities: `dev/features/`
 - Resumable unfinished work: `dev/checkpoints/current/`
 - R package code, dependencies, tests, documentation, build/check tooling or development automation: read `dev/workflows/r-package-development.md` before choosing tools or editing; inspect the relevant package sources and metadata.

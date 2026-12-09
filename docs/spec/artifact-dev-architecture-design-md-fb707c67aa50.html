@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: c6f1737e0368fea2eb5e6b5315752704c0c881bd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>e0e1432ab3e59d6f7973624b913ba52765e57e8a1f6e3f091cbb79954e907c57</code>.</p>
+<p>Base commit: 0552ac22f011251e10658e75ce6632564494de3b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>c6e49618dbd5f024ad7f23a5a0fc1980119e48c602dcaab923a39ffdf4ad4157</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -919,7 +919,7 @@ Source details
 <section id="validation" class="level3">
 <h3 class="anchored" data-anchor-id="validation">Validation</h3>
 <p>Validation returns a structured object with <code>valid</code> and a findings data frame. Errors cover missing structural requirements, missing routes, unsupported versions, and missing seeded files. Warnings cover repository-owned drift and remaining legacy context.</p>
-<p>Validation evaluates structure, not expert acceptance, requirements completeness, implementation conformance, scientific correctness, or semantic quality. Helping detect and resolve drift is a core tooling requirement; current seed/checksum signals are partial capabilities. The detailed capability draft belongs in <code>../features/requirements-and-domain-context.md</code>, not in the structural validator.</p>
+<p>Validation evaluates structure, not expert acceptance, requirements completeness, implementation conformance, scientific correctness, or semantic quality. Helping detect and resolve drift is a core requirement, addressed through lightweight agent/human review with cited evidence and existing supporting tools. Bespoke drift-checker development is stopped. The accepted direction and prototype limits belong in <code>../features/requirements-and-domain-context.md</code>; structural validation does not perform the semantic review or introduce an AI-service dependency.</p>
 </section>
 <section id="routing-evaluation-layer" class="level3">
 <h3 class="anchored" data-anchor-id="routing-evaluation-layer">Routing-evaluation layer</h3>

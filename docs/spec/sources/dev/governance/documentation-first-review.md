@@ -102,7 +102,9 @@ new model usage, or automatic drift-reconciliation tooling was added here.
 
 The RegionalCurve candidate remains uncommitted and unaccepted; its implementation
 is stopped. Recovery belongs to `../checkpoints/current/onboarding-pilot-recovery.md`.
-Detailed drift-tooling behavior remains a draft in the existing owning feature.
+The accepted [lightweight drift-review direction](../features/requirements-and-domain-context.md#drift-detection-and-resolution)
+uses the existing agent/human review process with cited evidence and scoped
+decisions. Bespoke drift-checker development is stopped.
 The maintainer's follow-up question about deterministic two-audience testing is
 addressed by the draft protocol in `../features/agentic-routing-evaluation.md`.
 It separates deterministic checks/scoring from variable human/model behavior and

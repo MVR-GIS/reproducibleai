@@ -205,7 +205,7 @@ scaffold](https://mvr-gis.github.io/reproducibleai/articles/scaffold-updates.htm
 for manual resolutions, explicit deferrals, recovery, and current
 boundaries.
 
-## Drift detection: current capability and open requirement
+## Lightweight review of specification drift
 
 Helping detect and resolve drift is a core requirement: changes in the
 accepted spec must identify affected implementation and verification,
@@ -215,6 +215,22 @@ seeded files, and checks of declared evidence links. It does not provide
 general semantic spec/code conformance or automatic scientific
 adjudication. Routing scores, matching checksums, and passing tests are
 distinct evidence; none alone accepts a spec or clears drift.
+
+Ask the existing repository-aware agent, or a human reviewer, to assess
+one bounded feature against its accepted requirements, implementation,
+and tests. Useful findings explain the governing requirement, observed
+behavior, cited evidence, consequence, uncertainty, recommended
+disposition, and any expert decision needed. Consistent explanatory
+edits need no separate adjudication; unchanged files can still contain a
+substantive mismatch.
+
+The agent chooses investigative methods within the existing authority
+and read-only/editing scope. Reconciliation follows the normal
+specification-governed workflow. No package AI integration, new runtime,
+mandatory ledger/report, or additional routine approval gate is
+required. Bespoke drift-checker development is stopped. Evaluate the
+usefulness of this guidance through ordinary project work; neither model
+review nor passing tests guarantees semantic completeness.
 
 ## Specification books for expert review
 

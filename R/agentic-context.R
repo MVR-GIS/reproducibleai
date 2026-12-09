@@ -751,16 +751,17 @@ migration_report_text <- function(plan, copied, removed) {
 }
 
 git_inventory <- function(root) {
+  # Inventory must not refresh Git's index cache during read-only planning.
   tracked <- tryCatch(
     suppressWarnings(system2(
-      "git", c("-C", shQuote(root), "ls-files"),
+      "git", c("--no-optional-locks", "-C", shQuote(root), "ls-files"),
       stdout = TRUE, stderr = FALSE
     )),
     error = function(e) character()
   )
   status <- tryCatch(
     suppressWarnings(system2(
-      "git", c("-C", shQuote(root), "status", "--porcelain", "--untracked-files=all"),
+      "git", c("--no-optional-locks", "-C", shQuote(root), "status", "--porcelain", "--untracked-files=all"),
       stdout = TRUE, stderr = FALSE
     )),
     error = function(e) character()

@@ -107,6 +107,30 @@ test_that("migration planning is read-only and classifies legacy artifacts", {
   expect_false(any(plan$operations$status == "manual_review"))
 })
 
+test_that("migration planning preserves the Git index when only file timestamps changed", {
+  # Exercise ordinary Git's optional cache writes regardless of the host default.
+  withr::local_envvar(c(GIT_OPTIONAL_LOCKS = "1"))
+  tmp <- local_git_repository(withr::local_tempdir())
+  source <- file.path(tmp, "dev", "instructions", "legacy.md")
+  dir.create(dirname(source), recursive = TRUE)
+  writeLines("unchanged legacy context", source)
+  git_commit_all(tmp)
+  expect_true(Sys.setFileTime(source, Sys.time() + 120))
+  index <- file.path(tmp, ".git", "index")
+  before <- unname(tools::md5sum(c(source, index)))
+
+  plan <- plan_agentic_context_migration(tmp, profiles = "base")
+
+  expect_false(any(plan$operations$status == "manual_review"))
+  expect_identical(unname(tools::md5sum(c(source, index))), before)
+  # Positive control: an ordinary status call can refresh this same index.
+  status <- system2("git", c("-C", shQuote(tmp), "status", "--porcelain"),
+    stdout = TRUE, stderr = TRUE)
+  expect_null(attr(status, "status"))
+  expect_false(identical(unname(tools::md5sum(index)), before[2]))
+  expect_identical(unname(tools::md5sum(source)), before[1])
+})
+
 test_that("approved migration creates, validates, then removes legacy files", {
   tmp <- local_git_repository()
   dir.create(file.path(tmp, "dev", "instructions"), recursive = TRUE)

@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: c6f1737e0368fea2eb5e6b5315752704c0c881bd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>cb7711085df109d6a007a19b10e6a2de658d7d825f57dce4cc728e6e704f5640</code>.</p>
+<p>Base commit: 0552ac22f011251e10658e75ce6632564494de3b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>35bfcbfcc2215806eeb104ed13cd1b9275a2cb0da5b87f63d83707c3fc9eeddc</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -945,6 +945,7 @@ Source details
 </tbody>
 </table>
 <p>These are selected software-safety claims, not scientific assertions. The tests do not establish filesystem transactionality or protection from concurrent edits during an in-progress migration. No test here certifies semantic completeness of context. Changed-source cases were previously absent despite the old test title mentioning them; both cases now have explicit regression coverage. An independent recovery review additionally exposed stale planning-time Git eligibility. A temporary-fixture reproducer confirmed deletion after <code>git rm --cached</code> for both move and remove operations; refreshed application preflight and the named regressions now reject that state before scaffold writes.</p>
+<p>Read-only planning also preserves Git’s index cache. A lightweight drift review found that ordinary <code>git status</code> could refresh it after a timestamp-only change, while the filename-inventory regression still passed. Git inventory now disables optional locks/cache writes; a dedicated timestamp-only regression checks source and index bytes and includes an ordinary-status positive control. The focused suite passes 76 expectations; the full source-package check passes with zero errors, warnings, or notes, including 715 expectations, all eight vignettes, and opt-in local Quarto checks with no skips. Only the two reviewed migration code/test evidence records received updated hashes and review locators. The historical tracking defect remains resolved, and consistent documentation/help edits require no further reconciliation. This small correction does not introduce a drift-checking subsystem.</p>
 </section>
 <section id="sdd-alignment-and-interoperability" class="level3">
 <h3 class="anchored" data-anchor-id="sdd-alignment-and-interoperability">SDD alignment and interoperability</h3>
@@ -957,7 +958,7 @@ Source details
 <li>Introduce SDD as a useful family resemblance: expert-reviewed intent precedes design/code, with durable project context. Do not claim identical architectures, universal consensus, exclusive scientific capability, or proven productivity.</li>
 <li>Explain this package’s emphasis on expert authorship, scientific meanings, source authority, and maintained requirements governing subsequent work. Keep examples organization-neutral; geospatial science is an example.</li>
 <li>Distinguish deterministic, AI-service-independent core tooling from optional live agent evaluation and optional book rendering with external prerequisites.</li>
-<li>Describe declared-link/checksum checks, instruction-behavior observations, book freshness, and semantic conformance as different evidence. Route the remaining drift-tooling gap to its existing owner.</li>
+<li>Describe declared-link/checksum checks, instruction-behavior observations, book freshness, and semantic conformance as different evidence. Route the lightweight drift-review requirements and limits to their existing owner.</li>
 </ul>
 <p><strong>Acceptance:</strong> a reader can identify who accepts requirements, what happens when they change, what works without an AI service, and what current checks cannot establish. Links lead directly to current guides/owners rather than the research checkpoint. Existing purpose and scientific review obligations remain intact; speculative market claims are absent or explicitly qualified and sourced.</p>
 </section>
@@ -976,7 +977,7 @@ Source details
 </section>
 <section id="scope-and-completion-boundaries" class="level4">
 <h4 class="anchored" data-anchor-id="scope-and-completion-boundaries">Scope and completion boundaries</h4>
-<p>These two accepted priorities are a small documentation increment, not new package capabilities. They do not displace the active <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">drift requirement and draft</a>, resume paused citation/ontology expansion, or reopen the completed <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">specification-book adoption</a>. Single-file export, additional presentation work, task/skill architectures, and a new runtime remain outside this increment. Drift tooling needs its own bounded requirements/design review; standing instructions do not satisfy that requirement by themselves.</p>
+<p>These two accepted priorities are a small documentation increment, not new package capabilities. They do not displace the active <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">drift requirement</a>, resume paused citation/ontology expansion, or reopen the completed <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">specification-book adoption</a>. Single-file export, additional presentation work, task/skill architectures, and a new runtime remain outside this increment. The accepted <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">lightweight drift-review direction</a> uses existing agents/human reviewers and supporting tools. Review must expose evidence and uncertainty; bespoke drift-checker development is stopped.</p>
 <p>Edit the named public owners, check local links and vignette rendering, and refresh affected derived sites using the existing workflows. Keep documented support and observed behavior distinct. No functional package code changes or new dependencies are expected. Refresh the local derived sites after consolidating accepted status; building does not authorize publication.</p>
 <p>The two article sources now contain the SDD relationship, current capability boundaries, AGENTS.md-first strategy, dated client guidance, and optional real-project check. Both render through pkgdown; the initial SDD increment’s 68 local HTML link/anchor targets resolved, and scaffold validation reported no errors. Source/link and rendering checks do not establish human comprehension or agent adherence. No live platform trials were run; cross-platform behavioral effectiveness remains unassessed. The managed book’s build manifest/freshness check records derived output state separately. No adapter files, settings, or package APIs were changed. The subsequent Agile wording clarification explains the existing approach; scaffold instructions and generation defaults remain unchanged.</p>
 </section>

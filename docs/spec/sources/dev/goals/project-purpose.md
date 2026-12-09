@@ -105,8 +105,13 @@ to document it. This is a core requirement of specification-governed development
 It must help identify affected requirements/artifacts, expose evidence and gaps,
 support expert-reviewed reconciliation, and verify that affected work catches
 up. Known mismatches, suspected drift, and unassessed scope must remain distinct.
-Existing scaffold and evidence checks supply partial change signals, not a
-general specification-conformance capability. The detailed capability draft is
+Use lightweight review by the existing repository-aware agent or a human to
+assess meaning and consequence. Existing deterministic tools supply supporting
+facts; core package functions require no AI service. Delegate investigative
+methods to the agent platform and keep instructions focused on authority,
+evidence, outcomes, and consequential expert decisions. Bespoke drift-checker
+development is stopped; no new mandatory review stage or registry is required.
+The accepted direction, bounded prototype evidence, and review limits are
 in [requirements and domain context](../features/requirements-and-domain-context.md#drift-detection-and-resolution).
 
 The causal sequence is: expert knowledge and sources -> elicitation and written
