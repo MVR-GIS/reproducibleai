@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: c5e6bdcea0e604ee8dba4c375d9313e777aadc7a. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>d492d255011ed15e1058713d6ad145f6abf30c6688b2c12404b8dbbaf423a528</code>.</p>
+<p>Base commit: b68a55a47fe0175ab7a0ce4afa9135f034b99ddd. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>f97728938f6cc493893ce490acfbe528323b721cdcc6d10efb0ab75360793842</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -996,6 +996,7 @@ Source details
 <section id="deferred-work" class="level3">
 <h3 class="anchored" data-anchor-id="deferred-work">Deferred work</h3>
 <ul>
+<li>SBOM GitHub Action repair is deferred behind higher-value features by maintainer direction. The repository workflow is disabled in GitHub and retains manual-only triggers in <code>.github/workflows/sbom-r.yml</code>; its implementation and package SBOM functions are preserved. Resume with diagnosis and verification of the failing workflow, then explicitly re-enable it and review automatic push/PR triggers.</li>
 <li>comparative experiment orchestration across worktrees</li>
 <li>automated sensitivity grids</li>
 <li>prompt or specification tuning</li>

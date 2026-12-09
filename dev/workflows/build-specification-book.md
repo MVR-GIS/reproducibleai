@@ -66,6 +66,13 @@ reproducibleai::check_spec_book(path, strict = TRUE)
 ```
 
 An independent book rebuild does not need to rebuild the entire pkgdown site.
+For GitHub Pages publishing from `main:/docs`, keep an empty, tracked
+`docs/.nojekyll` file at the publishing-source root. Pkgdown and Quarto already
+produce the static site; Pages must serve it without applying Jekyll/Liquid to
+the exact Markdown source snapshots. Preserve literal template expressions in
+those snapshots. After site rebuilds, confirm the marker is still present and
+included in the publishing commit. A marker inside `docs/spec` alone is insufficient.
+
 Quarto and optional rendering packages must be installed through normal local
 procedures; the tooling never installs them. Rendering occurs in staging with
 owner-code execution disabled and local-link/source checks before promotion.

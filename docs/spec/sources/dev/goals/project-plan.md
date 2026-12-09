@@ -323,6 +323,11 @@ are a later adoption and external-validation cohort.
 
 ## Deferred work
 
+- SBOM GitHub Action repair is deferred behind higher-value features by maintainer
+  direction. The repository workflow is disabled in GitHub and retains manual-only
+  triggers in `.github/workflows/sbom-r.yml`; its implementation and package SBOM
+  functions are preserved. Resume with diagnosis and verification of the failing
+  workflow, then explicitly re-enable it and review automatic push/PR triggers.
 - comparative experiment orchestration across worktrees
 - automated sensitivity grids
 - prompt or specification tuning

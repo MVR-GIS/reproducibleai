@@ -1,7 +1,8 @@
-on:
-  push:
-    branches: [main]
-  pull_request:
+# Temporarily disabled in GitHub; repair is deferred behind higher-value work.
+# Preserve the implementation. Re-enable and restore automatic triggers only
+# after the failure has been diagnosed and the repaired workflow verified.
+"on":
+  workflow_dispatch:
 
 name: sbom-r
 
