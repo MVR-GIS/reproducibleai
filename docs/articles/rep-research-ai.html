@@ -91,6 +91,62 @@ implementation catches up. This article explains the original purpose;
 <a href="agentic-context.html">the documentation-first guide</a> shows
 how to put it into practice.</p>
 <div class="section level3">
+<h3 id="spec-the-plane-as-you-fly-it">Spec the plane as you fly it<a class="anchor" aria-label="anchor" href="#spec-the-plane-as-you-fly-it"></a>
+</h3>
+<p>This is an evolutionary step within the Agile tradition. The <a href="https://agilemanifesto.org/" class="external-link">Agile Manifesto</a> prioritizes
+working software, collaboration, and adapting to change while still
+recognizing value in documentation. Its <a href="https://agilemanifesto.org/principles.html" class="external-link">principles</a>
+emphasize frequent delivery, learning, and technical excellence.
+Rigorous requirements and Agile iteration can serve each other.</p>
+<p><code>reproducibleai</code> uses emerging AI tools to help experts
+bring the precision of engineering requirements into short
+specification/review/build/learning loops. The aim is to preserve
+scientific reasoning while reducing the clerical burden of keeping it
+current. Review only what is needed to govern the next useful increment;
+do not spend years documenting the whole system before coding or require
+every scaffold artifact to be populated. Stable goals and known
+constraints guide development while detailed requirements evolve with
+feedback.</p>
+<p>Rapid prototyping belongs here: working software helps reveal what
+the next requirements amendment should express. The existing review and
+implementation workflow accommodates learning and change. For a
+scientific reviewer, the result is an inspectable record connecting the
+question, intended method, assumptions, evidence, implementation, and
+verification as they evolve.</p>
+<p>“Documentation first” describes this recurring relationship between
+intent and action, not a project-wide documentation phase. More pages
+are not progress; working increments, useful learning, and a trustworthy
+scientific record are.</p>
+</div>
+<div class="section level3">
+<h3 id="relationship-to-specification-driven-development">Relationship to specification-driven development<a class="anchor" aria-label="anchor" href="#relationship-to-specification-driven-development"></a>
+</h3>
+<p>Specification-driven development (SDD) provides a useful name for a
+shared idea: write down what should be built and why, review it, then
+derive implementation and verification from that intent. For example, <a href="https://github.com/github/spec-kit" class="external-link">GitHub Spec Kit</a> describes
+a specification, plan, tasks, and implementation sequence with review
+between steps. That resemblance does not establish identical
+architectures or a universal industry standard for the whole development
+lifecycle.</p>
+<p><code>reproducibleai</code> emphasizes helping domain experts author
+the specification itself. An expert may need help making a formula’s
+source, physical units, assumptions, applicability limits, and failure
+behavior explicit before anyone can judge whether code implements the
+right method. The package organizes that knowledge in maintained
+repository artifacts; an external agent platform can help draft them and
+execute work within the accepted boundaries. This emphasis is relevant
+across scientific domains and organizations, not only geospatial work or
+a particular agency. It is not a claim that other SDD tools cannot
+support scientific work.</p>
+<p>For instruction discovery, the strategy is to use the open <a href="https://agents.md/" class="external-link">AGENTS.md format</a>, stewarded by the Linux
+Foundation’s Agentic AI Foundation, and favor platforms that support it
+natively. Keep one governing specification as tools evolve. Platform
+adoption is encouraging; cross-platform loading and adherence still
+require inspection. The <a href="agentic-context.html#using-the-specification-across-agent-platforms">practical
+guide</a> explains that boundary and why platform-specific adapters
+remain exceptional.</p>
+</div>
+<div class="section level3">
 <h3 id="the-reproducibility-problem-did-not-begin-with-ai">The reproducibility problem did not begin with AI<a class="anchor" aria-label="anchor" href="#the-reproducibility-problem-did-not-begin-with-ai"></a>
 </h3>
 <p>Reproducible research has transformed scientific computing. Modern
@@ -572,6 +628,33 @@ communicates what its authors intended.</p></li>
 projects should inform governance patterns before those patterns are
 generalized into tooling.</p></li>
 </ol>
+</div>
+<div class="section level2">
+<h2 id="what-the-tooling-establishes-today">What the tooling establishes today<a class="anchor" aria-label="anchor" href="#what-the-tooling-establishes-today"></a>
+</h2>
+<p>Core scaffolding, migration/update planning and application,
+validation, and book-maintenance functions make no AI-service calls and
+need no AI credentials. Humans can maintain and review the text
+directly. Optional book rendering needs Quarto and its documented
+dependencies; scaffold-update application needs Git. Live routing
+evaluation separately requires a configured Codex CLI and authorized
+service access. Installing this package does not install those external
+tools or provide an agent service.</p>
+<p>Evidence has distinct meanings. Scaffold validation checks selected
+structure and seed changes; <code><a href="../reference/check_context_evidence.html">check_context_evidence()</a></code> checks
+declared links, local source hashes, metadata, and review states.
+Neither finds every claim or judges whether a reference supports it.
+Book freshness checks inputs and rendered output, not scientific
+correctness. A live agent trial observes a bounded task; it does not
+establish universal compliance. Human comprehension and observed agent
+behavior remain separate results.</p>
+<p>Helping detect and resolve specification/implementation drift remains
+a core requirement. General semantic conformance tooling is not yet
+implemented; current change signals support expert/agent review rather
+than replacing it. The <a href="agentic-context.html#keep-implementation-aligned-when-the-spec-changes">guide</a>
+describes the current reconciliation procedure, and the <a href="../spec/index.html">specification book</a> exposes the maintained
+requirements and remaining gaps. No scientific-validity or productivity
+guarantee follows from passing these checks.</p>
 </div>
 <div class="section level2">
 <h2 id="an-applied-experiment">An applied experiment<a class="anchor" aria-label="anchor" href="#an-applied-experiment"></a>

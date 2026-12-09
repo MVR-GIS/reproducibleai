@@ -10,7 +10,10 @@ This package helps experts author authoritative written specifications for
 scientific-grade agentic development. Expert-reviewed specifications govern
 design, implementation, tests, verification, and derived documentation. When
 intent changes, update and review the specification before implementing the
-change. An accepted spec change requires affected code and verification to catch
+change. Documentation first describes iterative Agile development: the accepted
+spec governs the next useful increment and evolves with feedback, rather than
+requiring a complete up-front project design.
+An accepted spec change requires affected code and verification to catch
 up; keep any remaining mismatch explicit. Before choosing a workflow or changing
 behavior, read **Purpose** and **Governing
 requirements and design boundaries** in `dev/goals/project-purpose.md`, then the

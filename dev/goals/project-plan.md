@@ -6,6 +6,14 @@ replacement statement of package purpose.
 
 ## Current objective
 
+**Spec the plane as you fly it:** this is iterative Agile development with
+AI-assisted specification authoring and maintenance. Specify and review the next
+useful increment, build/prototype, verify and learn, and reconcile the spec and
+affected implementation. A complete project specification or fully populated scaffold
+is not a prerequisite for starting code. This is a clarification of the existing
+approach for readers, not a new prototype procedure or tooling change. See the
+[standing description of iterative practice](project-purpose.md#iterative-specification-within-agile-development).
+
 The [documentation-first conversational workflow](../features/invisible-onboarding.md)
 governs all increments. The [file-level scaffold updater](../features/scaffold-updater.md)
 is implemented, with individually approved updates applied and verified on this
@@ -28,7 +36,21 @@ redundant Documentation first top-level link, and a same-repository Package site
 return link in the specification sidebar. Metadata/news and the source archive
 are prepared; full package checking passes. Maintain and verify the local paired
 sites with pkgdown first and the specification book second. Release preparation does not
-publish, tag, commit or push, and does not accept the unrelated SDD handoff proposals.
+publish, tag, commit or push. The maintainer accepted the documentation-only
+[SDD alignment/interoperability increment](../features/agentic-context-standard.md#sdd-alignment-and-interoperability):
+accurate public positioning and AGENTS.md-first collaborator guidance. Prefer
+native discovery as platforms converge; a reviewed thin reference for an already
+compatible platform is an exception for a demonstrated integration need.
+Automatic adapter generation, settings changes, and cross-repository adoption
+remain deferred. The
+[reconciled handoff](../checkpoints/current/spec-driven-dev-sdd-handoff.md)
+is research provenance, not standing instructions. The active
+[drift-tooling requirement](../features/requirements-and-domain-context.md#drift-detection-and-resolution)
+is preserved; its bounded design remains a separate review. The two article
+changes are implemented and rendered, with 68 local HTML link/anchor targets
+verified and no scaffold-validation errors. Keep the managed book current from
+these owners. Cross-platform agent behavior remains unassessed; no live trials,
+adapters, or package-code changes are included.
 
 The governing sequence remains: establish the target project's documentation
 framework first, elicit durable

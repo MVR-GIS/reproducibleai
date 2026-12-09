@@ -17,5 +17,10 @@ explicit in their owners. Distinguish confirmed intent, observed legacy behavior
 proposals, and unknowns. Creating a scaffold does not populate or accept those
 requirements; reuse already accepted requirements for routine work.
 
+Keep stable goals distinct from the next useful increment. Do not require all
+future requirements or every scaffold artifact to be complete before coding.
+Working increments, prototypes, and feedback inform the evolving
+spec while preserving known constraints and expert authority.
+
 Primary goals must be directly discoverable here without recovering historical
 conversations, checkpoints, or progress notes.

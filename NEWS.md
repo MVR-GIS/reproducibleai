@@ -1,5 +1,11 @@
 # reproducibleai 2026.12.8
 
+* Clarified documentation-first practice throughout public guidance, governing
+  requirements, help, and book introductions: specify and review
+  the next useful Agile increment, build/prototype, verify and learn, then
+  reconcile. A complete up-front project specification is not required. This is
+  a descriptive clarification, with no new workflow or tooling behavior.
+
 * Aligned pkgdown Articles labels with vignette titles and removed the redundant
   Documentation first top-level menu item. Added optional same-repository
   package-site backlinks for presentation 3, with explicit target validation

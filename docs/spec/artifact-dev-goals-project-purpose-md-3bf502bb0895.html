@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</span></a>
+ <span class="menu-text">SDD ecosystem research: reconciled assessment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: b68a55a47fe0175ab7a0ce4afa9135f034b99ddd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>7630e627294d01576cf0244b102ef57f2d2d8274fbd15a5a418b44226df0b095</code>.</p>
+<p>Base commit: 4b50be4d3874dedc26da028bf8ea0f70edfa60be. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>6d031e9d34f57795ecb2f1a33115a0b5fb80aafa21640efa63731e87f65110de</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -852,6 +852,12 @@ Source details
 <h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
 <p><strong>Help experts write the spec. Let the spec govern the work.</strong></p>
 <p><code>reproducibleai</code> exists to help domain experts turn their knowledge, reasoning, and authoritative sources into durable written specifications that govern scientific-grade agentic development. The expert owns the intent and accepts the specification; the tooling helps elicit, organize, question, and faithfully document it. Agentic documentation extraction enables expert authorship, and the accepted written specification drives subsequent work.</p>
+<section id="iterative-specification-within-agile-development" class="level4">
+<h4 class="anchored" data-anchor-id="iterative-specification-within-agile-development">Iterative specification within Agile development</h4>
+<p><strong>Spec the plane as you fly it.</strong> Documentation first means reviewed intent for the next useful increment, not a complete specification of the whole system before coding starts. This is an evolution within the Agile tradition: combine explicit, reviewable engineering requirements with rapid prototyping, frequent working increments, expert feedback, and adaptation. AI helps draft, organize, and maintain that rigor during short development loops; it does not make document volume a measure of progress or eliminate the cost of review.</p>
+<p>The specification evolves alongside working software. Stable purpose and known constraints provide continuity while detailed requirements develop through prototypes, useful increments, and expert feedback. The existing workflow scopes acceptance to the requested change and reuses accepted requirements; it does not call for filling every artifact or settling all future features before coding. AI-assisted authorship brings engineering precision into that ongoing work.</p>
+<p>The recurring loop is: specify the next increment -&gt; review -&gt; build or prototype -&gt; verify and learn -&gt; reconcile the spec and implementation -&gt; choose the next increment. Requirements may evolve throughout development. Adaptation preserves expert authority and known constraints; neither a large up-front requirements phase nor retrospective justification of unreviewed implementation satisfies this approach. This clarifies how to describe the existing approach; it adds no new review gate, prototype procedure, or tooling behavior.</p>
+</section>
 <section id="natural-language-instructions-are-functional-engineering-artifacts" class="level4">
 <h4 class="anchored" data-anchor-id="natural-language-instructions-are-functional-engineering-artifacts">Natural-language instructions are functional engineering artifacts</h4>
 <p>Requirements, authority rules, routing, and workflows are operational inputs to the agent loop. Their clarity, consistency, completeness, and discoverability affect which scientific meanings an agent preserves, which decisions it makes, what it implements, and how it verifies outcomes. Instruction defects can therefore propagate into scientific results even when the R code and package tests pass. Review changes to these artifacts as changes to system behavior, not merely editorial changes.</p>
@@ -909,7 +915,7 @@ Source details
 </tr>
 <tr class="even">
 <td>Document first; let accepted documentation govern implementation.</td>
-<td>Establish the framework, elicit and populate scoped requirements, and present them for human acceptance before feature implementation. Autonomous loops execute within reviewed intent. A scaffold, legacy API, plausible result, or passing tests cannot substitute for reviewed requirements. Reuse accepted requirements for routine work; review material amendments before acting.</td>
+<td>Establish the framework, elicit and populate scoped requirements, and present them for human acceptance before feature implementation. Autonomous loops execute within reviewed intent. A scaffold, legacy API, plausible result, or passing tests cannot substitute for reviewed requirements. Reuse accepted requirements for routine work; review material amendments before acting. This is a recurring Agile increment, not a project-wide up-front requirements phase.</td>
 </tr>
 <tr class="odd">
 <td>Elicit expertise through ordinary engineering conversation.</td>

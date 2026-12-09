@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</span></a>
+ <span class="menu-text">SDD ecosystem research: reconciled assessment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: b68a55a47fe0175ab7a0ce4afa9135f034b99ddd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>9e451674cf1d185c6d0ea35d68c7065f1903bfabfd95350a31506b842d344ff3</code>.</p>
+<p>Base commit: 4b50be4d3874dedc26da028bf8ea0f70edfa60be. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>cb7711085df109d6a007a19b10e6a2de658d7d825f57dce4cc728e6e704f5640</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -853,6 +853,7 @@ Source details
 </section>
 <section id="supported-journeys" class="level3">
 <h3 class="anchored" data-anchor-id="supported-journeys">Supported journeys</h3>
+<p>Each journey supports small Agile increments: review intent for the next useful change, build and verify, then reconcile findings. Prototypes inform that evolution. Setup provides the foundation; it does not require a complete up-front project design or all scaffold artifacts to be populated before code. Reuse accepted context.</p>
 <section id="new-repository" class="level4">
 <h4 class="anchored" data-anchor-id="new-repository">New repository</h4>
 <ol type="1">
@@ -944,6 +945,41 @@ Source details
 </tbody>
 </table>
 <p>These are selected software-safety claims, not scientific assertions. The tests do not establish filesystem transactionality or protection from concurrent edits during an in-progress migration. No test here certifies semantic completeness of context. Changed-source cases were previously absent despite the old test title mentioning them; both cases now have explicit regression coverage. An independent recovery review additionally exposed stale planning-time Git eligibility. A temporary-fixture reproducer confirmed deletion after <code>git rm --cached</code> for both move and remove operations; refreshed application preflight and the named regressions now reject that state before scaffold writes.</p>
+</section>
+<section id="sdd-alignment-and-interoperability" class="level3">
+<h3 class="anchored" data-anchor-id="sdd-alignment-and-interoperability">SDD alignment and interoperability</h3>
+<p><strong>Status: priorities 1–2 accepted and implemented as documentation, 2026-12-09.</strong> The maintainer approved accurate positioning and native-first interoperability guidance, with automatic adapter generation deferred. No API, template, generation, manifest, or default changes are authorized. The <a href="artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html">reconciled research</a> records provenance and dispositions; this section owns the accepted requirements. The <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html">project purpose</a> continues to govern. Market research with limited repository access is input to requirements development, not an implementation specification.</p>
+<section id="priority-1-explain-the-relationship-to-sdd-accurately" class="level4">
+<h4 class="anchored" data-anchor-id="priority-1-explain-the-relationship-to-sdd-accurately">Priority 1: explain the relationship to SDD accurately</h4>
+<p><strong>Outcome:</strong> an expert or colleague can understand why this package exists, where it overlaps with SDD tools, and which capabilities actually exist.</p>
+<p>Changes to <code>vignettes/rep-research-ai.Rmd</code> and <code>vignettes/agentic-context.Rmd</code> must:</p>
+<ul>
+<li>Introduce SDD as a useful family resemblance: expert-reviewed intent precedes design/code, with durable project context. Do not claim identical architectures, universal consensus, exclusive scientific capability, or proven productivity.</li>
+<li>Explain this package’s emphasis on expert authorship, scientific meanings, source authority, and maintained requirements governing subsequent work. Keep examples organization-neutral; geospatial science is an example.</li>
+<li>Distinguish deterministic, AI-service-independent core tooling from optional live agent evaluation and optional book rendering with external prerequisites.</li>
+<li>Describe declared-link/checksum checks, instruction-behavior observations, book freshness, and semantic conformance as different evidence. Route the remaining drift-tooling gap to its existing owner.</li>
+</ul>
+<p><strong>Acceptance:</strong> a reader can identify who accepts requirements, what happens when they change, what works without an AI service, and what current checks cannot establish. Links lead directly to current guides/owners rather than the research checkpoint. Existing purpose and scientific review obligations remain intact; speculative market claims are absent or explicitly qualified and sourced.</p>
+</section>
+<section id="priority-2-document-native-instruction-discovery-before-generating-adapters" class="level4">
+<h4 class="anchored" data-anchor-id="priority-2-document-native-instruction-discovery-before-generating-adapters">Priority 2: document native instruction discovery before generating adapters</h4>
+<p><strong>Outcome:</strong> collaborators can reuse this repository’s governing specification from a named tool/client without creating a competing specification.</p>
+<p>Extend the existing <code>vignettes/agentic-context.Rmd</code> with a concise interoperability section; keep the research crosswalk out of the normal startup route. Cover Kiro, Claude Code, and GitHub Copilot using dated primary documentation. For each, state the discovery mechanism, version/client/settings caveats, how the user can inspect loaded instructions, and the distinction between loading and following them. Do not imply that all products in an IDE use the same mechanism.</p>
+<p>The accepted strategy is convergence on <code>AGENTS.md</code>, not a growing catalog of platform adapters. Prefer native support and wait for unsupported platforms to converge rather than maintaining a parallel requirements format. A thin adapter for an already compatible platform, such as a Kiro steering reference, is an exception only when a concrete integration needs it. It must reference existing owners, preserve local instructions, and receive review of the actual diff. No adapter or settings change is applied by this increment. In Claude Code a supported import is different from a sentence asking the model to open a file; a new <code>CLAUDE.md</code> can also change native discovery. Copilot client support must be checked separately. No generic one-line pointer guarantees automatic loading, nested-rule preservation, or compliance. Cite the current <a href="https://code.claude.com/docs/en/memory">Claude documentation</a>, <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions">Copilot support documentation</a>, and <a href="https://kiro.dev/docs/steering/">Kiro steering documentation</a>.</p>
+<p><strong>Acceptance:</strong> the instructions distinguish supported native discovery, conditional fallback, and untested environments. They preserve the chain entry point -&gt; <code>AGENTS.md</code> -&gt; governing purpose/feature -&gt; expert review before implementation. No source requirements are copied into tool-specific files. They include a short check on an existing project: inspect loaded files, ask the agent to locate the owning requirement and review gate, and request a draft amendment without implementation. Record any observation with its exact tool, version, settings, and scope; an unavailable tool is unassessed. This is an optional real-project check, not a new synthetic trial or a package prerequisite.</p>
+<p>Human assessment of clarity and actual observed agent actions stay separate. Neither documentary review nor an offline test proves cross-platform compliance. No live trial, account setup, or cross-repository rollout is authorized here.</p>
+</section>
+<section id="conditional-follow-up-automate-only-a-demonstrated-entry-point-gap" class="level4">
+<h4 class="anchored" data-anchor-id="conditional-follow-up-automate-only-a-demonstrated-entry-point-gap">Conditional follow-up: automate only a demonstrated entry-point gap</h4>
+<p>Do not yet add an adapter argument to <code>use_agentic_context()</code> or create pointer files by default. Revisit only when a named collaborator/client needs a repeatable fallback that cannot be met by native discovery and the documented procedure.</p>
+<p>Any future exception must preserve the AGENTS.md-first strategy, not establish an expectation of adapters for every platform. This is not simply two extra template files: current profiles/generations and <code>agentic_update_relative()</code> support <code>AGENTS.md</code> and <code>dev/</code> paths, excluding root <code>CLAUDE.md</code> and <code>.github/copilot-instructions.md</code>. A later accepted design must choose an explicitly opt-in API, exact supported targets, ownership/inventory and update behavior, and narrowly scoped safe-path handling. It must preserve custom files, refuse collisions before any write, preserve unchanged reruns, and never widen path acceptance generally or introduce symlinks, AI calls, or silent enrollment of existing repositories. Test absent/identical/custom files, invalid/escaping/linked paths, and preservation of unrelated files. Do not silently bypass the updater by leaving generated artifacts unmanaged.</p>
+</section>
+<section id="scope-and-completion-boundaries" class="level4">
+<h4 class="anchored" data-anchor-id="scope-and-completion-boundaries">Scope and completion boundaries</h4>
+<p>These two accepted priorities are a small documentation increment, not new package capabilities. They do not displace the active <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">drift requirement and draft</a>, resume paused citation/ontology expansion, or reopen the completed <a href="artifact-dev-features-specification-book-md-5db231a6a120.html">specification-book adoption</a>. Single-file export, additional presentation work, task/skill architectures, and a new runtime remain outside this increment. Drift tooling needs its own bounded requirements/design review; standing instructions do not satisfy that requirement by themselves.</p>
+<p>Edit the named public owners, check local links and vignette rendering, and refresh affected derived sites using the existing workflows. Keep documented support and observed behavior distinct. No functional package code changes or new dependencies are expected. Refresh the local derived sites after consolidating accepted status; building does not authorize publication.</p>
+<p>The two article sources now contain the SDD relationship, current capability boundaries, AGENTS.md-first strategy, dated client guidance, and optional real-project check. Both render through pkgdown; the initial SDD increment’s 68 local HTML link/anchor targets resolved, and scaffold validation reported no errors. Source/link and rendering checks do not establish human comprehension or agent adherence. No live platform trials were run; cross-platform behavioral effectiveness remains unassessed. The managed book’s build manifest/freshness check records derived output state separately. No adapter files, settings, or package APIs were changed. The subsequent Agile wording clarification explains the existing approach; scaffold instructions and generation defaults remain unchanged.</p>
+</section>
 </section>
 <section id="related-authority" class="level3">
 <h3 class="anchored" data-anchor-id="related-authority">Related authority</h3>

@@ -11,6 +11,12 @@ is not a change in package direction. The rejected procedure was an incorrect
 translation of that purpose. The standing owner is
 `dev/goals/project-purpose.md`; this record is not a second purpose specification.
 
+The standing purpose also clarifies the increment boundary: review the next
+useful change, then build, verify, learn, and reconcile.
+This is iterative Agile practice, not complete up-front project documentation.
+This describes the existing workflow rather than introducing a new prototype
+procedure or review gate.
+
 ## Context
 
 The evidence pilot is useful but specialized. Practitioners first need to start

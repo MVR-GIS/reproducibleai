@@ -14,6 +14,31 @@ the specification; the tooling helps elicit, organize, question, and faithfully
 document it. Agentic documentation extraction enables expert authorship, and
 the accepted written specification drives subsequent work.
 
+### Iterative specification within Agile development
+
+**Spec the plane as you fly it.** Documentation first means reviewed intent for
+the next useful increment, not a complete specification of the whole system
+before coding starts. This is an evolution within the Agile tradition: combine
+explicit, reviewable engineering requirements with rapid prototyping, frequent
+working increments, expert feedback, and adaptation. AI helps draft, organize,
+and maintain that rigor during short development loops; it does not make document
+volume a measure of progress or eliminate the cost of review.
+
+The specification evolves alongside working software. Stable purpose and known
+constraints provide continuity while detailed requirements develop through
+prototypes, useful increments, and expert feedback. The existing workflow scopes
+acceptance to the requested change and reuses accepted requirements; it does not
+call for filling every artifact or settling all future features before coding.
+AI-assisted authorship brings engineering precision into that ongoing work.
+
+The recurring loop is: specify the next increment -> review -> build or prototype
+-> verify and learn -> reconcile the spec and implementation -> choose the next
+increment. Requirements may evolve throughout development. Adaptation preserves
+expert authority and known constraints; neither a large up-front requirements
+phase nor retrospective justification of unreviewed implementation satisfies
+this approach. This clarifies how to describe the existing approach; it adds no
+new review gate, prototype procedure, or tooling behavior.
+
 ### Natural-language instructions are functional engineering artifacts
 
 Requirements, authority rules, routing, and workflows are operational inputs to
@@ -121,7 +146,7 @@ feature priorities do not supersede these goals.
 | Preserve institutional knowledge, not just task results. | Capture why methods were chosen, domain meanings, authority, constraints, alternatives, and failure modes. Distinguish physical/regulatory requirements from assumptions and temporary conveniences. |
 | Rehydrate fresh sessions efficiently. | Current authoritative goals, requirements, decisions, and unfinished state must be discoverable without transcript recovery or dependence on the author's memory. Task-specific detail belongs behind direct routes; no token-saving guarantee is claimed. |
 | Use one human- and machine-readable artifact set. | Maintain robust structured natural language in the owning project artifacts. Do not duplicate it in a parallel formal specification, hidden profile, or transcript store. |
-| Document first; let accepted documentation govern implementation. | Establish the framework, elicit and populate scoped requirements, and present them for human acceptance before feature implementation. Autonomous loops execute within reviewed intent. A scaffold, legacy API, plausible result, or passing tests cannot substitute for reviewed requirements. Reuse accepted requirements for routine work; review material amendments before acting. |
+| Document first; let accepted documentation govern implementation. | Establish the framework, elicit and populate scoped requirements, and present them for human acceptance before feature implementation. Autonomous loops execute within reviewed intent. A scaffold, legacy API, plausible result, or passing tests cannot substitute for reviewed requirements. Reuse accepted requirements for routine work; review material amendments before acting. This is a recurring Agile increment, not a project-wide up-front requirements phase. |
 | Elicit expertise through ordinary engineering conversation. | The agent carries organization and drafting work while asking focused questions that close substantive gaps. Success is rigorous, reviewable requirements and recovered reasoning, not minimum question counts or immediate code delivery. |
 | Recover useful engineering rigor without ceremony. | Record operational boundaries, invariants, authority, unresolved decisions, and concrete acceptance examples when they constrain the work. Every artifact or rule must earn its maintenance/context cost through session recovery or institutional-knowledge preservation. |
 | Keep requirements ownership separate from execution capability. | Define authoritative outcomes, constraints, and context. Delegate implementation methods to capable agent platforms within those boundaries; do not build a competing orchestration/runtime system or prescribe their execution skills without a demonstrated requirement. |

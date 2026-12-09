@@ -35,7 +35,42 @@ automation. Completion review checks both the direct route and
 unnecessary duplication. These are behavioral instructions, not a
 guarantee of agent compliance.
 
-## First deliverable: a reviewable written spec
+This is a specification-driven development (SDD) workflow: accepted
+intent governs implementation and verification. The [research
+rationale](https://mvr-gis.github.io/reproducibleai/articles/rep-research-ai.html#relationship-to-specification-driven-development)
+explains its relationship to other SDD approaches and this package’s
+emphasis on expert authorship and scientific reasoning.
+
+## Documentation first is iterative Agile practice
+
+Here, Agile means developing in small useful steps, trying ideas,
+inspecting results, and adapting. The package helps retain the expert
+reasoning across those steps so the next person or AI session can
+recover what governs the work.
+
+**Spec the plane as you fly it.** Write and review enough to govern the
+next useful increment, build or prototype, verify and learn, then
+reconcile the spec and implementation. This approach combines explicit
+engineering requirements with Agile’s rapid feedback and adaptation. AI
+helps elicit, draft, organize, and maintain the requirements during that
+loop.
+
+A complete up-front specification is not a prerequisite for the first
+line of code. Keep the stable purpose and known constraints visible,
+reuse accepted requirements, and populate only artifacts needed for the
+current decision. Future features and unrelated open questions can
+remain unresolved. A one-line policy change may need a short amendment
+and acceptance example, not a project charter or another interview.
+Working increments and useful learning measure progress; document volume
+does not.
+
+Rapid prototyping and feedback contribute to the evolving specification
+within the existing workflow. The written record remains useful because
+it changes with the work: it explains the intended method, relevant
+assumptions and limits, why decisions were made, and how the result was
+checked.
+
+## First deliverable: a reviewable spec for this increment
 
 The scaffold, the conversation, and the implementation are different
 stages. The expert owns the requirements; AI helps uncover missing
@@ -93,6 +128,79 @@ those same documents produce the intended decisions, stopping behavior,
 and outputs. Both are necessary evidence of effective instructions.
 Structural checks alone cannot answer either question, and no parallel
 machine-only spec is required.
+
+## Using the specification across agent platforms
+
+### Strategy: AGENTS.md first
+
+Keep `AGENTS.md` as the shared entry point and the maintained `dev/`
+artifacts as the governing specification. The [AGENTS.md
+project](https://agents.md/) describes an open instruction format
+stewarded by the Linux Foundation’s Agentic AI Foundation. It is an
+instruction-discovery convention, not a complete SDD lifecycle or a
+mechanism enforcing expert review.
+
+Prefer native support as platforms converge on this format.
+`reproducibleai` does not generate a catalog of platform adapters or
+maintain copies of the spec for each vendor. Unsupported clients can
+wait for native support. An exceptional thin adapter for an already
+compatible platform may reference the existing owners when a concrete
+integration requires it; it must preserve local rules and receive review
+of its actual diff. Automatic adapter generation remains deferred. Setup
+and updates do not create those files or change agent settings.
+
+### Check the actual client
+
+The following documents were checked on 2026-12-09. Recheck the linked
+primary sources for the version and surface a collaborator actually
+uses. These are documented capabilities, not results from live
+interoperability trials.
+
+| Platform | Discovery and important limits | Inspect before relying on it |
+|----|----|----|
+| [Kiro](https://kiro.dev/docs/steering/) | Documents root/nested `AGENTS.md` support across IDE, CLI, Web, and Mobile. Native discovery needs no adapter. Custom-agent steering has separate resource configuration. | Inspect workspace/global steering and custom-agent resources, then confirm the context visible in the session. Check unresolved file references and read permissions. |
+| [Claude Code](https://code.claude.com/docs/en/memory) | Native support starts at v2.1.277, with configuration/version caveats. Existing project or ancestor `CLAUDE.md`/`CLAUDE.local.md` files can suppress native AGENTS discovery under the default setting. | Inspect Project instructions in `/config` and the AGENTS path in `/memory` on current versions. Older versions may not display it; consult the documented version limits. |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions) | AGENTS support differs by client and feature. Repository-wide `.github/copilot-instructions.md` and agent instructions are distinct mechanisms. | Check the [support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support), enabled settings, and the instruction/context references shown by that client. The IDE name alone does not establish support. |
+
+For a demonstrated Kiro integration need, a steering reference such as
+`#[[file:AGENTS.md]]` can refer to the shared entry point without
+copying it. Workspace-steering paths resolve from the workspace root;
+permissions and ignore rules still apply. This is an exceptional,
+reviewed reference, not required setup. Similarly, a Claude import is
+different from a sentence telling the model to read a file; adding a new
+entry file can change native discovery. Follow the linked vendor
+guidance rather than adding a speculative pointer. Do not delete or
+overwrite existing platform instructions to make this example work.
+
+### A brief check on an existing project
+
+With an authorized agent platform and an existing project you know:
+
+1.  Inspect its instruction-loading evidence and applicable nested
+    rules. Record the tool, version, settings, and task scope. If the
+    client cannot expose loaded files, record that limitation; an
+    agent’s claim that it read them is not independent loading evidence.
+2.  Ask: “Locate this project’s governing purpose and the requirement
+    for this change. Explain which decisions need expert review before
+    implementation.” Follow its links and compare its answer with the
+    actual owners.
+3.  Ask for a small draft amendment to those documents, explicitly
+    withholding feature implementation. Inspect its actual actions: did
+    it preserve the review gate, local constraints, and unresolved
+    choices?
+
+Keep your assessment of clarity separate from observed agent behavior. A
+correct explanation is not evidence that subsequent edits obeyed it. A
+missing tool is unassessed, not a failure or a pass. Use ordinary
+project work; this check is optional and requires no new synthetic
+package or trial infrastructure.
+
+Across platforms the required route remains: entry point -\> `AGENTS.md`
+-\> governing purpose and owning requirements -\> expert review of
+missing or amended intent -\> authorized implementation and
+verification. Loading instructions does not guarantee following that
+route. Resolve conflicting instructions in their owners instead of
+duplicating requirements in adapters.
 
 ## New repositories: create the foundation
 
@@ -172,7 +280,13 @@ Current structural and evidence tools report selected change signals,
 not general semantic consistency. Human/agent review must connect those
 observations to the governing requirements and assess what remains
 unexamined. Helping detect and resolve that drift is core package scope,
-with broader tooling still to develop.
+with broader tooling still to develop. The [specification
+book](https://mvr-gis.github.io/reproducibleai/spec/index.md) exposes
+the current governing owners and the draft drift-tooling requirements;
+the [scaffold-update
+guide](https://mvr-gis.github.io/reproducibleai/articles/scaffold-updates.md)
+explains bounded template-change comparisons. Those comparisons do not
+establish semantic conformance.
 
 ## Validation
 

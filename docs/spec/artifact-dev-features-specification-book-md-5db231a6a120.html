@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</span></a>
+ <span class="menu-text">SDD ecosystem research: reconciled assessment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: b68a55a47fe0175ab7a0ce4afa9135f034b99ddd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>fb315f9d08d88a2413ea31999960838717a257dde2433bc2ca2856134ead5f05</code>.</p>
+<p>Base commit: 4b50be4d3874dedc26da028bf8ea0f70edfa60be. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>dc25c435258032bc7b96afce7e9dd625695233138a1a90c717ff42d7bc958ad0</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -931,6 +931,7 @@ Source details
 </tbody>
 </table>
 <p>Early-stage review is a primary use case: readers can challenge purpose, assumptions, scientific meanings, contracts, alternatives, and acceptance examples before code exists. Clear navigation should support that detailed review, not turn the book into a general-audience introduction or hide draft work behind raw downloads.</p>
+<p>Early review recurs throughout Agile development; it is not a requirement to finish the whole book or every specification before coding. The book exposes the evolving record of small reviewed increments, prototypes, working results, and subsequent amendments. Detail supports decisions and verification; document volume is not a measure of progress.</p>
 <p>The maintainer authorized coverage expansion for the second local draft. Site integration remains subsequent work: build pkgdown first, render the book into staging, validate it, then replace only the owned <code>docs/spec/</code> subtree and add navigation. <code>pkgdown::build_site()</code> has its own documented component pipeline; no assumption that every call deletes all other outputs is needed. A later pkgdown-only build can still leave a book stale. <a href="https://pkgdown.r-lib.org/reference/build_site.html">pkgdown site building</a> describes the existing pipeline.</p>
 <p>The reusable increment below is now authorized and implemented through the three setup/build/check entry points. Preserve repository customization and Standard 0.1; optional book presentation is not a new mandatory profile. CI publishing and release synchronization remain separate acceptance steps.</p>
 </section>

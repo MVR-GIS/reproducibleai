@@ -10,8 +10,10 @@ Author: Michael Dougherty [aut, cre]
 Maintainer: Michael Dougherty <Michael.P.Dougherty@usace.army.mil>
 Description: Tools and guidance to help domain experts elicit and document
   authoritative written specifications for scientific-grade AI-assisted
-  development. Expert-reviewed specifications govern design, implementation,
-  tests, and verification. Durable repository context preserves this reasoning
+  development in small, iterative Agile increments. Expert-reviewed specifications
+  govern design, implementation, tests, and verification;
+  a complete up-front project specification is not required.
+  Durable repository context preserves this reasoning
   across sessions. A versioned scaffold routes
   standing agent instructions through 'AGENTS.md' into maintained goals,
   architecture, decisions, governance, workflows, schemas, features, and concise

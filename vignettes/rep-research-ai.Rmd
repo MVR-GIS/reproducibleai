@@ -17,6 +17,61 @@ flow from the accepted specification. Changed requirements create reconciliation
 work until implementation catches up. This article explains the original purpose;
 [the documentation-first guide](agentic-context.html) shows how to put it into practice.
 
+## Spec the plane as you fly it
+
+This is an evolutionary step within the Agile tradition. The
+[Agile Manifesto](https://agilemanifesto.org/) prioritizes working software,
+collaboration, and adapting to change while still recognizing value in
+documentation. Its [principles](https://agilemanifesto.org/principles.html)
+emphasize frequent delivery, learning, and technical excellence. Rigorous
+requirements and Agile iteration can serve each other.
+
+`reproducibleai` uses emerging AI tools to help experts bring the precision of
+engineering requirements into short specification/review/build/learning loops.
+The aim is to preserve scientific reasoning while reducing the clerical burden
+of keeping it current. Review only what is needed to govern the next useful
+increment; do not spend years documenting the whole system before coding or
+require every scaffold artifact to be populated. Stable goals and known
+constraints guide development while detailed requirements evolve with feedback.
+
+Rapid prototyping belongs here: working software helps reveal what the next
+requirements amendment should express. The existing review and implementation
+workflow accommodates learning and change. For a scientific reviewer, the
+result is an inspectable record connecting the question, intended method,
+assumptions, evidence, implementation, and verification as they evolve.
+
+“Documentation first” describes this recurring relationship between intent and
+action, not a project-wide documentation phase. More pages are not progress;
+working increments, useful learning, and a trustworthy scientific record are.
+
+## Relationship to specification-driven development
+
+Specification-driven development (SDD) provides a useful name for a shared idea:
+write down what should be built and why, review it, then derive implementation
+and verification from that intent. For example,
+[GitHub Spec Kit](https://github.com/github/spec-kit) describes a specification,
+plan, tasks, and implementation sequence with review between steps.
+That resemblance does not establish identical architectures or a universal
+industry standard for the whole development lifecycle.
+
+`reproducibleai` emphasizes helping domain experts author the specification
+itself. An expert may need help making a formula's source, physical units,
+assumptions, applicability limits, and failure behavior explicit before anyone
+can judge whether code implements the right method. The package organizes that
+knowledge in maintained repository artifacts; an external agent platform can
+help draft them and execute work within the accepted boundaries. This emphasis
+is relevant across scientific domains and organizations, not only geospatial
+work or a particular agency. It is not a claim that other SDD tools cannot
+support scientific work.
+
+For instruction discovery, the strategy is to use the open
+[AGENTS.md format](https://agents.md/), stewarded by the Linux Foundation's
+Agentic AI Foundation, and favor platforms that support it natively. Keep one
+governing specification as tools evolve. Platform adoption is encouraging;
+cross-platform loading and adherence still require inspection. The
+[practical guide](agentic-context.html#using-the-specification-across-agent-platforms)
+explains that boundary and why platform-specific adapters remain exceptional.
+
 ## The reproducibility problem did not begin with AI
 
 Reproducible research has transformed scientific computing. Modern analytical projects can preserve source data, code, computational environments, parameters, tests, and derived results. Version control records how implementations change. Automated testing verifies expected behavior. Literate programming systems allow narrative, computation, and results to coexist. Yet an important part of scientific work has remained stubbornly difficult to reproduce:
@@ -347,6 +402,33 @@ Instead, the package explores tooling for making durable agentic context easier 
 6. **Test recoverability empirically.** Fresh AI sessions can be used to evaluate whether project context actually communicates what its authors intended.
 
 7. **Automate only practices that prove useful.** Real projects should inform governance patterns before those patterns are generalized into tooling.
+
+# What the tooling establishes today
+
+Core scaffolding, migration/update planning and application, validation, and
+book-maintenance functions make no AI-service calls and need no AI credentials.
+Humans can maintain and review the text directly. Optional book rendering needs
+Quarto and its documented dependencies; scaffold-update application needs Git.
+Live routing evaluation separately requires a configured Codex CLI and authorized
+service access. Installing this package does not install those external tools or
+provide an agent service.
+
+Evidence has distinct meanings. Scaffold validation checks selected structure
+and seed changes; `check_context_evidence()` checks declared links, local source
+hashes, metadata, and review states. Neither finds every claim or judges whether
+a reference supports it. Book freshness checks inputs and rendered output, not
+scientific correctness. A live agent trial observes a bounded task; it does not
+establish universal compliance. Human comprehension and observed agent behavior
+remain separate results.
+
+Helping detect and resolve specification/implementation drift remains a core
+requirement. General semantic conformance tooling is not yet implemented;
+current change signals support expert/agent review rather than replacing it.
+The [guide](agentic-context.html#keep-implementation-aligned-when-the-spec-changes)
+describes the current reconciliation procedure, and the
+[specification book](../spec/index.html) exposes the maintained requirements and
+remaining gaps. No scientific-validity or productivity guarantee follows from
+passing these checks.
 
 # An applied experiment
 

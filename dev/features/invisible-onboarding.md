@@ -17,6 +17,12 @@ those documents before implementation; accepted documentation governs later
 work. "Invisible" concerns the burden of organizing documentation, not human
 visibility or authority over requirements and design.
 
+Documentation first is scoped to the next useful Agile increment, not an entire
+project specification. Keep purpose and known constraints visible; fill only the
+owners needed for current decisions. Rapid prototypes and practical feedback
+inform the evolving specification within the existing workflow.
+The expert need not settle the final design or every future feature before code.
+
 ## First implementation
 
 The [conversational workflow](../workflows/conversational-onboarding.md) has a
@@ -25,10 +31,11 @@ It uses the existing agent's conversation and file-editing capabilities.
 No conversation listener, hidden
 profile, new runtime engine, readiness score, or new R function is needed.
 
-The initial implementation wrongly encouraged proceeding when the next action
-seemed clear and maintaining documentation while implementing. Maintainer
-feedback rejected that interpretation. The current local and seeded guidance
-requires documentation and human acceptance before feature implementation.
+The initial implementation proceeded on unreviewed design assumptions and
+treated documentation as a retrospective byproduct. Maintainer feedback rejected
+that interpretation. Local and seeded guidance now requires review of missing
+requirements for the next increment before its implementation. Maintaining and
+revising the spec during iterative development remains essential.
 
 ## Acceptance
 

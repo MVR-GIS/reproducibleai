@@ -138,6 +138,12 @@ scientific meanings, contracts, alternatives, and acceptance examples before cod
 exists. Clear navigation should support that detailed review, not turn the book
 into a general-audience introduction or hide draft work behind raw downloads.
 
+Early review recurs throughout Agile development; it is not a requirement to
+finish the whole book or every specification before coding. The book exposes
+the evolving record of small reviewed increments, prototypes, working
+results, and subsequent amendments. Detail supports decisions and verification;
+document volume is not a measure of progress.
+
 The maintainer authorized coverage expansion for the second local draft. Site
 integration remains subsequent work: build pkgdown first, render the book into
 staging, validate it, then replace only

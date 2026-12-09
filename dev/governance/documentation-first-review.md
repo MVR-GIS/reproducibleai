@@ -31,6 +31,29 @@ failure can alter scientific outcomes despite correct software execution.
 
 ## Route and action walkthrough
 
+The 2026-12-09 [descriptive clarification](../goals/project-purpose.md#iterative-specification-within-agile-development)
+explains that documentation first is an evolution within Agile: engineering
+precision, rapid prototypes, working increments, and feedback inform an evolving
+specification. It is not comprehensive up-front design. This wording introduces
+no new workflow, prototype procedure, review gate, or scaffold generation.
+Historical pilot results below are not evidence about the new description's
+comprehensibility; no new human or agent trial was run.
+
+Package-help edits change comments only: parsed expressions in the two affected
+R files match `4b50be4`. Following the existing evidence-review procedure, only
+the migration-source checksum and its revision description were refreshed after
+that review. Scaffold instructions, generation defaults, and procedures retain
+their existing behavior; new setup and unchanged reruns were checked using the
+original generation. The change explains the approach to readers rather than
+adding a feature or an instruction-effectiveness claim.
+
+README, Rd help, and pkgdown were regenerated; 182 local links/anchors across
+the homepage, three affected articles, and two help pages resolve. The offline
+evidence check has no errors and retains declared disputes/external-unchecked
+states. It also retains a checksum discrepancy for the unchanged tracked
+`tests/testthat/test-agentic-context.R`; that unrelated baseline was not refreshed.
+The managed book's normal freshness check records its derived-output state.
+
 | Case reviewed | Expected consequence of the current instructions |
 | --- | --- |
 | Clear example task inside a requirements-development pilot | Preserve the pilot's documentation deliverable. Example selection does not authorize unreviewed implementation. |

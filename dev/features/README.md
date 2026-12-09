@@ -2,6 +2,15 @@
 
 Describe cohesive user-visible or cross-cutting capabilities here when their behavior spans more than one implementation file. Link to authoritative decisions and schemas instead of duplicating them.
 
+The accepted [SDD alignment and interoperability increment](agentic-context-standard.md#sdd-alignment-and-interoperability)
+adds accurate public positioning and AGENTS.md-first collaborator guidance.
+Automatic adapter generation remains deferred; drift tooling retains its separate
+core requirement and draft scope.
+
+Specify one useful increment at a time; this is not a demand to finish every
+feature or document before coding. Reuse accepted requirements, and let working
+increments and reviewed prototypes inform the next amendment.
+
 Before implementation, write the expert's intended outcome, scope, domain
 meaning, invariants/constraints, missing or invalid-input behavior, unresolved
 choices, and concrete acceptance examples here or in linked owners. Retain

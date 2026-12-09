@@ -30,6 +30,9 @@ specification. Next help the project experts populate goals, requirements,
 domain meanings, constraints, and acceptance criteria through the seeded
 conversational workflow. Present the written spec for expert review before
 feature implementation. Code and tests then follow that accepted spec.
+Scope this review to the next useful increment, not all future requirements
+or every scaffold artifact. This is iterative Agile practice: requirements
+evolve through working increments, prototyping, feedback, and verification.
 Re-running setup does not upgrade differing repository-owned instructions;
 use plan_agentic_context_update() for an existing scaffold generation and
 plan_agentic_context_migration() for a legacy layout.

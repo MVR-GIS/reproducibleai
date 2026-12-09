@@ -1,0 +1,47 @@
+Package: reproducibleai
+Title: Reproducible AI
+Version: 2026.12.8
+Authors@R: c(
+    person("Michael", "Dougherty", , 
+           "Michael.P.Dougherty@usace.army.mil", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-1465-5927"))
+    )
+Author: Michael Dougherty [aut, cre]
+Maintainer: Michael Dougherty <Michael.P.Dougherty@usace.army.mil>
+Description: Tools and guidance to help domain experts elicit and document
+  authoritative written specifications for scientific-grade AI-assisted
+  development in small, iterative Agile increments. Expert-reviewed specifications
+  govern design, implementation, tests, and verification;
+  a complete up-front project specification is not required.
+  Durable repository context preserves this reasoning
+  across sessions. A versioned scaffold routes
+  standing agent instructions through 'AGENTS.md' into maintained goals,
+  architecture, decisions, governance, workflows, schemas, features, and concise
+  checkpoints. Structured migration plans preserve legacy content until an
+  explicitly approved application has created and validated its replacement.
+  Competency-question evaluations measure routing effectiveness across repeated
+  non-interactive Codex runs and produce durable aggregate health reports.
+  Optional offline evidence-link diagnostics report missing local references,
+  changed source checksums, and unresolved citation review metadata.
+License: CC0
+Encoding: UTF-8
+URL: https://mvr-gis.github.io/reproducibleai/
+Roxygen: list(markdown = TRUE)
+Imports:
+    jsonlite,
+    openssl,
+    yaml
+Suggests: 
+    knitr,
+    pkgdown,
+    rmarkdown,
+    renv,
+    testthat (>= 3.0.0),
+    withr,
+    xml2
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+SystemRequirements: Codex CLI (optional; required only for live
+    agentic-routing evaluation); Quarto CLI (optional; specification-book rendering only);
+    Git (required for scaffold update application; optional for inventory)
+Config/roxygen2/version: 8.1.0

@@ -12,7 +12,14 @@ This directory contains durable, repository-owned context for human and agentic 
 - `checkpoints/`: concise resumable state
 - `scripts/`: supporting development automation
 
-## Documentation first
+## Documentation first, one increment at a time
+
+Specify and review the next useful increment, build or prototype, verify and
+learn, then reconcile the spec and implementation. This is iterative Agile
+development with AI-assisted requirements authorship, not a project-wide
+up-front documentation phase. Keep purpose and known constraints clear; reuse
+accepted context and populate only artifacts needed for the current scope.
+This describes the existing workflow; it adds no new review or prototype steps.
 
 Start with `goals/README.md` and its linked purpose/requirements. Help the project
 experts express their intent in the owning artifacts, present the written spec

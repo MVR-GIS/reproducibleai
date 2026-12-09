@@ -6,6 +6,12 @@ boundaries. Read that standing owner before feature workflows. This handoff
 retains original source intent and historical progress, not the sole route to
 the project's primary goals.
 
+Historical framing below must be read through the standing purpose's
+iterative-practice requirement: this is an evolution within Agile, combining
+reviewable engineering requirements with rapid prototypes and working increments.
+It does not revive comprehensive up-front specifications or claim documentation
+has no cost. Specify/review the next increment, build and learn, then reconcile.
+
 Current priority: `dev/features/invisible-onboarding.md`. Evidence/reference work
 is paused by maintainer direction and saved in
 `dev/checkpoints/current/context-evidence-paused.md`, including the selected

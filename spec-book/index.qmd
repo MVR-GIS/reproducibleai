@@ -10,6 +10,13 @@ and maintainers who want to examine intent, assumptions, contracts, decisions,
 and evidence. It supports that discussion from the earliest stage of a project,
 while requirements are still being questioned and before implementation exists.
 
+**Spec the plane as you fly it.** This is an evolving Agile specification:
+review the next useful increment, build/prototype, verify and learn, then
+reconcile. Neither this book nor every future requirement must be complete
+before coding. Prototypes and practical feedback inform subsequent amendments.
+Detail earns its place by
+supporting decisions and verification, not by adding pages.
+
 ::: {.callout-note}
 ## A working specification, open to substantive feedback
 

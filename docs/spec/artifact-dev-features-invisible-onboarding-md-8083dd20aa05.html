@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-current-spec-driven-dev-sdd-handoff-md-5d8fd956d7d5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Handoff: Spec-Driven Development (SDD) Ecosystem Landscape, Interoperability, and Roadmap Decisions</span></a>
+ <span class="menu-text">SDD ecosystem research: reconciled assessment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: b68a55a47fe0175ab7a0ce4afa9135f034b99ddd. Working-tree change: no.</p>
-<p>Source SHA-256: <code>1aad395cb5bd9c485a70c27296a34b9cae0ba85dd81fce29343b3b65d08c9604</code>.</p>
+<p>Base commit: 4b50be4d3874dedc26da028bf8ea0f70edfa60be. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>4922b8eefd6ba50e9edc3340def12353d39d0e0f17d0806e3d29e5002845ba5d</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -856,11 +856,12 @@ Source details
 <section id="user-outcome" class="level3">
 <h3 class="anchored" data-anchor-id="user-outcome">User outcome</h3>
 <p>A practitioner develops durable design requirements through ordinary conversation. This feature serves the <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html#purpose">project’s central thesis</a>: help experts write the spec, then let the spec govern the work. Its primary deliverable is a specification the expert can understand, correct, and accept. The agent establishes the project documentation framework, elicits intent, and populates its owning artifacts first. The practitioner reviews and accepts those documents before implementation; accepted documentation governs later work. “Invisible” concerns the burden of organizing documentation, not human visibility or authority over requirements and design.</p>
+<p>Documentation first is scoped to the next useful Agile increment, not an entire project specification. Keep purpose and known constraints visible; fill only the owners needed for current decisions. Rapid prototypes and practical feedback inform the evolving specification within the existing workflow. The expert need not settle the final design or every future feature before code.</p>
 </section>
 <section id="first-implementation" class="level3">
 <h3 class="anchored" data-anchor-id="first-implementation">First implementation</h3>
 <p>The <a href="artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html">conversational workflow</a> has a discoverable route in this repository and the templates used for new scaffolds. It uses the existing agent’s conversation and file-editing capabilities. No conversation listener, hidden profile, new runtime engine, readiness score, or new R function is needed.</p>
-<p>The initial implementation wrongly encouraged proceeding when the next action seemed clear and maintaining documentation while implementing. Maintainer feedback rejected that interpretation. The current local and seeded guidance requires documentation and human acceptance before feature implementation.</p>
+<p>The initial implementation proceeded on unreviewed design assumptions and treated documentation as a retrospective byproduct. Maintainer feedback rejected that interpretation. Local and seeded guidance now requires review of missing requirements for the next increment before its implementation. Maintaining and revising the spec during iterative development remains essential.</p>
 </section>
 <section id="acceptance" class="level3">
 <h3 class="anchored" data-anchor-id="acceptance">Acceptance</h3>

@@ -33,14 +33,37 @@ concise checkpoints. Git preserves superseded history. The package can
 also measure how effectively Codex follows those routes across repeated
 isolated runs.
 
-## The documentation-first workflow
+## Documentation first, one Agile increment at a time
+
+**Spec the plane as you fly it.** Combine rigorous, reviewable
+requirements with Agile’s rapid prototyping, working increments,
+feedback, and adaptation. AI helps experts draft and maintain the
+specification as the project evolves. Specify enough to govern the next
+useful change, review it, build and learn, then update the spec and
+affected implementation. Document volume is not progress.
+
+For a scientist or engineer, that means a maintained account of the
+question, intended method, assumptions, sources, design choices, and
+verification. The agent helps turn ordinary technical conversation into
+that record, then uses the reviewed record to guide further development.
+
+This is not a long up-front requirements phase. Keep the stable purpose
+and known constraints visible, reuse accepted context, and leave future
+work open. There is no requirement to fill every scaffold artifact
+before coding. A small change can need only a short amendment and an
+acceptance example. Rapid prototyping and practical feedback inform the
+evolving spec within the existing requirements-review and implementation
+workflow.
 
 The written specification is the maintained set of project goals,
 feature requirements, domain meanings, decisions, constraints, and
 acceptance criteria. It can span linked artifacts; the framework does
 not require one giant spec.
 
-| Stage | What must exist before moving on |
+Repeat the following loop for the current increment; these are not
+project-wide phase gates.
+
+| Within each increment | What makes the next action ready |
 |----|----|
 | Establish the foundation | An accessible repository and appropriate scaffold, preserving existing work. A valid scaffold is a place to write requirements, not evidence they are ready. |
 | Help experts write the spec | Durable drafts that distinguish expert intent, source authority, observed legacy behavior, proposals, and open questions. |
