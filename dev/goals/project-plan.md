@@ -1,6 +1,6 @@
 # Project plan
 
-Current status consolidated on 2026-12-09. The standing
+Current status consolidated on 2026-12-11. The standing
 [project purpose and requirements](project-purpose.md) govern this plan.
 This file records priorities, delivery state, and remaining work; feature owners
 hold the detailed requirements, designs, and evidence.
@@ -52,17 +52,20 @@ package release are separate; no matching release tag was found in the
 This sequence does not resume paused scientific/reference work, add a new agent
 runtime, enable adapters, or authorize updates to every workspace repository.
 
-### Recommended next small increment: prevent drift during a real change
+### Dedicated drift-review experiment: closed
 
-**Proposed for maintainer review; not authorization to change fgstudio.** Use the
-existing consistency loop on one already-scoped fgstudio development change.
-Before implementation, recover the governing accepted intent and assess impact;
-before completion, show whether affected requirements, code, tests, and derived
-documentation agree, with evidence and remaining consequential questions.
-Evaluate whether that short assessment catches a meaningful omission without
-routine false alarms or unnecessary expert effort. Change reusable guidance only
-if this real use exposes a specific gap. No new package API, review engine,
-mandatory record, synthetic trial, or additional approval stage is proposed.
+**Closed by the maintainer, 2026-12-11.** The fgstudio western-junction Hydro
+qualification investigated a known scientific input question. Its measurements
+are preserved in that project's performance record; the scientific source choice
+remains separate and unresolved. This was an indirect test and did not demonstrate
+more efficient discovery of specification drift or justify further development
+time. No follow-on pilot, additional report, or bespoke drift feature is planned.
+
+Drift checking and prevention remain core goals. Continue the existing consistency
+workflow during ordinary development. Revisit guidance or routing only when an
+actual missed requirement, contradictory instruction, or unsupported change
+demonstrates a specific problem worth correcting. Do not automatically resume the
+Hydro investigation or replace this experiment with another contrived trial.
 
 ## Delivered capabilities
 
@@ -151,6 +154,7 @@ machinery is stopped, not an unfinished implementation increment to resume.
 
 | Work | Disposition and resume condition |
 | --- | --- |
+| Dedicated drift-review experiment | Closed. The western-junction measurements are preserved by fgstudio; no further trial or report is planned. Use actual failures in ordinary development to justify any narrowly scoped instruction improvement. |
 | Bespoke drift-checking machinery | Stopped. The unreleased prototype is retired; no active detector, ledger, runtime, or elaborate prompt-framework backlog. Preserve the core alignment goal through lightweight review and ordinary-use feedback. |
 | Zotero/source-traceability expansion and organizational ontology alignment | Paused. Resume with a selected source/export or parent-policy snapshot, intended access scope, and responsible review. USACE remains a configurable example. [Checkpoint](../checkpoints/current/context-evidence-paused.md). |
 | RegionalCurve feature implementation | Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. [Recovery state](../checkpoints/current/onboarding-pilot-recovery.md). |

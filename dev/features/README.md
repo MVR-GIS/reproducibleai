@@ -40,4 +40,6 @@ records the completed RegionalCurve/fgstudio book refresh. The
 [accepted drift-review direction](requirements-and-domain-context.md#drift-detection-and-resolution)
 delegates semantic assessment to the existing agent platform or human reviewer,
 with evidence-backed findings and consequential expert decisions. The unreleased
-file-change checker is retired; no new runtime or mandatory review stage is added.
+file-change checker is retired, and the dedicated follow-up experiment is closed.
+Continue ordinary specification-consistency work; no new runtime, mandatory review
+stage, or replacement pilot is planned.

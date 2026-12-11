@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: 0552ac22f011251e10658e75ce6632564494de3b. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>a0e516a39e242f7aa4423206432ca1b9e7cdf3cf86838774141351d565b35828</code>.</p>
+<p>Base commit: bb24e2f6ae2b80cf2993e5e603a072667dc6620a. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>12f5b65daf34aafb5cf0ce62a728629c5cb983ee823531e409db24cb6fef16c1</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -847,7 +847,7 @@ Source details
 </div>
 <section id="project-plan" class="level2">
 <h2 class="anchored" data-anchor-id="project-plan">Project plan</h2>
-<p>Current status consolidated on 2026-12-09. The standing <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html">project purpose and requirements</a> govern this plan. This file records priorities, delivery state, and remaining work; feature owners hold the detailed requirements, designs, and evidence.</p>
+<p>Current status consolidated on 2026-12-11. The standing <a href="artifact-dev-goals-project-purpose-md-3bf502bb0895.html">project purpose and requirements</a> govern this plan. This file records priorities, delivery state, and remaining work; feature owners hold the detailed requirements, designs, and evidence.</p>
 <section id="current-objective" class="level3">
 <h3 class="anchored" data-anchor-id="current-objective">Current objective</h3>
 <p>Use the completed tooling on real projects before adding more machinery. “Documentation first” describes the existing iterative Agile approach: specify/review the next useful increment, build or prototype, verify and learn, then reconcile. The recent wording clarification introduced no new workflow, prototype procedure, review gate, or scaffold-generation default.</p>
@@ -861,9 +861,10 @@ Source details
 <li><strong>Lightweight agent-driven drift review — accepted; bespoke machinery stopped.</strong> The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">owning requirements and prototype findings</a> focus on meaningful inconsistencies, cited evidence, uncertainty, and decisions for the expert. Native agent/human review supplies semantic interpretation; existing deterministic tools support it. The unreleased file-change checker is retired and preserved outside the package. No new runtime, mandatory ledger/report, approval stage, or detector is planned. The prototype identified a small read-only migration-planning side effect; its correction and regression are verified. Full package checking passes with zero errors, warnings, or notes, including 715 expectations, all eight vignettes, and opt-in local Quarto checks with no skips. Further feedback comes from ordinary project work.</li>
 </ol>
 <p>This sequence does not resume paused scientific/reference work, add a new agent runtime, enable adapters, or authorize updates to every workspace repository.</p>
-<section id="recommended-next-small-increment-prevent-drift-during-a-real-change" class="level4">
-<h4 class="anchored" data-anchor-id="recommended-next-small-increment-prevent-drift-during-a-real-change">Recommended next small increment: prevent drift during a real change</h4>
-<p><strong>Proposed for maintainer review; not authorization to change fgstudio.</strong> Use the existing consistency loop on one already-scoped fgstudio development change. Before implementation, recover the governing accepted intent and assess impact; before completion, show whether affected requirements, code, tests, and derived documentation agree, with evidence and remaining consequential questions. Evaluate whether that short assessment catches a meaningful omission without routine false alarms or unnecessary expert effort. Change reusable guidance only if this real use exposes a specific gap. No new package API, review engine, mandatory record, synthetic trial, or additional approval stage is proposed.</p>
+<section id="dedicated-drift-review-experiment-closed" class="level4">
+<h4 class="anchored" data-anchor-id="dedicated-drift-review-experiment-closed">Dedicated drift-review experiment: closed</h4>
+<p><strong>Closed by the maintainer, 2026-12-11.</strong> The fgstudio western-junction Hydro qualification investigated a known scientific input question. Its measurements are preserved in that project’s performance record; the scientific source choice remains separate and unresolved. This was an indirect test and did not demonstrate more efficient discovery of specification drift or justify further development time. No follow-on pilot, additional report, or bespoke drift feature is planned.</p>
+<p>Drift checking and prevention remain core goals. Continue the existing consistency workflow during ordinary development. Revisit guidance or routing only when an actual missed requirement, contradictory instruction, or unsupported change demonstrates a specific problem worth correcting. Do not automatically resume the Hydro investigation or replace this experiment with another contrived trial.</p>
 </section>
 </section>
 <section id="delivered-capabilities" class="level3">
@@ -989,38 +990,42 @@ Source details
 </thead>
 <tbody>
 <tr class="odd">
+<td>Dedicated drift-review experiment</td>
+<td>Closed. The western-junction measurements are preserved by fgstudio; no further trial or report is planned. Use actual failures in ordinary development to justify any narrowly scoped instruction improvement.</td>
+</tr>
+<tr class="even">
 <td>Bespoke drift-checking machinery</td>
 <td>Stopped. The unreleased prototype is retired; no active detector, ledger, runtime, or elaborate prompt-framework backlog. Preserve the core alignment goal through lightweight review and ordinary-use feedback.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Zotero/source-traceability expansion and organizational ontology alignment</td>
 <td>Paused. Resume with a selected source/export or parent-policy snapshot, intended access scope, and responsible review. USACE remains a configurable example. <a href="artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html">Checkpoint</a>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>RegionalCurve feature implementation</td>
 <td>Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. <a href="artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html">Recovery state</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Telemetry, route ablation, leakage, and model-sensitivity experiments</td>
 <td>Research proposals, not accepted requirements for the current runtime or an AI-service dependency. Reconcile a demonstrated need before proposing implementation; original input is in <a href="artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html">the telemetry handoff</a>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Automatic platform adapters</td>
 <td>Deferred; favor native AGENTS.md convergence. A thin reference for a compatible platform is an exceptional, specifically reviewed integration.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Additional book polish, source condensation, and single-file export</td>
 <td>Wait for ordinary-use feedback and a concrete need. Do not reopen the delivered book increment or silently alter source requirements.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Workspace-wide scaffold updates, region enrollment, or default activation</td>
 <td>Individual reviewed plans only; neither package installation nor book refresh authorizes them.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>SBOM GitHub Action repair</td>
 <td>Deferred behind higher-value features. The workflow is paused and retains manual-only triggers. Diagnose/verify the failure before explicitly re-enabling automation; package SBOM functions are preserved.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>New orchestration, automatic semantic migration/fixes, model-judge scoring, multi-turn SDK execution, and tuning grids</td>
 <td>Not accepted implementation scope. Core deterministic package functions must remain usable without an AI service.</td>
 </tr>
