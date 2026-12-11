@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: dd220482418d3af289d76950484aba97c19366a4. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>dc97508e8e6014a2940e1a9384b0c52e3d23a70e8d3f79584baa2dc7e547b521</code>.</p>
+<p>Base commit: 12dfade2faba687c3e1a789d4ea667b2c1f8ef7b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>3b799003ff21f5e2713de772536a9f7440e3135994cbe58bd8e3a26f8e401f0b</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -1409,7 +1409,55 @@ Source content
 <h4 class="anchored" data-anchor-id="package-site-navigation-and-release-integration">Package-site navigation and release integration</h4>
 <p>The maintainer requests package-centric navigation: remove the redundant Documentation first top-level pkgdown item and derive Articles labels from the current vignette titles. Prefer pkgdown’s native title-driven menu over a second manually maintained title list; retain the article groupings and the Specification book destination. Shortening is optional where a full title remains usable.</p>
 <p>For this repository, pair the specification book with the local pkgdown site. The book must show a visible <strong>Package site</strong> return link that works both from local files and under the published repository URL. Presentation 3 supports an optional <code>package_site</code> object in book.json: <code>path</code> is a repository-relative HTML index, and optional <code>label</code> defaults to Package site. Render the relative return link in the native sidebar header, preserving an existing text header. Require explicit reconciliation of other header structures rather than overwriting them. The configured target must exist inside the same repository, outside the owned book output. Validate that exact backlink against the real target during staging; do not permit arbitrary escaping links or copy the package site into the book. Record its hash as an input so a changed package homepage makes the paired book stale. Build pkgdown first, then the specification book. Without <code>package_site</code>, the existing independent-book behavior remains unchanged. No sibling repository, AI service, automatic publication or setup-default change is introduced.</p>
-<p>Release candidate <code>2026.12.8</code> has aligned metadata/news and a source archive that passes R CMD check with status OK: all 709 expectations pass, without test warnings or skips, and all eight vignettes build. Rebuild and verify pkgdown and the paired book in that order. This is software evidence; human feedback remains the maintainer’s bounded preview/adoption review and agent behavior is unassessed. Release preparation does not publish, push or tag a release, or adopt the unrelated proposed SDD handoff.</p>
+<p>The earlier <code>2026.12.8</code> release-candidate check recorded 709 passing expectations, all eight vignettes, and status OK. This is historical software evidence; current candidate verification is recorded below. Human feedback remains the maintainer’s bounded preview/adoption review and agent behavior is unassessed. Release preparation remains separate from pushing, tagging, and publication.</p>
+</section>
+</section>
+<section id="publication-neutral-footer" class="level3">
+<h3 class="anchored" data-anchor-id="publication-neutral-footer">Publication-neutral footer</h3>
+<p>Status: <strong>requirements and design accepted by the maintainer, 2026-12-11; implemented and verified; release <code>2026.12.11</code> accepted for publication</strong>.</p>
+<section id="problem-and-intended-outcome" class="level4">
+<h4 class="anchored" data-anchor-id="problem-and-intended-outcome">Problem and intended outcome</h4>
+<p>The former footer, “Local specification draft … not published”, became misleading when the owner published the same static output. Use wording that remains accurate for local previews, hosted sites, and archives, while directing readers to the source artifacts and their individual statuses.</p>
+</section>
+<section id="accepted-requirements-1" class="level4">
+<h4 class="anchored" data-anchor-id="accepted-requirements-1">Accepted requirements</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SBF-01</td>
+<td>New books in presentations 1, 2, and 3 use the footer: <strong>Working specification; source documents govern; consult each artifact status</strong>. The footer makes no claim about hosting or blanket acceptance of the included specification.</td>
+</tr>
+<tr class="even">
+<td>SBF-02</td>
+<td>Existing configured books retain their exact project-owned footer and other assets when setup or build runs. Installing a newer package does not migrate those files.</td>
+</tr>
+<tr class="odd">
+<td>SBF-03</td>
+<td>Adopt the same wording in reproducibleai’s own <code>spec-book/_quarto.yml</code> through an explicitly reviewed one-line change. Other repositories require their own reviewed adoption.</td>
+</tr>
+<tr class="even">
+<td>SBF-04</td>
+<td>Retain the existing APIs, presentation schemas, new-book default version, layouts, source authority, and publication boundaries. No hosting detection, network access, automatic publishing, or new dependency is needed.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="design-and-verification" class="level4">
+<h4 class="anchored" data-anchor-id="design-and-verification">Design and verification</h4>
+<p>Change only the <code>page-footer</code> text in the three installed <code>_quarto.yml</code> assets and this repository’s corresponding configuration. Use the ASCII punctuation shown above, also removing the damaged separator characters in two templates. The existing create-only setup already copies missing assets and preserves configured files; no R implementation or migration mechanism is needed.</p>
+<p>Update the public book article and maintained build workflow to explain the new default and explicit adoption for existing projects. Verify new setup for each presentation and reuse the existing customization/idempotence checks. Render this repository’s actual book, check the visible footer, links, and strict freshness, and review the source diff for unintended configuration changes. These checks establish presentation and preservation behavior; they do not constitute a new human-comprehension or agent-behavior trial.</p>
+<p>The maintainer accepted the checked release and authorized its signed commit, push, tag, and publication. The intentional historical-documentation deletions are included. Automated Git/Pages setup and broader presentation work remain outside this increment.</p>
+<p>New setup for each of presentations 1, 2, and 3 produces the neutral footer; repeated setup preserves all configured assets after a custom footer edit. The focused spec-book checks pass, including opt-in local Quarto checks. The <code>2026.12.11</code> source archive builds all eight vignettes and passes <code>R CMD check --no-manual</code> with zero errors, warnings, or notes. The managed book’s manifest and strict freshness check record derived-output verification separately. These are software/presentation checks; no new human or agent trial was conducted.</p>
 </section>
 </section>
 </section>
@@ -1937,7 +1985,7 @@ Source content
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Local specification draft · source documents govern · not published</p>
+<p>Working specification; source documents govern; consult each artifact status</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

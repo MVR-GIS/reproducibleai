@@ -41,6 +41,36 @@ rationale](https://mvr-gis.github.io/reproducibleai/articles/rep-research-ai.htm
 explains its relationship to other SDD approaches and this package’s
 emphasis on expert authorship and scientific reasoning.
 
+### Why didn’t you just use GitHub Spec Kit or AWS Kiro?
+
+[GitHub Spec Kit](https://github.com/github/spec-kit) and [Kiro
+specs](https://kiro.dev/docs/specs/) also support specification-driven
+work. Their existence does not establish a mismatch with scientific
+projects, and this package has not demonstrated comparative superiority.
+The reason for `reproducibleai` is its particular emphasis: help domain
+experts maintain a durable scientific specification alongside the R
+tools they already use.
+
+Scientific and engineering review must recover physical units,
+coordinate reference systems, analytical assumptions, applicability
+limits, and authoritative sources. Passing software tests alone does not
+establish that those meanings are correct. This framework keeps
+expert-reviewed intent in ordinary repository text, with `AGENTS.md`
+routing readers to its owners. Core scaffold, update, evidence-check,
+and book functions require no AI service; an expert can use them with a
+human reviewer or their chosen agent platform.
+
+The optional diagnostics have narrower claims:
+[`check_context_evidence()`](https://mvr-gis.github.io/reproducibleai/reference/check_context_evidence.md)
+checks declared links, local checksums, metadata, and review states; it
+does not establish that a source supports a claim.
+[`run_agentic_routing_evaluation()`](https://mvr-gis.github.io/reproducibleai/reference/run_agentic_routing_evaluation.md)
+can collect behavioral evidence for specified scenarios using an
+external Codex CLI, but does not prove general agent compliance or
+scientific correctness. The [research
+rationale](https://mvr-gis.github.io/reproducibleai/articles/rep-research-ai.html#relationship-to-specification-driven-development)
+explains the complementary scope in more detail.
+
 ## Documentation first is iterative Agile practice
 
 Here, Agile means developing in small useful steps, trying ideas,

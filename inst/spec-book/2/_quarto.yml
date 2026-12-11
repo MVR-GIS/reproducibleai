@@ -13,7 +13,7 @@ book:
     collapse-level: 1
   chapters:
     - index.qmd
-  page-footer: "Local specification draft Â· source documents govern Â· not published"
+  page-footer: "Working specification; source documents govern; consult each artifact status"
 
 format:
   html:

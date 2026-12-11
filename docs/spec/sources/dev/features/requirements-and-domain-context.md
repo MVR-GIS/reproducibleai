@@ -114,17 +114,7 @@ These are bounded repository-review and software observations, not a demonstrati
 that new instructions outperform native agent review or guarantee scientific
 conformance. Ordinary project use is the appropriate source of further feedback.
 
-### Retired experiment and current capability
-
-The dedicated real-project follow-up is also **closed by the maintainer,
-2026-12-11**. The fgstudio western-junction qualification produced useful local
-measurements about a known Hydro-source question, but did not demonstrate more
-efficient discovery of specification drift. It was an indirect test and did not
-justify its development cost. Domain findings remain in fgstudio's own record;
-their source-authority decision is separate. No additional report or follow-on
-pilot is planned. Ordinary development retains the existing consistency
-obligations; a concrete missed requirement or contradictory instruction, rather
-than another invented trial, should justify any future guidance correction.
+### Current capability
 
 The uncommitted `check_spec_changes()` experiment is retired. Whole-file change
 flags added review noise without establishing a meaningful discrepancy; passing

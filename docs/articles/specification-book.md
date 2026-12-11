@@ -31,8 +31,8 @@ builder does not source a project R script.
 
 This does not upgrade the repository’s AGENTS/workflows or accept its
 requirements. Package versions and scaffold generations are distinct.
-Legacy-layout migration exists separately; a general version-aware
-instruction updater is future work.
+For reviewed instruction updates, use the separate [scaffold update
+workflow](https://mvr-gis.github.io/reproducibleai/articles/scaffold-updates.md).
 
 ## Build and rebuild
 
@@ -71,6 +71,15 @@ An independent book rebuild does not require rebuilding every package
 article. These operations create local files. Remote publication and CI
 scheduling are separate choices using the project’s existing deployment
 process.
+
+New books in all three presentations use the footer “Working
+specification; source documents govern; consult each artifact status”.
+This wording applies to local previews, published sites, and archives
+without implying that every included requirement is accepted. Existing
+books retain their project-owned footer. To adopt the new text, review a
+targeted edit to `page-footer` in `spec-book/_quarto.yml`, then rebuild
+and check the book. Rerunning setup or installing a newer package does
+not replace that configuration.
 
 ## Read freshness honestly
 

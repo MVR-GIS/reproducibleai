@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reproducibleai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,8 +106,7 @@ Configuration is declarative; the builder does not source a project R
 script.</p>
 <p>This does not upgrade the repository’s AGENTS/workflows or accept its
 requirements. Package versions and scaffold generations are distinct.
-Legacy-layout migration exists separately; a general version-aware
-instruction updater is future work.</p>
+For reviewed instruction updates, use the separate <a href="scaffold-updates.html">scaffold update workflow</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="build-and-rebuild">Build and rebuild<a class="anchor" aria-label="anchor" href="#build-and-rebuild"></a>
@@ -140,6 +139,15 @@ sites need rebuilding, use their normal facilities in this order:</p>
 article. These operations create local files. Remote publication and CI
 scheduling are separate choices using the project’s existing deployment
 process.</p>
+<p>New books in all three presentations use the footer “Working
+specification; source documents govern; consult each artifact status”.
+This wording applies to local previews, published sites, and archives
+without implying that every included requirement is accepted. Existing
+books retain their project-owned footer. To adopt the new text, review a
+targeted edit to <code>page-footer</code> in
+<code>spec-book/_quarto.yml</code>, then rebuild and check the book.
+Rerunning setup or installing a newer package does not replace that
+configuration.</p>
 </div>
 <div class="section level2">
 <h2 id="read-freshness-honestly">Read freshness honestly<a class="anchor" aria-label="anchor" href="#read-freshness-honestly"></a>

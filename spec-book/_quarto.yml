@@ -12,7 +12,7 @@ website:
   sidebar:
     collapse-level: 1
   page-navigation: true
-  page-footer: "Local specification draft · source documents govern · not published"
+  page-footer: "Working specification; source documents govern; consult each artifact status"
 
 format:
   html:

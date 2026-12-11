@@ -13,11 +13,13 @@ specify/review the next useful increment, build or prototype, verify and learn,
 then reconcile. The recent wording clarification introduced no new workflow,
 prototype procedure, review gate, or scaffold-generation default.
 
-The SDD/Agile guidance and lightweight drift-review consolidation are delivered
-on main through `dd22048`. Version `2026.12.8` remains the current package source
-version. Commit/site publication and a formal tagged package release are
-separate; the 2026-12-11 assessment found no matching release tag or published
-stable GitHub release. Release preparation remains a separate next step.
+The SDD/Agile guidance, lightweight drift-review consolidation, and adoption
+status consolidation are pushed through `12dfade`. The maintainer accepted
+release `2026.12.11`, including the publication-neutral footer and intentional
+historical-documentation deletions, and authorized the signed commit/tag,
+push, and GitHub release publication. This release supersedes the untagged
+`2026.12.8` candidate. The release record is
+[v2026.12.11](https://github.com/MVR-GIS/reproducibleai/releases/tag/v2026.12.11).
 
 ## Current and next increments
 
@@ -47,24 +49,19 @@ stable GitHub release. Release preparation remains a separate next step.
    are verified. Full package checking passes with zero errors, warnings, or notes,
    including 715 expectations, all eight vignettes, and opt-in local Quarto checks
    with no skips. Further feedback comes from ordinary project work.
+4. **Publication-neutral book footer and release `2026.12.11` — accepted and verified.**
+   The [accepted requirements and design](../features/specification-book.md#publication-neutral-footer)
+   replace the misleading "not published" default in new-book templates and
+   explicitly adopt neutral wording in this repository. Existing configured
+   projects remain untouched. The `2026.12.11` source archive and release notes
+   are accepted; package checking passes with zero errors, warnings, or notes,
+   including all eight vignettes. Local site build/link/freshness evidence is
+   recorded in the managed book's manifest and external release-review files.
+   The maintainer approved tagging/publication and inclusion of the existing
+   documentation deletions; no candidate-review decision remains open.
 
 This sequence does not resume paused scientific/reference work, add a new agent
 runtime, enable adapters, or authorize updates to every workspace repository.
-
-### Dedicated drift-review experiment: closed
-
-**Closed by the maintainer, 2026-12-11.** The fgstudio western-junction Hydro
-qualification investigated a known scientific input question. Its measurements
-are preserved in that project's performance record; the scientific source choice
-remains separate and unresolved. This was an indirect test and did not demonstrate
-more efficient discovery of specification drift or justify further development
-time. No follow-on pilot, additional report, or bespoke drift feature is planned.
-
-Drift checking and prevention remain core goals. Continue the existing consistency
-workflow during ordinary development. Revisit guidance or routing only when an
-actual missed requirement, contradictory instruction, or unsupported change
-demonstrates a specific problem worth correcting. Do not automatically resume the
-Hydro investigation or replace this experiment with another contrived trial.
 
 ## Delivered capabilities
 
@@ -154,14 +151,13 @@ machinery is stopped, not an unfinished implementation increment to resume.
 
 | Work | Disposition and resume condition |
 | --- | --- |
-| Dedicated drift-review experiment | Closed. The western-junction measurements are preserved by fgstudio; no further trial or report is planned. Use actual failures in ordinary development to justify any narrowly scoped instruction improvement. |
 | Bespoke drift-checking machinery | Stopped. The unreleased prototype is retired; no active detector, ledger, runtime, or elaborate prompt-framework backlog. Preserve the core alignment goal through lightweight review and ordinary-use feedback. |
 | Zotero/source-traceability expansion and organizational ontology alignment | Paused. Resume with a selected source/export or parent-policy snapshot, intended access scope, and responsible review. USACE remains a configurable example. [Checkpoint](../checkpoints/current/context-evidence-paused.md). |
 | RegionalCurve feature implementation | Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. [Recovery state](../checkpoints/current/onboarding-pilot-recovery.md). |
 | Telemetry, route ablation, leakage, and model-sensitivity experiments | Research proposals, not accepted requirements for the current runtime or an AI-service dependency. Reconcile a demonstrated need before proposing implementation; original input is in [the telemetry handoff](../checkpoints/current/telemetry_handoff.md). |
 | Automatic platform adapters | Deferred; favor native AGENTS.md convergence. A thin reference for a compatible platform is an exceptional, specifically reviewed integration. |
 | Additional book polish, source condensation, and single-file export | Wait for ordinary-use feedback and a concrete need. Do not reopen the delivered book increment or silently alter source requirements. |
-| Reusable publishing defaults | The proven manual-publishing procedure is documented in the [book workflow](../workflows/build-specification-book.md). A publication-neutral default footer and any automated Git/Pages setup require their own reviewed requirements/design; this consolidation changes no installed templates or setup behavior. |
+| Reusable publishing defaults | The publication-neutral footer increment is delivered in release `2026.12.11`. Automated Git/Pages setup remains deferred pending a demonstrated need and separate requirements/design. The proven manual procedure remains in the [book workflow](../workflows/build-specification-book.md). |
 | Workspace-wide scaffold updates, region enrollment, or default activation | Individual reviewed plans only; neither package installation nor book refresh authorizes them. |
 | SBOM GitHub Action repair | Deferred behind higher-value features. The workflow is paused and retains manual-only triggers. Diagnose/verify the failure before explicitly re-enabling automation; package SBOM functions are preserved. |
 | New orchestration, automatic semantic migration/fixes, model-judge scoring, multi-turn SDK execution, and tuning grids | Not accepted implementation scope. Core deterministic package functions must remain usable without an AI service. |

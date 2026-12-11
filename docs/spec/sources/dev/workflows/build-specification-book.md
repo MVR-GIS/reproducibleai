@@ -127,5 +127,9 @@ The completed RegionalCurve and fgstudio adoptions use this procedure:
 Retain each artifact's draft/accepted status when hosting it. Publication does
 not accept a scientific requirement or approve implementation. Existing
 project-owned presentation assets are preserved, including footer text; inspect
-that text for the intended publication context. A publication-neutral reusable
-footer or automated publishing setup remains a separately reviewed change.
+that text for the intended publication context. New books in presentations 1,
+2, and 3 use "Working specification; source documents govern; consult each
+artifact status". Existing books need a reviewed `page-footer` edit in their
+own `spec-book/_quarto.yml` to adopt it; setup and builds preserve configured
+assets. Rebuild and check after that edit. Automated publishing setup remains
+outside this change.

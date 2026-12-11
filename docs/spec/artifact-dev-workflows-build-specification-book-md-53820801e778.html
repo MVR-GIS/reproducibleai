@@ -870,8 +870,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Source details
 </summary>
-<p>Base commit: dd220482418d3af289d76950484aba97c19366a4. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>103da4ccb3bbc2617cd35167ca9750a49c6c36518f75c4cc1431d493fb55c155</code>.</p>
+<p>Base commit: 12dfade2faba687c3e1a789d4ea667b2c1f8ef7b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>3dd5d52854881523d46600a035b1c377feb4651ae0f63dbf9287e79ceb84f166</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -920,7 +920,7 @@ Source details
 <li>For an approved <code>main:/docs</code> publishing configuration, track the generated <code>docs/</code> tree, retain <code>^docs$</code> in <code>.Rbuildignore</code>, and keep <code>docs/.nojekyll</code> at the source root. Preserve the generated book’s byte hashes across checkouts with a scoped Git attribute such as <code>docs/** -text</code>; review repository-local attributes rather than normalizing generated output. Build tools do not configure these Git or hosting settings automatically.</li>
 <li>Review the source and generated-output diff, commit the approved scope, then push when publication is authorized. GitHub Pages serves the prebuilt static site; an R/Quarto build on GitHub is unnecessary for this arrangement. Verify the Pages deployment and both hosted entry points. Remove obsolete publishing workflows or branches only within the reviewed cleanup scope.</li>
 </ol>
-<p>Retain each artifact’s draft/accepted status when hosting it. Publication does not accept a scientific requirement or approve implementation. Existing project-owned presentation assets are preserved, including footer text; inspect that text for the intended publication context. A publication-neutral reusable footer or automated publishing setup remains a separately reviewed change.</p>
+<p>Retain each artifact’s draft/accepted status when hosting it. Publication does not accept a scientific requirement or approve implementation. Existing project-owned presentation assets are preserved, including footer text; inspect that text for the intended publication context. New books in presentations 1, 2, and 3 use “Working specification; source documents govern; consult each artifact status”. Existing books need a reviewed <code>page-footer</code> edit in their own <code>spec-book/_quarto.yml</code> to adopt it; setup and builds preserve configured assets. Rebuild and check after that edit. Automated publishing setup remains outside this change.</p>
 </section>
 </section>
 </section>
@@ -1448,7 +1448,7 @@ Source details
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Local specification draft · source documents govern · not published</p>
+<p>Working specification; source documents govern; consult each artifact status</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

@@ -1,4 +1,12 @@
-# reproducibleai 2026.12.8
+# reproducibleai 2026.12.11
+
+* Made the specification-book footer accurate for local previews, published
+  sites, and archives in all three presentation templates. Existing configured
+  books retain their project-owned footer; adoption requires a reviewed edit.
+
+* Consolidated completed workspace adoption and documented manual pkgdown/book
+  publication, including protection of unrelated unfinished source snapshots.
+  Clarified the scope and limits of optional evidence and routing diagnostics.
 
 * Consolidated drift prevention around lightweight agent/human review of the
   accepted specification, implementation, and verification. Findings require

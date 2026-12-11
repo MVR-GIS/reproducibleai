@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: dd220482418d3af289d76950484aba97c19366a4. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>0891d68bf508e8795553dc5ef923e5224a7174db3a9a8544cbb41a3063c2c5ae</code>.</p>
+<p>Base commit: 12dfade2faba687c3e1a789d4ea667b2c1f8ef7b. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>742dfc48f10ffeb780013341afd8ff3f4904c3a1eb182c49bb653c9fd832f4c8</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -851,7 +851,7 @@ Source details
 <section id="current-objective" class="level3">
 <h3 class="anchored" data-anchor-id="current-objective">Current objective</h3>
 <p>Use the completed tooling on real projects before adding more machinery. “Documentation first” describes the existing iterative Agile approach: specify/review the next useful increment, build or prototype, verify and learn, then reconcile. The recent wording clarification introduced no new workflow, prototype procedure, review gate, or scaffold-generation default.</p>
-<p>The SDD/Agile guidance and lightweight drift-review consolidation are delivered on main through <code>dd22048</code>. Version <code>2026.12.8</code> remains the current package source version. Commit/site publication and a formal tagged package release are separate; the 2026-12-11 assessment found no matching release tag or published stable GitHub release. Release preparation remains a separate next step.</p>
+<p>The SDD/Agile guidance, lightweight drift-review consolidation, and adoption status consolidation are pushed through <code>12dfade</code>. The maintainer accepted release <code>2026.12.11</code>, including the publication-neutral footer and intentional historical-documentation deletions, and authorized the signed commit/tag, push, and GitHub release publication. This release supersedes the untagged <code>2026.12.8</code> candidate. The release record is <a href="https://github.com/MVR-GIS/reproducibleai/releases/tag/v2026.12.11">v2026.12.11</a>.</p>
 </section>
 <section id="current-and-next-increments" class="level3">
 <h3 class="anchored" data-anchor-id="current-and-next-increments">Current and next increments</h3>
@@ -859,13 +859,9 @@ Source details
 <li><strong>Refresh and publish the two selected project books — complete.</strong> RegionalCurve and fgstudio received the accepted presentation-3 improvements, reviewed scaffold updates, and manual local publishing configuration. RegionalCurve is published at <code>907d364</code>, with release <code>2026.12.11</code>; fgstudio is published at <code>98b5ace</code>, without a package release. The <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#implementation-and-ongoing-use">book owner</a> records build and preservation evidence. Both track locally built <code>docs/</code> with the book under <code>docs/spec/</code>, served by GitHub Pages from <code>main:/docs</code>. fgstudio’s public build uses committed application sources plus the approved publishing changes; its unrelated unfinished work remains local.</li>
 <li><strong>Evaluate through ordinary project use.</strong> The maker reviewed both refreshed books and found the format extremely helpful for drilling into existing specs. Continue with fgstudio as the active native-project priority. Further condensation, deduplication, and presentation work follow concrete feedback. Synthetic trials are not a prerequisite.</li>
 <li><strong>Lightweight agent-driven drift review — accepted; bespoke machinery stopped.</strong> The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">owning requirements and prototype findings</a> focus on meaningful inconsistencies, cited evidence, uncertainty, and decisions for the expert. Native agent/human review supplies semantic interpretation; existing deterministic tools support it. The unreleased file-change checker is retired and preserved outside the package. No new runtime, mandatory ledger/report, approval stage, or detector is planned. The prototype identified a small read-only migration-planning side effect; its correction and regression are verified. Full package checking passes with zero errors, warnings, or notes, including 715 expectations, all eight vignettes, and opt-in local Quarto checks with no skips. Further feedback comes from ordinary project work.</li>
+<li><strong>Publication-neutral book footer and release <code>2026.12.11</code> — accepted and verified.</strong> The <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#publication-neutral-footer">accepted requirements and design</a> replace the misleading “not published” default in new-book templates and explicitly adopt neutral wording in this repository. Existing configured projects remain untouched. The <code>2026.12.11</code> source archive and release notes are accepted; package checking passes with zero errors, warnings, or notes, including all eight vignettes. Local site build/link/freshness evidence is recorded in the managed book’s manifest and external release-review files. The maintainer approved tagging/publication and inclusion of the existing documentation deletions; no candidate-review decision remains open.</li>
 </ol>
 <p>This sequence does not resume paused scientific/reference work, add a new agent runtime, enable adapters, or authorize updates to every workspace repository.</p>
-<section id="dedicated-drift-review-experiment-closed" class="level4">
-<h4 class="anchored" data-anchor-id="dedicated-drift-review-experiment-closed">Dedicated drift-review experiment: closed</h4>
-<p><strong>Closed by the maintainer, 2026-12-11.</strong> The fgstudio western-junction Hydro qualification investigated a known scientific input question. Its measurements are preserved in that project’s performance record; the scientific source choice remains separate and unresolved. This was an indirect test and did not demonstrate more efficient discovery of specification drift or justify further development time. No follow-on pilot, additional report, or bespoke drift feature is planned.</p>
-<p>Drift checking and prevention remain core goals. Continue the existing consistency workflow during ordinary development. Revisit guidance or routing only when an actual missed requirement, contradictory instruction, or unsupported change demonstrates a specific problem worth correcting. Do not automatically resume the Hydro investigation or replace this experiment with another contrived trial.</p>
-</section>
 </section>
 <section id="delivered-capabilities" class="level3">
 <h3 class="anchored" data-anchor-id="delivered-capabilities">Delivered capabilities</h3>
@@ -990,46 +986,42 @@ Source details
 </thead>
 <tbody>
 <tr class="odd">
-<td>Dedicated drift-review experiment</td>
-<td>Closed. The western-junction measurements are preserved by fgstudio; no further trial or report is planned. Use actual failures in ordinary development to justify any narrowly scoped instruction improvement.</td>
-</tr>
-<tr class="even">
 <td>Bespoke drift-checking machinery</td>
 <td>Stopped. The unreleased prototype is retired; no active detector, ledger, runtime, or elaborate prompt-framework backlog. Preserve the core alignment goal through lightweight review and ordinary-use feedback.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Zotero/source-traceability expansion and organizational ontology alignment</td>
 <td>Paused. Resume with a selected source/export or parent-policy snapshot, intended access scope, and responsible review. USACE remains a configurable example. <a href="artifact-dev-checkpoints-current-context-evidence-paused-md-baac64ad6d68.html">Checkpoint</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>RegionalCurve feature implementation</td>
 <td>Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. <a href="artifact-dev-checkpoints-current-onboarding-pilot-recovery-md-51e0344ca6d9.html">Recovery state</a>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Telemetry, route ablation, leakage, and model-sensitivity experiments</td>
 <td>Research proposals, not accepted requirements for the current runtime or an AI-service dependency. Reconcile a demonstrated need before proposing implementation; original input is in <a href="artifact-dev-checkpoints-current-telemetry-handoff-md-6d21b59ee752.html">the telemetry handoff</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Automatic platform adapters</td>
 <td>Deferred; favor native AGENTS.md convergence. A thin reference for a compatible platform is an exceptional, specifically reviewed integration.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Additional book polish, source condensation, and single-file export</td>
 <td>Wait for ordinary-use feedback and a concrete need. Do not reopen the delivered book increment or silently alter source requirements.</td>
 </tr>
-<tr class="even">
-<td>Reusable publishing defaults</td>
-<td>The proven manual-publishing procedure is documented in the <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">book workflow</a>. A publication-neutral default footer and any automated Git/Pages setup require their own reviewed requirements/design; this consolidation changes no installed templates or setup behavior.</td>
-</tr>
 <tr class="odd">
+<td>Reusable publishing defaults</td>
+<td>The publication-neutral footer increment is delivered in release <code>2026.12.11</code>. Automated Git/Pages setup remains deferred pending a demonstrated need and separate requirements/design. The proven manual procedure remains in the <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">book workflow</a>.</td>
+</tr>
+<tr class="even">
 <td>Workspace-wide scaffold updates, region enrollment, or default activation</td>
 <td>Individual reviewed plans only; neither package installation nor book refresh authorizes them.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>SBOM GitHub Action repair</td>
 <td>Deferred behind higher-value features. The workflow is paused and retains manual-only triggers. Diagnose/verify the failure before explicitly re-enabling automation; package SBOM functions are preserved.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>New orchestration, automatic semantic migration/fixes, model-judge scoring, multi-turn SDK execution, and tuning grids</td>
 <td>Not accepted implementation scope. Core deterministic package functions must remain usable without an AI service.</td>
 </tr>
@@ -1562,7 +1554,7 @@ Source details
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Local specification draft · source documents govern · not published</p>
+<p>Working specification; source documents govern; consult each artifact status</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

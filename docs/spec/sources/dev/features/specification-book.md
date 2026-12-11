@@ -731,10 +731,59 @@ stale. Build pkgdown first, then the specification book. Without `package_site`,
 the existing independent-book behavior remains unchanged. No sibling repository,
 AI service, automatic publication or setup-default change is introduced.
 
-Release candidate `2026.12.8` has aligned metadata/news and a source archive that
-passes R CMD check with status OK: all 709 expectations pass, without test
-warnings or skips, and all eight vignettes build. Rebuild and verify pkgdown and
-the paired book in that order. This is software evidence; human feedback remains
-the maintainer's bounded preview/adoption review and agent behavior is unassessed.
-Release preparation does not publish, push or tag a release, or adopt the
-unrelated proposed SDD handoff.
+The earlier `2026.12.8` release-candidate check recorded 709 passing expectations,
+all eight vignettes, and status OK. This is historical software evidence;
+current candidate verification is recorded below. Human feedback remains the
+maintainer's bounded preview/adoption review and agent behavior is unassessed.
+Release preparation remains separate from pushing, tagging, and publication.
+
+## Publication-neutral footer
+
+Status: **requirements and design accepted by the maintainer, 2026-12-11;
+implemented and verified; release `2026.12.11` accepted for publication**.
+
+### Problem and intended outcome
+
+The former footer, "Local specification draft ... not published", became
+misleading when the owner published the same static output.
+Use wording that remains accurate for local previews, hosted sites, and archives,
+while directing readers to the source artifacts and their individual statuses.
+
+### Accepted requirements
+
+| ID | Requirement |
+| --- | --- |
+| SBF-01 | New books in presentations 1, 2, and 3 use the footer: **Working specification; source documents govern; consult each artifact status**. The footer makes no claim about hosting or blanket acceptance of the included specification. |
+| SBF-02 | Existing configured books retain their exact project-owned footer and other assets when setup or build runs. Installing a newer package does not migrate those files. |
+| SBF-03 | Adopt the same wording in reproducibleai's own `spec-book/_quarto.yml` through an explicitly reviewed one-line change. Other repositories require their own reviewed adoption. |
+| SBF-04 | Retain the existing APIs, presentation schemas, new-book default version, layouts, source authority, and publication boundaries. No hosting detection, network access, automatic publishing, or new dependency is needed. |
+
+### Design and verification
+
+Change only the `page-footer` text in the three installed `_quarto.yml` assets
+and this repository's corresponding configuration. Use the ASCII punctuation
+shown above, also removing the damaged separator characters in two templates.
+The existing create-only setup already copies missing assets and preserves
+configured files; no R implementation or migration mechanism is needed.
+
+Update the public book article and maintained build workflow to explain the
+new default and explicit adoption for existing projects. Verify new setup for
+each presentation and reuse the existing customization/idempotence checks.
+Render this repository's actual book, check the visible footer, links, and strict
+freshness, and review the source diff for unintended configuration changes.
+These checks establish presentation and preservation behavior; they do not
+constitute a new human-comprehension or agent-behavior trial.
+
+The maintainer accepted the checked release and authorized its signed commit,
+push, tag, and publication. The intentional historical-documentation deletions
+are included. Automated Git/Pages setup and broader presentation work remain
+outside this increment.
+
+New setup for each of presentations 1, 2, and 3 produces the neutral footer;
+repeated setup preserves all configured assets after a custom footer edit.
+The focused spec-book checks pass, including opt-in local Quarto checks.
+The `2026.12.11` source archive builds all eight vignettes and passes
+`R CMD check --no-manual` with zero errors, warnings, or notes. The managed
+book's manifest and strict freshness check record derived-output verification
+separately. These are software/presentation checks; no new human or agent trial
+was conducted.
