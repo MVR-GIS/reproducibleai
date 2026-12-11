@@ -787,3 +787,28 @@ The `2026.12.11` source archive builds all eight vignettes and passes
 book's manifest and strict freshness check record derived-output verification
 separately. These are software/presentation checks; no new human or agent trial
 was conducted.
+
+## Checkout stability and documentation maintenance
+
+Status: **accepted bounded maintenance, implemented 2026-12-11**. General
+agent-loop instructions remain unchanged. Checkout verification below is the
+completion criterion.
+
+The maintained book must survive a Git checkout with the same source and tool
+version without requiring a rebuild solely because Git converted line endings.
+Preserve exact source/output hashes rather than normalizing content inside the
+checker. This repository uses LF checkout bytes for authored specification and
+referenced package-text paths, with binary detection on directory patterns;
+all generated `docs/` output retains exact bytes. Align existing authoring files
+with that policy before building. Immutable installed scaffold catalogs/templates
+are outside this repository-local attribute change.
+
+Verify the actual managed book through temporary Git checkouts with
+`core.autocrlf` enabled and disabled. Both must remain fresh; an intentional
+requirement edit must still produce a stale input finding. Normalization must
+leave instruction wording and package behavior unchanged.
+
+The [build-and-publish workflow](../workflows/build-specification-book.md) owns
+the procedure. Retire the competing recipe in `dev/scripts/development.R` and
+route its readers to that owner. No new wrapper, audit stage, package API,
+dependency, or workspace rollout is introduced.

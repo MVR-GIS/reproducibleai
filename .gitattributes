@@ -1,2 +1,14 @@
-# Preserve specification-book output and snapshot hashes across Git checkouts.
-docs/spec/** -text
+# Stable checkout bytes for specification sources and referenced package text.
+/AGENTS.md text eol=lf
+/DESCRIPTION text eol=lf
+/README.md text eol=lf
+/NEWS.md text eol=lf
+dev/** text=auto eol=lf
+R/** text=auto eol=lf
+man/** text=auto eol=lf
+tests/** text=auto eol=lf
+vignettes/** text=auto eol=lf
+spec-book/** text=auto eol=lf
+
+# Preserve all generated site bytes, including the hashed package homepage.
+docs/** -text

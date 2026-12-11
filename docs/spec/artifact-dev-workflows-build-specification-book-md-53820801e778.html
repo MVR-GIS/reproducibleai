@@ -870,8 +870,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Source details
 </summary>
-<p>Base commit: 12dfade2faba687c3e1a789d4ea667b2c1f8ef7b. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>3dd5d52854881523d46600a035b1c377feb4651ae0f63dbf9287e79ceb84f166</code>.</p>
+<p>Base commit: 2fa2488cac2eacc29037756804cfa0ce872819ff. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>f4b817088d2bce69bdb78aed0401e8f4f98b80d51b17ee9db35964969d677087</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -917,10 +917,11 @@ Source details
 <ol type="1">
 <li>Agree the publication scope before building. A book includes source snapshots; keeping an original file out of a commit does not keep its unfinished content out of a book rendered from the working tree. With unrelated ongoing work, retain a local preview and build the public site from committed sources plus only the approved changes in an isolated checkout. Do not reset or stash the user’s working changes to obtain that baseline.</li>
 <li>Build pkgdown, then the nested <code>docs/spec</code> output, and run the strict book check shown above. Verify package/book navigation and local links. Freshness applies to the build’s source state, which may differ from another checkout.</li>
-<li>For an approved <code>main:/docs</code> publishing configuration, track the generated <code>docs/</code> tree, retain <code>^docs$</code> in <code>.Rbuildignore</code>, and keep <code>docs/.nojekyll</code> at the source root. Preserve the generated book’s byte hashes across checkouts with a scoped Git attribute such as <code>docs/** -text</code>; review repository-local attributes rather than normalizing generated output. Build tools do not configure these Git or hosting settings automatically.</li>
+<li>For an approved <code>main:/docs</code> publishing configuration, track the generated <code>docs/</code> tree, retain <code>^docs$</code> in <code>.Rbuildignore</code>, and keep <code>docs/.nojekyll</code> at the source root. Preserve the generated book’s byte hashes across checkouts with a scoped Git attribute such as <code>docs/** -text</code>; review repository-local attributes rather than normalizing generated output. Build tools do not configure these Git or hosting settings automatically. In this repository, <code>.gitattributes</code> sets LF checkouts for specification sources and referenced package text, and preserves all generated <code>docs/</code> bytes with <code>-text</code>. Keep authoring files consistent with that LF policy before rendering; changing attributes alone does not rewrite an existing working tree. Exact-byte checks remain unchanged. For a newly referenced text path outside the covered patterns, review its checkout-byte policy before publication. Verify maintenance changes with a checkout round trip; a clean checkout should stay fresh, while a genuine input edit must report stale. Other repositories retain their own reviewed attribute policies.</li>
 <li>Review the source and generated-output diff, commit the approved scope, then push when publication is authorized. GitHub Pages serves the prebuilt static site; an R/Quarto build on GitHub is unnecessary for this arrangement. Verify the Pages deployment and both hosted entry points. Remove obsolete publishing workflows or branches only within the reviewed cleanup scope.</li>
 </ol>
 <p>Retain each artifact’s draft/accepted status when hosting it. Publication does not accept a scientific requirement or approve implementation. Existing project-owned presentation assets are preserved, including footer text; inspect that text for the intended publication context. New books in presentations 1, 2, and 3 use “Working specification; source documents govern; consult each artifact status”. Existing books need a reviewed <code>page-footer</code> edit in their own <code>spec-book/_quarto.yml</code> to adopt it; setup and builds preserve configured assets. Rebuild and check after that edit. Automated publishing setup remains outside this change.</p>
+<p>This is the maintained documentation-build procedure for the package. <code>dev/scripts/development.R</code> points here rather than duplicating its commands.</p>
 </section>
 </section>
 </section>

@@ -118,6 +118,15 @@ The completed RegionalCurve and fgstudio adoptions use this procedure:
    with a scoped Git attribute such as `docs/** -text`; review repository-local
    attributes rather than normalizing generated output. Build tools do not
    configure these Git or hosting settings automatically.
+   In this repository, `.gitattributes` sets LF checkouts for specification
+   sources and referenced package text, and preserves all generated `docs/`
+   bytes with `-text`. Keep authoring files consistent with that LF policy
+   before rendering; changing attributes alone does not rewrite an existing
+   working tree. Exact-byte checks remain unchanged. For a newly referenced
+   text path outside the covered patterns, review its checkout-byte policy
+   before publication. Verify maintenance changes with a checkout round trip;
+   a clean checkout should stay fresh, while a genuine input edit must report
+   stale. Other repositories retain their own reviewed attribute policies.
 4. Review the source and generated-output diff, commit the approved scope, then
    push when publication is authorized. GitHub Pages serves the prebuilt static
    site; an R/Quarto build on GitHub is unnecessary for this arrangement.
@@ -133,3 +142,6 @@ artifact status". Existing books need a reviewed `page-footer` edit in their
 own `spec-book/_quarto.yml` to adopt it; setup and builds preserve configured
 assets. Rebuild and check after that edit. Automated publishing setup remains
 outside this change.
+
+This is the maintained documentation-build procedure for the package.
+`dev/scripts/development.R` points here rather than duplicating its commands.

@@ -835,8 +835,8 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: 12dfade2faba687c3e1a789d4ea667b2c1f8ef7b. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>3b799003ff21f5e2713de772536a9f7440e3135994cbe58bd8e3a26f8e401f0b</code>.</p>
+<p>Base commit: 2fa2488cac2eacc29037756804cfa0ce872819ff. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>314d6e833afa6b54d0c817c01800a2b1374116c705c84dd0409703d532783bef</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -1459,6 +1459,13 @@ Source content
 <p>The maintainer accepted the checked release and authorized its signed commit, push, tag, and publication. The intentional historical-documentation deletions are included. Automated Git/Pages setup and broader presentation work remain outside this increment.</p>
 <p>New setup for each of presentations 1, 2, and 3 produces the neutral footer; repeated setup preserves all configured assets after a custom footer edit. The focused spec-book checks pass, including opt-in local Quarto checks. The <code>2026.12.11</code> source archive builds all eight vignettes and passes <code>R CMD check --no-manual</code> with zero errors, warnings, or notes. The managed book’s manifest and strict freshness check record derived-output verification separately. These are software/presentation checks; no new human or agent trial was conducted.</p>
 </section>
+</section>
+<section id="checkout-stability-and-documentation-maintenance" class="level3">
+<h3 class="anchored" data-anchor-id="checkout-stability-and-documentation-maintenance">Checkout stability and documentation maintenance</h3>
+<p>Status: <strong>accepted bounded maintenance, implemented 2026-12-11</strong>. General agent-loop instructions remain unchanged. Checkout verification below is the completion criterion.</p>
+<p>The maintained book must survive a Git checkout with the same source and tool version without requiring a rebuild solely because Git converted line endings. Preserve exact source/output hashes rather than normalizing content inside the checker. This repository uses LF checkout bytes for authored specification and referenced package-text paths, with binary detection on directory patterns; all generated <code>docs/</code> output retains exact bytes. Align existing authoring files with that policy before building. Immutable installed scaffold catalogs/templates are outside this repository-local attribute change.</p>
+<p>Verify the actual managed book through temporary Git checkouts with <code>core.autocrlf</code> enabled and disabled. Both must remain fresh; an intentional requirement edit must still produce a stale input finding. Normalization must leave instruction wording and package behavior unchanged.</p>
+<p>The <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">build-and-publish workflow</a> owns the procedure. Retire the competing recipe in <code>dev/scripts/development.R</code> and route its readers to that owner. No new wrapper, audit stage, package API, dependency, or workspace rollout is introduced.</p>
 </section>
 </section>
 </div>
