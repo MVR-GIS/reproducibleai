@@ -249,28 +249,31 @@ restrictions remain; technical checks do not claim new visual inspection.
 
 ## Implementation and ongoing use
 
-Current selected adoption: presentation 3 is installed in reproducibleai,
-RegionalCurve, and fgstudio. The maintainer selected the two-project refresh
-and requested pushes before subsequent project-book review. Exact six-file
-presentation diffs and isolated committed-source previews were checked before
-application; existing book introductions/configuration were checked against their
-generic source assets rather than overwriting project requirements. RegionalCurve
-is pushed at `d3accbe`, fgstudio at `ff6af81`. No scaffold upgrade or instruction
-change was needed for this presentation adoption.
+Presentation 3 is adopted in reproducibleai, RegionalCurve, and fgstudio.
+The selected two-project rollout is complete through 2026-12-11, including
+reviewed scaffold updates and manual publication. Both downstream repositories
+track locally built `docs/`, with the book nested under `docs/spec/`, and serve
+the static output through GitHub Pages from `main:/docs`. Building and remote
+publication remain distinct actions.
 
-The actual local builds are fresh: RegionalCurve has 35 sources/44 HTML pages
-and 3,401 checked local references; fgstudio has 102 sources/112 HTML pages and
-20,328 checked references. The latter includes its current local working content.
-All 41 pre-existing fgstudio changes retain their original file hashes and
-staging; only six presentation-source files were committed per repository.
-Generated `docs/` output is ignored in both projects, so no unfinished source
-snapshots were published by these pushes. No new CI/hosting was enabled. The
-earlier full RegionalCurve pkgdown render stopped at missing optional
-`kableExtra`. The maintainer has since installed it, and local availability was
-verified on 2026-12-09. Its generated homepage supports the local book backlink;
-the complete legacy article build has not been rerun. Legacy provenance stays unclassified
-where its old manifest cannot establish source origin; reading groups do not
-invent that evidence. Initial adoption/verification below is historical context.
+| Project | Completed adoption and verification |
+| --- | --- |
+| RegionalCurve | Four-file scaffold update at `85bbf67`; publication at `907d364` and release `2026.12.11`. Full pkgdown and book builds succeeded after the optional rendering dependency was installed. The book checked 45 HTML pages and 3,734 local references and was fresh at publication. Package checking reported zero errors, warnings, or notes. [Package site](https://fluvialgeomorph.github.io/RegionalCurve/) and [book](https://fluvialgeomorph.github.io/RegionalCurve/spec/). |
+| fgstudio | Publication at `98b5ace`, following reviewed scaffold and presentation adoption. The complete public build checked 22 pkgdown articles and 829 local links across 24 site pages; the book checked 111 HTML pages and 19,814 local references and was fresh against its isolated build sources. [Package site](https://fluvialgeomorph.github.io/fgstudio/) and [book](https://fluvialgeomorph.github.io/fgstudio/spec/). No package release was included. |
+
+fgstudio's 41 unrelated ongoing changes were preserved outside publication.
+Its public build used committed application sources plus the approved publishing
+changes in an isolated checkout. The fuller working-tree preview was retained
+locally. A freshness result against that unfinished working tree can differ
+from the published snapshot; inspect which source state is being reviewed.
+Excluding original files from a publishing commit alone would not protect their
+content if a generated book bundled those working sources.
+
+Legacy provenance stays unclassified where its old manifest cannot establish
+source origin; reading groups do not invent that evidence. Each project and
+book remains independent of sibling checkouts and builds. Earlier preview
+counts and local-only publishing boundaries are historical, superseded by the
+completed adoption above.
 
 After reviewing both refreshed project books, the maintainer reported that the
 format is extremely helpful for drilling into each project's existing
@@ -280,43 +283,28 @@ from human-comprehension results for other readers or observed agent behavior.
 The public API and ownership/path/freshness contracts are implemented in
 [spec-book.R](../../R/spec-book.R), with source snapshots, native Pandoc reading,
 reference records, and HTML checks in [render helpers](../../R/spec-book-render.R).
-Versioned generic assets are under `inst/spec-book/1/`; project configuration is
+Versioned generic assets are under `inst/spec-book/1/`, `2/`, and `3/`; project configuration is
 declarative JSON, and existing files are preserved on repeated setup. The
 [regressions](../../tests/testthat/test-spec-book.R) cover safe setup and output,
 freshness/inventory changes, preserved output on failure, artifact-name
 collisions, absent sibling sources, and non-execution of owner text.
 
 Follow [the maintained workflow](../workflows/build-specification-book.md).
-Adoption order is RegionalCurve for a small pkgdown check, then the active
-reproducibleai-native `fgstudio` project. `fluvgeo` is deliberately later: its
-legacy requirements-population test is different from native-project adoption.
-Protect all existing working changes. Condensation/deduplication remains separate
-source maintenance. Instruction upgrades follow the [scaffold updater](scaffold-updater.md);
-presentation adoption has the distinct boundary proposed below.
+Continue ordinary use in the active reproducibleai-native `fgstudio` project.
+`fluvgeo` remains deliberately later: its legacy requirements-population exercise
+differs from native-project adoption. Protect existing working changes and review
+each additional repository's adoption scope. Condensation/deduplication remains
+separate source maintenance. Instruction upgrades follow the
+[scaffold updater](scaffold-updater.md); presentation adoption retains its own
+reviewed configuration boundary.
 
-Local adoption verifies the same reusable API on RegionalCurve (44 HTML pages)
-and fgstudio (109 HTML pages). The latter records 43 outside-repository
-relationships without importing sibling content or adding freshness dependencies.
-Neither book loads remote scripts or styles. Baseline hashes confirm that
-pre-existing project files are unchanged except the intended build exclusion,
-pkgdown navigation, and appended maintenance instructions; fgstudio's existing
-uncommitted implementation and specification work is preserved.
-
-The package suite passes, including the opt-in local
-Quarto/Pandoc check with an absent sibling and inert owner HTML/shortcodes.
-The source archive includes all seven vignettes and passes package checking
-with no errors, warnings, or notes. These are deterministic software and
-presentation checks, not new human-comprehension or agent-effectiveness trials.
-The accepted first draft remains the human review evidence; further refinement
-comes from ordinary use on these independent project books.
-
-The maintainer reviewed the books in all three repositories and accepted the
-initial result as sufficient to move on. They get the job done for the maker;
-substantial presentation streamlining and polish are still needed for broader
-reviewer usefulness. The refinement below addresses that feedback through its
-accepted bounded implementation and the later approved presentation-3 adoption.
-The earlier feedback does not establish comprehension or agent-effectiveness
-results for other participants.
+The last full `2026.12.8` package check passed with 715 expectations, all eight
+vignettes, and opt-in local Quarto checks, with no skips, errors, warnings, or
+notes. The checks include absent sibling sources and inert owner HTML/shortcodes.
+This is recorded software/presentation evidence, not a new run at each status
+consolidation or a human-comprehension or agent-effectiveness trial. The
+maintainer's accepted previews and positive maker-use feedback remain bounded
+human evidence. Further refinement follows ordinary project use.
 
 ## Proposed refinement: distinguish reader guidance from source content
 

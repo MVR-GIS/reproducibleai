@@ -115,6 +115,34 @@ guarantee of agent compliance.</p>
 intent governs implementation and verification. The <a href="rep-research-ai.html#relationship-to-specification-driven-development">research
 rationale</a> explains its relationship to other SDD approaches and this
 package’s emphasis on expert authorship and scientific reasoning.</p>
+<div class="section level3">
+<h3 id="why-didnt-you-just-use-github-spec-kit-or-aws-kiro">Why didn’t you just use GitHub Spec Kit or AWS Kiro?<a class="anchor" aria-label="anchor" href="#why-didnt-you-just-use-github-spec-kit-or-aws-kiro"></a>
+</h3>
+<p><a href="https://github.com/github/spec-kit" class="external-link">GitHub Spec Kit</a> and
+<a href="https://kiro.dev/docs/specs/" class="external-link">Kiro specs</a> also support
+specification-driven work. Their existence does not establish a mismatch
+with scientific projects, and this package has not demonstrated
+comparative superiority. The reason for <code>reproducibleai</code> is
+its particular emphasis: help domain experts maintain a durable
+scientific specification alongside the R tools they already use.</p>
+<p>Scientific and engineering review must recover physical units,
+coordinate reference systems, analytical assumptions, applicability
+limits, and authoritative sources. Passing software tests alone does not
+establish that those meanings are correct. This framework keeps
+expert-reviewed intent in ordinary repository text, with
+<code>AGENTS.md</code> routing readers to its owners. Core scaffold,
+update, evidence-check, and book functions require no AI service; an
+expert can use them with a human reviewer or their chosen agent
+platform.</p>
+<p>The optional diagnostics have narrower claims:
+<code><a href="../reference/check_context_evidence.html">check_context_evidence()</a></code> checks declared links, local
+checksums, metadata, and review states; it does not establish that a
+source supports a claim. <code><a href="../reference/run_agentic_routing_evaluation.html">run_agentic_routing_evaluation()</a></code>
+can collect behavioral evidence for specified scenarios using an
+external Codex CLI, but does not prove general agent compliance or
+scientific correctness. The <a href="rep-research-ai.html#relationship-to-specification-driven-development">research
+rationale</a> explains the complementary scope in more detail.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="documentation-first-is-iterative-agile-practice">Documentation first is iterative Agile practice<a class="anchor" aria-label="anchor" href="#documentation-first-is-iterative-agile-practice"></a>

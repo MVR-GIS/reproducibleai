@@ -94,7 +94,38 @@ records can identify the original locator and what
 is not assessed; supply a hosted URL only when verified against that repository.
 Do not copy outside the target or invent a URL for an uncommitted-only document.
 
-The local book can be served with the existing package site when its owner
-chooses to publish. Building is not remote publication. CI, external hosting,
+The book can be served with the existing package site when its owner chooses
+to publish. Building is not remote publication. Hosting configuration,
 workspace-wide rollout, and version-aware instruction upgrades require their
 own scope and review; no synthetic trial is a prerequisite for useful adoption.
+
+### Manual publication with pkgdown
+
+The completed RegionalCurve and fgstudio adoptions use this procedure:
+
+1. Agree the publication scope before building. A book includes source snapshots;
+   keeping an original file out of a commit does not keep its unfinished content
+   out of a book rendered from the working tree. With unrelated ongoing work,
+   retain a local preview and build the public site from committed sources plus
+   only the approved changes in an isolated checkout. Do not reset or stash the
+   user's working changes to obtain that baseline.
+2. Build pkgdown, then the nested `docs/spec` output, and run the strict book
+   check shown above. Verify package/book navigation and local links. Freshness
+   applies to the build's source state, which may differ from another checkout.
+3. For an approved `main:/docs` publishing configuration, track the generated
+   `docs/` tree, retain `^docs$` in `.Rbuildignore`, and keep `docs/.nojekyll` at
+   the source root. Preserve the generated book's byte hashes across checkouts
+   with a scoped Git attribute such as `docs/** -text`; review repository-local
+   attributes rather than normalizing generated output. Build tools do not
+   configure these Git or hosting settings automatically.
+4. Review the source and generated-output diff, commit the approved scope, then
+   push when publication is authorized. GitHub Pages serves the prebuilt static
+   site; an R/Quarto build on GitHub is unnecessary for this arrangement.
+   Verify the Pages deployment and both hosted entry points. Remove obsolete
+   publishing workflows or branches only within the reviewed cleanup scope.
+
+Retain each artifact's draft/accepted status when hosting it. Publication does
+not accept a scientific requirement or approve implementation. Existing
+project-owned presentation assets are preserved, including footer text; inspect
+that text for the intended publication context. A publication-neutral reusable
+footer or automated publishing setup remains a separately reviewed change.

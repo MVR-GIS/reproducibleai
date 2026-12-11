@@ -1,5 +1,5 @@
 {
-  "base_commit": "bb24e2f6ae2b80cf2993e5e603a072667dc6620a",
+  "base_commit": "dd220482418d3af289d76950484aba97c19366a4",
   "selected_sources": [
     "AGENTS.md",
     "dev/README.md",
@@ -75,9 +75,10 @@
   "scope": "Included dev artifacts plus AGENTS, with explicit exclusions",
   "acceptance": "Presentation only; source acceptance, implementation, and verification remain distinct",
   "dirty_tracked_files": [
-    "dev/features/README.md",
-    "dev/features/requirements-and-domain-context.md",
+    "dev/features/specification-book.md",
     "dev/goals/project-plan.md",
+    "dev/workflows/build-specification-book.md",
+    "docs/articles/agentic-context.html",
     "vignettes/agentic-context.Rmd"
   ],
   "quarto_version": "1.11.9",
@@ -123,9 +124,9 @@
     "dev/features/regional-curve-source-traceability.md": "2f8eb1b820954dcfb5035fedeaafb65fdf65a4b1f5f15a78204b22d17eed83c6",
     "dev/features/requirements-and-domain-context.md": "64b1732f0f68cfd29c519ce751a3a955fc7554ddf4464da85ef713464132aa6e",
     "dev/features/scaffold-updater.md": "3216d468eb5e8b8ad8721b415a687ac532d171ce4bd2844c87c225ed7976d648",
-    "dev/features/specification-book.md": "56670e0e79a6aa2f83c49eab335743eb3e72e72c1a6d0f27793f9b122b0821e7",
+    "dev/features/specification-book.md": "dc97508e8e6014a2940e1a9384b0c52e3d23a70e8d3f79584baa2dc7e547b521",
     "dev/goals/README.md": "4761442c07d8230e992dd705299e1265a430c949622be4d94595f80dd6ec8ee8",
-    "dev/goals/project-plan.md": "12f5b65daf34aafb5cf0ce62a728629c5cb983ee823531e409db24cb6fef16c1",
+    "dev/goals/project-plan.md": "0891d68bf508e8795553dc5ef923e5224a7174db3a9a8544cbb41a3063c2c5ae",
     "dev/goals/project-purpose.md": "f36c42ab087c9f2dc9087d2a265c90e217ae953300caa7a130dc5ae99849d9da",
     "dev/governance/README.md": "296034ec4e5dcc07678c2bd96481cbd664f51908e5c553523d3e33ef451ffcc4",
     "dev/governance/agentic-routing-health.md": "7559561e2581c0139aa98ca69e7d1bac079875ddbf3b39ab6124c9f1abb3f605",
@@ -143,7 +144,7 @@
     "dev/scripts/package-bootstrap.R": "7cc75bb958d6b5791cc7c6500acea33938f038dcdcb1eb4ccbe2373c2e2241a7",
     "dev/workflows/README.md": "0647e78c16cb74c6ccdf33b9109b04e93daf26fa337bf33d316a726f98b5b259",
     "dev/workflows/agentic-routing-evaluation.md": "3e5bdfe90c20bb0963f8d292055148244a925ee1b19e262a38234e0a560fd438",
-    "dev/workflows/build-specification-book.md": "33de3dd513b15e5e8b1ace09bdbed9e2ec0a3cff9d3bbf2d6e365233fb967674",
+    "dev/workflows/build-specification-book.md": "103da4ccb3bbc2617cd35167ca9750a49c6c36518f75c4cc1431d493fb55c155",
     "dev/workflows/check-context-evidence.md": "a86372ec0dc5b8b7d0071d83f18399a3d869a5254db6d399bfe4065038c2609c",
     "dev/workflows/complete-development-task.md": "c7346e9fd2fdcd65dae6f862a18a4d54804fa624156cea1f38ae49dd39d31f91",
     "dev/workflows/conversational-onboarding.md": "e3ae84deaecc6b8efafe37ed6d5485620cfc61d54accc9e389b163d3c1e93d3a",
@@ -639,7 +640,7 @@
       "role": "Accepted requirements/design and verified tooling; presentation 3 adopted locally",
       "rendered": true,
       "page": "artifact-dev-features-specification-book-md-5db231a6a120.html",
-      "sha256": "56670e0e79a6aa2f83c49eab335743eb3e72e72c1a6d0f27793f9b122b0821e7",
+      "sha256": "dc97508e8e6014a2940e1a9384b0c52e3d23a70e8d3f79584baa2dc7e547b521",
       "reading_group": "project",
       "_row": "dev/features/specification-book.md"
     },
@@ -661,7 +662,7 @@
       "role": "Current plan and mixed implementation/readiness states",
       "rendered": true,
       "page": "artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html",
-      "sha256": "12f5b65daf34aafb5cf0ce62a728629c5cb983ee823531e409db24cb6fef16c1",
+      "sha256": "0891d68bf508e8795553dc5ef923e5224a7174db3a9a8544cbb41a3063c2c5ae",
       "reading_group": "project",
       "_row": "dev/goals/project-plan.md"
     },
@@ -859,7 +860,7 @@
       "role": "Consult the source's explicit status; inclusion implies no acceptance or conformance",
       "rendered": true,
       "page": "artifact-dev-workflows-build-specification-book-md-53820801e778.html",
-      "sha256": "33de3dd513b15e5e8b1ace09bdbed9e2ec0a3cff9d3bbf2d6e365233fb967674",
+      "sha256": "103da4ccb3bbc2617cd35167ca9750a49c6c36518f75c4cc1431d493fb55c155",
       "reading_group": "project",
       "_row": "dev/workflows/build-specification-book.md"
     },

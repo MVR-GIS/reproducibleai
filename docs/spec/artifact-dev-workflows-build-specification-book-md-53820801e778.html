@@ -870,8 +870,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Source details
 </summary>
-<p>Base commit: bb24e2f6ae2b80cf2993e5e603a072667dc6620a. Working-tree change: no.</p>
-<p>Source SHA-256: <code>33de3dd513b15e5e8b1ace09bdbed9e2ec0a3cff9d3bbf2d6e365233fb967674</code>.</p>
+<p>Base commit: dd220482418d3af289d76950484aba97c19366a4. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>103da4ccb3bbc2617cd35167ca9750a49c6c36518f75c4cc1431d493fb55c155</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -910,7 +910,18 @@ Source details
 <section id="references-and-publication-boundaries" class="level3">
 <h3 class="anchored" data-anchor-id="references-and-publication-boundaries">References and publication boundaries</h3>
 <p>Local code/assets referenced by the included sources are bundled as exact snapshots with locators retained in provenance. Sibling-project relationships remain unbundled/unassessed reference records and never require another checkout, book, or build order. Optional <code>external_references</code> records can identify the original locator and what is not assessed; supply a hosted URL only when verified against that repository. Do not copy outside the target or invent a URL for an uncommitted-only document.</p>
-<p>The local book can be served with the existing package site when its owner chooses to publish. Building is not remote publication. CI, external hosting, workspace-wide rollout, and version-aware instruction upgrades require their own scope and review; no synthetic trial is a prerequisite for useful adoption.</p>
+<p>The book can be served with the existing package site when its owner chooses to publish. Building is not remote publication. Hosting configuration, workspace-wide rollout, and version-aware instruction upgrades require their own scope and review; no synthetic trial is a prerequisite for useful adoption.</p>
+<section id="manual-publication-with-pkgdown" class="level4">
+<h4 class="anchored" data-anchor-id="manual-publication-with-pkgdown">Manual publication with pkgdown</h4>
+<p>The completed RegionalCurve and fgstudio adoptions use this procedure:</p>
+<ol type="1">
+<li>Agree the publication scope before building. A book includes source snapshots; keeping an original file out of a commit does not keep its unfinished content out of a book rendered from the working tree. With unrelated ongoing work, retain a local preview and build the public site from committed sources plus only the approved changes in an isolated checkout. Do not reset or stash the user’s working changes to obtain that baseline.</li>
+<li>Build pkgdown, then the nested <code>docs/spec</code> output, and run the strict book check shown above. Verify package/book navigation and local links. Freshness applies to the build’s source state, which may differ from another checkout.</li>
+<li>For an approved <code>main:/docs</code> publishing configuration, track the generated <code>docs/</code> tree, retain <code>^docs$</code> in <code>.Rbuildignore</code>, and keep <code>docs/.nojekyll</code> at the source root. Preserve the generated book’s byte hashes across checkouts with a scoped Git attribute such as <code>docs/** -text</code>; review repository-local attributes rather than normalizing generated output. Build tools do not configure these Git or hosting settings automatically.</li>
+<li>Review the source and generated-output diff, commit the approved scope, then push when publication is authorized. GitHub Pages serves the prebuilt static site; an R/Quarto build on GitHub is unnecessary for this arrangement. Verify the Pages deployment and both hosted entry points. Remove obsolete publishing workflows or branches only within the reviewed cleanup scope.</li>
+</ol>
+<p>Retain each artifact’s draft/accepted status when hosting it. Publication does not accept a scientific requirement or approve implementation. Existing project-owned presentation assets are preserved, including footer text; inspect that text for the intended publication context. A publication-neutral reusable footer or automated publishing setup remains a separately reviewed change.</p>
+</section>
 </section>
 </section>
 </div>
