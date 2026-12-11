@@ -389,6 +389,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">ADR-0013: Prioritize conversational onboarding for adoption</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0014-retain-existing-completion-review-md-d40c3dacf7c8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0014: Retain existing completion review after the POC-to-maintainable assessment</span></a>
+  </div>
+</li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
@@ -837,7 +843,7 @@ Source details
 </summary>
 <p><a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.</p>
 <p>Working-tree change: yes.</p>
-<p>Source SHA-256: <code>cabb9559c88a9fb505016ebc338661492dd776ae7fd5ecf0251d2134e279a959</code>.</p>
+<p>Source SHA-256: <code>4851b189f9f0d7b6c14823387075a8f882ffa188852151e3cdc633c79b46d18f</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -970,6 +976,7 @@ Source details
 <section id="evaluation-and-feedback" class="level3">
 <h3 class="anchored" data-anchor-id="evaluation-and-feedback">Evaluation and feedback</h3>
 <ul>
+<li>The maintainer accepted the POC-to-maintainable lifecycle assessment: retain existing completion review, with no separate mandatory audit stage. <a href="artifact-dev-decisions-adr-0014-retain-existing-completion-review-md-d40c3dacf7c8.html">ADR-0014</a> records the governing sources, resolved feature-maintenance findings, evidence limits, and conditions for reconsideration. General agent-loop instructions remain unchanged.</li>
 <li>The maintainer-led RegionalCurve documentation session was useful with reasonable effort. Early paired questions were the reported friction; stale open questions prompted the implemented consolidation improvement. Its <a href="artifact-dev-features-invisible-onboarding-md-8083dd20aa05.html#maintainer-led-regionalcurve-documentation-pilot">assessment</a> records the outcome and limits.</li>
 <li>Human comprehension and observed agent behavior remain separate evidence. Neither passing software tests, positive maker feedback, nor an agent’s stated understanding proves general instruction effectiveness.</li>
 <li>The read-only migration review found an index-cache side effect, confirmed the existing fix for a known tracking defect, and dismissed consistent documentation/help edits. This supports a small correction, not a claim that new machinery or elaborate prompts outperform native review. The maintainer accepted simplification and stopped dedicated drift-checker development.</li>

@@ -158,6 +158,7 @@
       "dev/decisions/adr-0011-requirements-and-source-traceability-pilot.md": "project",
       "dev/decisions/adr-0012-offline-evidence-link-diagnostics.md": "project",
       "dev/decisions/adr-0013-conversational-onboarding.md": "project",
+      "dev/decisions/adr-0014-retain-existing-completion-review.md": "project",
       "dev/features/agentic-context-standard.md": "project",
       "dev/features/agentic-routing-evaluation.md": "project",
       "dev/features/invisible-onboarding.md": "project",

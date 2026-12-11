@@ -133,6 +133,12 @@ machinery is stopped, not an unfinished implementation increment to resume.
 
 ## Evaluation and feedback
 
+- The maintainer accepted the POC-to-maintainable lifecycle assessment:
+  retain existing completion review, with no separate mandatory audit stage.
+  [ADR-0014](../decisions/adr-0014-retain-existing-completion-review.md) records
+  the governing sources, resolved feature-maintenance findings, evidence limits,
+  and conditions for reconsideration. General agent-loop instructions remain
+  unchanged.
 - The maintainer-led RegionalCurve documentation session was useful with
   reasonable effort. Early paired questions were the reported friction; stale
   open questions prompted the implemented consolidation improvement. Its
