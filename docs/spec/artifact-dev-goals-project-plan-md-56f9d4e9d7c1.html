@@ -835,8 +835,9 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: 2fa2488cac2eacc29037756804cfa0ce872819ff. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>c5d1b67896fe25266a06dd59ce311445acebf6a8e7068439c8c64e5d319c2da8</code>.</p>
+<p><a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.</p>
+<p>Working-tree change: yes.</p>
+<p>Source SHA-256: <code>cabb9559c88a9fb505016ebc338661492dd776ae7fd5ecf0251d2134e279a959</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -861,6 +862,7 @@ Source details
 <li><strong>Lightweight agent-driven drift review — accepted; bespoke machinery stopped.</strong> The <a href="artifact-dev-features-requirements-and-domain-context-md-84fa4e6bbc12.html#drift-detection-and-resolution">owning requirements and prototype findings</a> focus on meaningful inconsistencies, cited evidence, uncertainty, and decisions for the expert. Native agent/human review supplies semantic interpretation; existing deterministic tools support it. The unreleased file-change checker is retired and preserved outside the package. No new runtime, mandatory ledger/report, approval stage, or detector is planned. The prototype identified a small read-only migration-planning side effect; its correction and regression are verified. Full package checking passes with zero errors, warnings, or notes, including 715 expectations, all eight vignettes, and opt-in local Quarto checks with no skips. Further feedback comes from ordinary project work.</li>
 <li><strong>Publication-neutral book footer and release <code>2026.12.11</code> — accepted and verified.</strong> The <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#publication-neutral-footer">accepted requirements and design</a> replace the misleading “not published” default in new-book templates and explicitly adopt neutral wording in this repository. Existing configured projects remain untouched. The <code>2026.12.11</code> source archive and release notes are accepted; package checking passes with zero errors, warnings, or notes, including all eight vignettes. Local site build/link/freshness evidence is recorded in the managed book’s manifest and external release-review files. The maintainer approved tagging/publication and inclusion of the existing documentation deletions; no candidate-review decision remains open.</li>
 <li><strong>Build-and-publish maintenance — implemented.</strong> The <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#checkout-stability-and-documentation-maintenance">book owner</a> records the repository-local checkout-byte policy and retired competing recipe. Keep general agent-loop instructions unchanged. This is a repository-local maintenance correction, with no new audit process or package behavior.</li>
+<li><strong>Build metadata review noise — implemented.</strong> <a href="artifact-dev-features-specification-book-md-5db231a6a120.html#central-build-provenance-and-stable-artifact-pages">Central build provenance</a> keeps revision/rendering context on the existing Artifact finder page with links from source pages. Preserve exact snapshots, per-source checksums and states, existing JSON provenance, and current general agent-loop instructions. This is development work after release <code>2026.12.11</code>; no new release is implied.</li>
 </ol>
 <p>This sequence does not resume paused scientific/reference work, add a new agent runtime, enable adapters, or authorize updates to every workspace repository.</p>
 </section>
@@ -1008,7 +1010,7 @@ Source details
 </tr>
 <tr class="even">
 <td>Additional book polish, source condensation, and single-file export</td>
-<td>Includes the optional consolidation of repeated build-wide provenance to reduce generated diff noise. Defer behind the accepted checkout/recipe corrections and concrete ordinary-use needs; preserve per-source traceability. Do not silently alter source requirements.</td>
+<td>Central build provenance is the accepted bounded increment above. Other polish, condensation, and export work remain deferred pending concrete ordinary-use needs; preserve per-source traceability. Do not silently alter source requirements.</td>
 </tr>
 <tr class="odd">
 <td>Reusable publishing defaults</td>

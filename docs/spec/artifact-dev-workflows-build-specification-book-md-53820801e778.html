@@ -870,8 +870,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Source details
 </summary>
-<p>Base commit: 2fa2488cac2eacc29037756804cfa0ce872819ff. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>f4b817088d2bce69bdb78aed0401e8f4f98b80d51b17ee9db35964969d677087</code>.</p>
+<p><a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.</p>
+<p>Working-tree change: yes.</p>
+<p>Source SHA-256: <code>85a073c8c0290a69d9118fb43959c4d53813876646fd08dfda64644e0cf1b8b3</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -903,7 +904,7 @@ Source details
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pkgdown<span class="sc">::</span><span class="fu">build_site</span>(path)             <span class="co"># when updating the main package site</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>reproducibleai<span class="sc">::</span><span class="fu">build_spec_book</span>(path) <span class="co"># then the owned docs/spec subtree</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>reproducibleai<span class="sc">::</span><span class="fu">check_spec_book</span>(path, <span class="at">strict =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>An independent book rebuild does not need to rebuild the entire pkgdown site. For GitHub Pages publishing from <code>main:/docs</code>, keep an empty, tracked <code>docs/.nojekyll</code> file at the publishing-source root. Pkgdown and Quarto already produce the static site; Pages must serve it without applying Jekyll/Liquid to the exact Markdown source snapshots. Preserve literal template expressions in those snapshots. After site rebuilds, confirm the marker is still present and included in the publishing commit. A marker inside <code>docs/spec</code> alone is insufficient.</p>
+<p>An independent book rebuild does not need to rebuild the entire pkgdown site. For the build’s Git revision and rendering context, follow <strong>Build provenance</strong> from any source page to the shared section on the Artifact finder page. Per-source checksums and working-tree states stay on the individual pages; the existing JSON build inputs and managed manifest retain machine-readable provenance. Build-wide revision changes alone should not rewrite source pages. For GitHub Pages publishing from <code>main:/docs</code>, keep an empty, tracked <code>docs/.nojekyll</code> file at the publishing-source root. Pkgdown and Quarto already produce the static site; Pages must serve it without applying Jekyll/Liquid to the exact Markdown source snapshots. Preserve literal template expressions in those snapshots. After site rebuilds, confirm the marker is still present and included in the publishing commit. A marker inside <code>docs/spec</code> alone is insufficient.</p>
 <p>Quarto and optional rendering packages must be installed through normal local procedures; the tooling never installs them. Rendering occurs in staging with owner-code execution disabled and local-link/source checks before promotion. Pre-existing output without the tool’s ownership manifest is not replaceable. Source directories, site roots, traversal, and escaping paths are rejected.</p>
 <p>Use fresh/stale/unassessed findings to identify changed, added, removed, or missing inputs and altered output. Preserve the cause of a failed render; a failure must not replace the preceding successful book. Reconcile source meaning through the normal expert-review loop, then rebuild. Freshness alone does not close scientific or implementation drift.</p>
 </section>

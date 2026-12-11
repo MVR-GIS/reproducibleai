@@ -64,6 +64,12 @@ push, and GitHub release publication. This release supersedes the untagged
    records the repository-local checkout-byte policy and retired competing recipe.
    Keep general agent-loop instructions unchanged. This is a repository-local
    maintenance correction, with no new audit process or package behavior.
+6. **Build metadata review noise — implemented.**
+   [Central build provenance](../features/specification-book.md#central-build-provenance-and-stable-artifact-pages)
+   keeps revision/rendering context on the existing Artifact finder page with
+   links from source pages. Preserve exact snapshots, per-source checksums and
+   states, existing JSON provenance, and current general agent-loop instructions.
+   This is development work after release `2026.12.11`; no new release is implied.
 
 This sequence does not resume paused scientific/reference work, add a new agent
 runtime, enable adapters, or authorize updates to every workspace repository.
@@ -161,7 +167,7 @@ machinery is stopped, not an unfinished implementation increment to resume.
 | RegionalCurve feature implementation | Separate project work, not a remaining reproducibleai implementation task. Premature province-curve work is preserved; Bieger unit and drainage-range concerns and draft comparison-plot requirements remain recorded. [Recovery state](../checkpoints/current/onboarding-pilot-recovery.md). |
 | Telemetry, route ablation, leakage, and model-sensitivity experiments | Research proposals, not accepted requirements for the current runtime or an AI-service dependency. Reconcile a demonstrated need before proposing implementation; original input is in [the telemetry handoff](../checkpoints/current/telemetry_handoff.md). |
 | Automatic platform adapters | Deferred; favor native AGENTS.md convergence. A thin reference for a compatible platform is an exceptional, specifically reviewed integration. |
-| Additional book polish, source condensation, and single-file export | Includes the optional consolidation of repeated build-wide provenance to reduce generated diff noise. Defer behind the accepted checkout/recipe corrections and concrete ordinary-use needs; preserve per-source traceability. Do not silently alter source requirements. |
+| Additional book polish, source condensation, and single-file export | Central build provenance is the accepted bounded increment above. Other polish, condensation, and export work remain deferred pending concrete ordinary-use needs; preserve per-source traceability. Do not silently alter source requirements. |
 | Reusable publishing defaults | The publication-neutral footer increment is delivered in release `2026.12.11`. Automated Git/Pages setup remains deferred pending a demonstrated need and separate requirements/design. The proven manual procedure remains in the [book workflow](../workflows/build-specification-book.md). |
 | Workspace-wide scaffold updates, region enrollment, or default activation | Individual reviewed plans only; neither package installation nor book refresh authorizes them. |
 | SBOM GitHub Action repair | Deferred behind higher-value features. The workflow is paused and retains manual-only triggers. Diagnose/verify the failure before explicitly re-enabling automation; package SBOM functions are preserved. |

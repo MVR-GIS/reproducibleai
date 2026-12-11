@@ -66,6 +66,11 @@ reproducibleai::check_spec_book(path, strict = TRUE)
 ```
 
 An independent book rebuild does not need to rebuild the entire pkgdown site.
+For the build's Git revision and rendering context, follow **Build provenance**
+from any source page to the shared section on the Artifact finder page.
+Per-source checksums and working-tree states stay on the individual pages;
+the existing JSON build inputs and managed manifest retain machine-readable
+provenance. Build-wide revision changes alone should not rewrite source pages.
 For GitHub Pages publishing from `main:/docs`, keep an empty, tracked
 `docs/.nojekyll` file at the publishing-source root. Pkgdown and Quarto already
 produce the static site; Pages must serve it without applying Jekyll/Liquid to

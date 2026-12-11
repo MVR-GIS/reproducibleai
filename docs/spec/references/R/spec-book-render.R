@@ -148,9 +148,11 @@ spec_book_prepare <- function(root, stage, config, version = NULL, output="docs/
       "This source defines the artifact families that organize the rest of the book. Their separate responsibilities make intent, rationale, exact contracts, procedures, and evidence inspectable."
     else paste0("This document is read within the ",
       tolower(book_parts[[parts[i]]]$title), " part. The source below is reproduced in full; its explicit status and authority remain decisive.")
+    # Book navigation uses renderer-owned HTML; Markdown links are owner-relative.
     info <- c("::: {.callout-note collapse=\"true\"}", "## Source snapshot and provenance", "",
       paste0("[", path, "](sources/", path, ")"), "",
-      paste0("Base commit: ", if(length(revision)) revision else "unversioned snapshot", ". Working-tree change: ",
+      '<a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.', "",
+      paste0("Working-tree change: ",
         if (!length(revision)) "unassessed" else if (path %in% dirty) "yes" else "no", ". SHA-256: ", before[[path]], "."),
       "Rendering does not change acceptance or verify implementation.", ":::")
     ext <- tolower(tools::file_ext(path))
@@ -216,6 +218,12 @@ spec_book_prepare <- function(root, stage, config, version = NULL, output="docs/
     html_escape(titles[i]), "</a><br><small>", html_escape(sources[i]),
     "</small></td><td>", html_escape(if (parts[i]=="framework") "Artifact framework" else book_parts[[parts[i]]]$title),
     "</td><td>",html_escape(paste(c(if(version3) spec_book_reading_groups()[[navigation$groups[i]]],roles[i]),collapse=" - ")), "</td></tr>"), character(1))
+  build_context <- c(
+    paste0("Base commit: ",if(length(revision)) revision else "unversioned snapshot","."),"",
+    paste0("Renderer package: reproducibleai ",spec_book_version(),". Quarto: ",
+      if(length(version)) paste(version,collapse=" ") else "unassessed","."),"",
+    "[Build inputs](preview-inputs.json) record the included sources, working-tree changes, and exact hashes. Source pages retain their own checksums and working-tree states.","",
+    "Build context and successful rendering do not establish source acceptance, implementation conformance, or scientific validity.")
   writeLines(c("---", 'title: "Artifact finder and coverage"', 'include-after-body: catalogue-filter.html', "---", "",
     if(version2) spec_book_guidance(c(
       "Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.","",
@@ -229,7 +237,9 @@ spec_book_prepare <- function(root, stage, config, version = NULL, output="docs/
     "<thead><tr><th>Artifact</th><th>Engineering part</th><th>Role / status context</th></tr></thead><tbody>",
     rows, "</tbody></table></div>", "", "## Exclusions", "",
     if(version2) spec_book_guidance(if(!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded))) else
-      if (!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded))), file.path(stage, "catalogue.qmd"))
+      if (!length(inv$excluded)) "None." else paste0("- ",names(inv$excluded),": ",unlist(inv$excluded)),
+    "", "## Build provenance {#build-provenance}", "",
+    if(version2) spec_book_guidance(build_context) else build_context), file.path(stage, "catalogue.qmd"))
   manifest <- list(base_commit = revision, selected_sources = sources,
     scope = "Included dev artifacts plus AGENTS, with explicit exclusions",
     acceptance = "Presentation only; source acceptance, implementation, and verification remain distinct",

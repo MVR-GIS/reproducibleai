@@ -120,8 +120,11 @@ spec_book_chapter_guidance <- function(path, role, intro, revision, dirty, hash,
     paste0("**Source:** [",path,"](sources/",path,")"),"",evidence$summary,
     "All source remains project-owned. Provenance does not establish acceptance, implementation, or overwrite permission.")
   if(evidence$assessment=="unassessed") lines <- c(lines,"",paste0("**Unassessed:** ",evidence$reason))
+  # Renderer-owned HTML navigation avoids interpreting this book destination
+  # as an owner-relative Markdown source link in existing versioned filters.
   details <- c("<details class=\"spec-book-details\">","<summary>Source details</summary>","",
-    paste0("Base commit: ",if(length(revision)) revision else "unversioned snapshot", ". Working-tree change: ",
+    '<a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.',"",
+    paste0("Working-tree change: ",
       if(!length(revision)) "unassessed" else if(path %in% dirty) "yes" else "no", "."),"",
     paste0("Source SHA-256: `",hash,"`."),"",
     paste0("Current baseline comparison: ",evidence$comparison,". Recorded disposition: ",

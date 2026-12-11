@@ -835,8 +835,9 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Source details
 </summary>
-<p>Base commit: 2fa2488cac2eacc29037756804cfa0ce872819ff. Working-tree change: yes.</p>
-<p>Source SHA-256: <code>314d6e833afa6b54d0c817c01800a2b1374116c705c84dd0409703d532783bef</code>.</p>
+<p><a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.</p>
+<p>Working-tree change: yes.</p>
+<p>Source SHA-256: <code>ef35681ce606b1c22acc57e2d732705687562ebd0b2b8a08898ecdb0df05d88f</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
@@ -1466,6 +1467,13 @@ Source content
 <p>The maintained book must survive a Git checkout with the same source and tool version without requiring a rebuild solely because Git converted line endings. Preserve exact source/output hashes rather than normalizing content inside the checker. This repository uses LF checkout bytes for authored specification and referenced package-text paths, with binary detection on directory patterns; all generated <code>docs/</code> output retains exact bytes. Align existing authoring files with that policy before building. Immutable installed scaffold catalogs/templates are outside this repository-local attribute change.</p>
 <p>Verify the actual managed book through temporary Git checkouts with <code>core.autocrlf</code> enabled and disabled. Both must remain fresh; an intentional requirement edit must still produce a stale input finding. Normalization must leave instruction wording and package behavior unchanged.</p>
 <p>The <a href="artifact-dev-workflows-build-specification-book-md-53820801e778.html">build-and-publish workflow</a> owns the procedure. Retire the competing recipe in <code>dev/scripts/development.R</code> and route its readers to that owner. No new wrapper, audit stage, package API, dependency, or workspace rollout is introduced.</p>
+</section>
+<section id="central-build-provenance-and-stable-artifact-pages" class="level3">
+<h3 class="anchored" data-anchor-id="central-build-provenance-and-stable-artifact-pages">Central build provenance and stable artifact pages</h3>
+<p>Status: <strong>accepted bounded maintenance, implemented and regression-verified in development version <code>2026.12.11.9000</code>, 2026-12-11</strong>.</p>
+<p>For presentations 1, 2, and 3, retain the build Git revision and rendering context in one human-readable <strong>Build provenance</strong> section on the existing Artifact finder page, with a stable link from each source page. Preserve the existing JSON build inputs and managed manifest, exact source snapshots, per-source checksums, working-tree states (including unassessed Git context), provenance assessments, acceptance wording, and freshness behavior.</p>
+<p>When only the build commit changes, unchanged artifact pages must remain byte-identical. A real source edit or changed source-specific working-tree state must remain visible. No new page, schema, presentation asset migration, cache, incremental renderer, or general agent-loop instruction is needed.</p>
+<p>Verify staged chapters for all three presentations, native rendered HTML for an unchanged artifact across two build revisions, retained central provenance, and genuine source-change visibility. Rebuild and check the actual local book. The <a href="references/tests/testthat/test-spec-book-build-provenance.R" title="Exact repository source snapshot (outside specification chapters); locator: ">regressions</a> cover those cases, including unversioned context and unchanged sibling chapters after a source edit. Software checks do not establish human comprehension or agent behavior; no new participant trial is implied.</p>
 </section>
 </section>
 </div>

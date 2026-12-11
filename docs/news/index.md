@@ -1,5 +1,13 @@
 # Changelog
 
+## reproducibleai 2026.12.11.9000
+
+- Centralized the spec-book’s build revision and rendering context on
+  the existing Artifact finder page. Source pages link there and retain
+  their own checksums and working-tree states, avoiding page-wide diff
+  noise when only the build commit changes. Existing JSON provenance
+  remains available.
+
 ## reproducibleai 2026.12.11
 
 - Made the specification-book footer accurate for local previews,

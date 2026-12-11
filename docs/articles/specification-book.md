@@ -91,6 +91,13 @@ Missing or incompatible metadata is unassessed. A fresh book is not a
 scientific validity, acceptance, semantic completeness, or
 implementation-conformance certificate.
 
+Each source page retains its checksum and working-tree state. Its
+**Build provenance** link opens the shared section on the Artifact
+finder page, where the build’s Git revision and rendering context are
+recorded. Existing JSON build inputs and the managed manifest retain the
+machine-readable provenance. A change only to the build commit does not
+need to change every source page.
+
 Git-ignored material and explicit exclusions are accounted for. Unknown
 source status stays unknown; the owner text and reviewed role labels
 remain visible. Raw HTML in owner Markdown is displayed as source rather

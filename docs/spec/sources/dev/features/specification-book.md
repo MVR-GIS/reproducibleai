@@ -812,3 +812,28 @@ The [build-and-publish workflow](../workflows/build-specification-book.md) owns
 the procedure. Retire the competing recipe in `dev/scripts/development.R` and
 route its readers to that owner. No new wrapper, audit stage, package API,
 dependency, or workspace rollout is introduced.
+
+## Central build provenance and stable artifact pages
+
+Status: **accepted bounded maintenance, implemented and regression-verified in
+development version `2026.12.11.9000`, 2026-12-11**.
+
+For presentations 1, 2, and 3, retain the build Git revision and rendering
+context in one human-readable **Build provenance** section on the existing
+Artifact finder page, with a stable link from each source page. Preserve the
+existing JSON build inputs and managed manifest, exact source snapshots,
+per-source checksums, working-tree states (including unassessed Git context),
+provenance assessments, acceptance wording, and freshness behavior.
+
+When only the build commit changes, unchanged artifact pages must remain
+byte-identical. A real source edit or changed source-specific working-tree state
+must remain visible. No new page, schema, presentation asset migration, cache,
+incremental renderer, or general agent-loop instruction is needed.
+
+Verify staged chapters for all three presentations, native rendered HTML for
+an unchanged artifact across two build revisions, retained central provenance,
+and genuine source-change visibility. Rebuild and check the actual local book.
+The [regressions](../../tests/testthat/test-spec-book-build-provenance.R) cover
+those cases, including unversioned context and unchanged sibling chapters after
+a source edit. Software checks do not establish human comprehension or agent
+behavior; no new participant trial is implied.
